@@ -1,0 +1,11 @@
+# Polices auto-hébergées
+
+| Fichier | Police | Source | Licence |
+|---|---|---|---|
+| `ClashDisplay-Variable.woff2` | Clash Display | Fontshare (Indian Type Foundry) | Fontshare Free Font License (usage commercial et personnel gratuit) |
+| `Satoshi-Variable.woff2` | Satoshi | Fontshare (Indian Type Foundry) | Fontshare Free Font License |
+| `Overpass-Variable-latin.woff2` | Overpass | Google Fonts (Delve Withrington, Red Hat) | SIL Open Font License 1.1 |
+| `JetBrainsMono-Variable-latin.woff2` | JetBrains Mono | Google Fonts (JetBrains) | SIL Open Font License 1.1 |
+
+Sous-ensemble latin (accents français, espace fine insécable, signe moins typographique inclus).
+Chargées par `next/font/local` dans `src/app/layout.tsx` : aucune requête vers un service de polices à l'exécution ni à la compilation.

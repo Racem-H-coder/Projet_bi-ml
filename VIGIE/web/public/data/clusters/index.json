@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "genere_le": "2026-12-21T14:20:34+00:00",
+    "script": "pipelines/export_clusters.py",
+    "sources": [
+      "web/public/data/clusters/collision.json",
+      "web/public/data/clusters/vehicle.json",
+      "web/public/data/clusters/driver.json",
+      "web/public/data/clusters/casualty.json",
+      "web/public/data/clusters/chicago.json",
+      "web/public/data/clusters/metro.json"
+    ]
+  },
+  "rappel_cible": "Le clustering n'utilise pas la cible ; les taux par cluster sont calculés après coup.",
+  "regle_selection": "1) Algorithme explicitement recommandé par un notebook ou un summary.json de l'équipe : aucun cas (les 18 notebooks et les résumés comparent sans désigner de vainqueur). 2) Sinon, parmi les algorithmes dont l'équipe a calculé les métriques de qualité : meilleur score silhouette × couverture — l'heuristique que l'équipe utilise elle-même pour régler DBSCAN (clustering_summary.json › dbscan_choice) — en écartant les partitions quasi triviales (plus de 90 % des points classés dans un seul cluster). 3) Si un seul algorithme au plus dispose de métriques calculées par l'équipe : K-Means, seul notebook à justifier le nombre de clusters et à confronter les groupes à la cible.",
+  "datasets": [
+    {
+      "dataset": "collision",
+      "titre": "Collisions — Royaume-Uni",
+      "n_lignes": 5000,
+      "n_echantillon": 5000,
+      "cible": {
+        "nom": "severe_collision",
+        "libelle": "Collisions graves",
+        "nature": "taux",
+        "unite": "%"
+      },
+      "algo_retenu": "kmeans",
+      "provenance": "export d'origine",
+      "n_clusters": 4,
+      "metriques": {
+        "silhouette": 0.2047,
+        "davies_bouldin": 1.6154,
+        "calinski_harabasz": 489.6,
+        "n_clusters": 4,
+        "bruit_pct": 0.0,
+        "couverture_pct": 100.0,
+        "n_bruit": 0,
+        "part_plus_grand_cluster_pct": 71.8,
+        "inertie": 98109.0,
+        "stabilite_ari": 0.8720405336187628,
+        "coude_kneelocator": null
+      },
+      "metriques_pipeline": null,
+      "algos_disponibles": [
+        "kmeans",
+        "dbscan",
+        "gmm"
+      ],
+      "comparaison": {
+        "kmeans": {
+          "provenance": "export d'origine",
+          "n_clusters": 4,
+          "silhouette": 0.2047,
+          "couverture_pct": 100.0,
+          "bruit_pct": 0.0
+        },
+        "dbscan": {
+          "provenance": "ré-exécution sur copie",
+          "n_clusters": 13,
+          "silhouette": null,
+          "couverture_pct": 84.78,
+          "bruit_pct": 15.22
+        },
+        "gmm": {
+          "provenance": "ré-exécution sur copie",
+          "n_clusters": 7,
+          "silhouette": null,
+          "couverture_pct": 100.0,
+          "bruit_pct": 0.0
+        }
+      },
+      "profil_marquant": {
+        "cluster": 0,
+        "taille": 622,
+        "part_pct": 12.44,
+        "resume_fr": "Limite de vitesse moyenne ≈ 42 mph, heure moyenne ≈ 13,5 h : 20,3 % de collisions graves"
+      },
+      "fichier": "/data/clusters/collision.json",
+      "taille_octets": 380560
+    },
+    {
+      "dataset": "vehicle",
+      "titre": "Véhicules — Royaume-Uni",
+      "n_lignes": 50000,
+      "n_echantillon": 5000,
+      "cible": {
+        "nom": "is_leaving_carriageway",
+        "libelle": "Sorties de chaussée",
+        "nature": "taux",
+        "unite": "%"
+      },
+      "algo_retenu": "kmeans",
+      "provenance": "export d'origine",
+      "n_clusters": 2,
+      "metriques": {
+        "silhouette": 0.581,
+        "davies_bouldin": 0.7579,
+        "calinski_harabasz": 1815.6,
+        "n_clusters": 2,
+        "bruit_pct": 0.0,
+        "couverture_pct": 100.0,
+        "n_bruit": 0,
+        "part_plus_grand_cluster_pct": 94.18,
+        "inertie": 82058.7,
+        "stabilite_ari": 1.0,
+        "coude_kneelocator": null
+      },
+      "metriques_pipeline": null,
+      "algos_disponibles": [
+        "kmeans",
+        "dbscan",
+        "gmm"
+      ],
+      "comparaison": {
+        "kmeans": {
+          "provenance": "export d'origine",
+          "n_clusters": 2,
+          "silhouette": 0.581,
+          "couverture_pct": 100.0,
+          "bruit_pct": 0.0
+        },
+        "dbscan": {
+          "provenance": "ré-exécution sur copie",
+          "n_clusters": 7,
+          "silhouette": null,
+          "couverture_pct": 71.46,
+          "bruit_pct": 28.54
+        },
+        "gmm": {
+          "provenance": "ré-exécution sur copie",
+          "n_clusters": 7,
+          "silhouette": null,
+          "couverture_pct": 100.0,
+          "bruit_pct": 0.0
+        }
+      },
+      "profil_marquant": {
+        "cluster": 0,
+        "taille": 291,
+        "part_pct": 5.82,
+        "resume_fr": "Indice de dérapage ou retournement 0,98 (échelle 0–1), âge du véhicule normalisé 0,09 : 97,6 % de sorties de chaussée"
+      },
+      "fichier": "/data/clusters/vehicle.json",
+      "taille_octets": 391855
+    },
+    {
+      "dataset": "driver",
+      "titre": "Conducteurs — Royaume-Uni",
+      "n_lignes": 50000,
+      "n_echantillon": 5000,
+      "cible": {
+        "nom": "is_young_driver",
+        "libelle": "Jeunes conducteurs (moins de 25 ans)",
+        "nature": "taux",
+        "unite": "%"
+      },
+      "algo_retenu": "kmeans",
+      "provenance": "ré-exécution sur copie",
+      "n_clusters": 3,
+      "metriques": {
+        "silhouette": null,
+        "davies_bouldin": null,
+        "calinski_harabasz": null,
+        "n_clusters": 3,
+        "bruit_pct": 0.0,
+        "couverture_pct": 100.0,
+        "n_bruit": 0,
+        "part_plus_grand_cluster_pct": 60.52,
+        "inertie": 41830.61974910229,
+        "stabilite_ari": null,
+        "coude_kneelocator": null
+      },
+      "metriques_pipeline": {
+        "silhouette": 0.2211,
+        "davies_bouldin": 1.6667,
+        "calinski_harabasz": 786.6,
+        "origine": "calcul pipelines/export_clusters.py",
+        "note": "Le notebook d'origine ne calcule pas ces indices. Ils sont calculés ici, après coup, sur les étiquettes et la matrice standardisée Z exportées par la ré-exécution (points de bruit exclus, silhouette exacte sur toutes les lignes). À afficher comme complément, pas comme chiffre de l'équipe."
+      },
+      "algos_disponibles": [
+        "kmeans",
+        "dbscan",
+        "gmm"
+      ],
+      "comparaison": {
+        "kmeans": {
+          "provenance": "ré-exécution sur copie",
+          "n_clusters": 3,
+          "silhouette": null,
+          "couverture_pct": 100.0,
+          "bruit_pct": 0.0
+        },
+        "dbscan": {
+          "provenance": "ré-exécution sur copie",
+          "n_clusters": 11,
+          "silhouette": null,
+          "couverture_pct": 96.72,
+          "bruit_pct": 3.28
+        },
+        "gmm": {
+          "provenance": "ré-exécution sur copie",
+          "n_clusters": 8,
+          "silhouette": null,
+          "couverture_pct": 100.0,
+          "bruit_pct": 0.0
+        }
+      },
+      "profil_marquant": {
+        "cluster": 1,
+        "taille": 1491,
+        "part_pct": 29.82,
+        "resume_fr": "Motif de trajet non renseigné (75,6 %) ; tranche d'âge du conducteur 0,79 contre 0,58 en moyenne (échelle 0–1) : 0,0 % de jeunes conducteurs (moins de 25 ans)"
+      },
+      "fichier": "/data/clusters/driver.json",
+      "taille_octets": 379256
+    },
+    {
+      "dataset": "casualty",
+      "titre": "Victimes — Royaume-Uni",
+      "n_lignes": 5000,
+      "n_echantillon": 5000,
+      "cible": {
+        "nom": "ksi",
+        "libelle": "Tués ou blessés graves (KSI)",
+        "nature": "taux",
+        "unite": "%"
+      },
+      "algo_retenu": "kmeans",
+      "provenance": "export d'origine",
+      "n_clusters": 6,
+      "metriques": {
+        "silhouette": 0.4726,
+        "davies_bouldin": 0.7303,
+        "calinski_harabasz": 2826.2,
+        "n_clusters": 6,
+        "bruit_pct": 0.0,
+        "couverture_pct": 100.0,
+        "n_bruit": 0,
+        "part_plus_grand_cluster_pct": 53.7,
+        "inertie": 12667.2,
+        "stabilite_ari": 1.0,
+        "coude_kneelocator": 5
+      },
+      "metriques_pipeline": null,
+      "algos_disponibles": [
+        "kmeans",
+        "dbscan",
+        "gmm"
+      ],
+      "comparaison": {
+        "kmeans": {
+          "provenance": "export d'origine",
+          "n_clusters": 6,
+          "silhouette": 0.4726,
+          "couverture_pct": 100.0,
+          "bruit_pct": 0.0
+        },
+        "dbscan": {
+          "provenance": "ré-exécution sur copie",
+          "n_clusters": 10,
+          "silhouette": null,
+          "couverture_pct": 96.36,
+          "bruit_pct": 3.64
+        },
+        "gmm": {
+          "provenance": "ré-exécution sur copie",
+          "n_clusters": 7,
+          "silhouette": null,
+          "couverture_pct": 100.0,
+          "bruit_pct": 0.0
+        }
+      },
+      "profil_marquant": {
+        "cluster": 4,
+        "taille": 164,
+        "part_pct": 3.28,
+        "resume_fr": "Conducteurs ou pilotes 59,1 %, piétons 34,8 %, passagers 6,1 % ; âge normalisé 0,39 (échelle 0–1) : 29,3 % de tués ou blessés graves"
+      },
+      "fichier": "/data/clusters/casualty.json",
+      "taille_octets": 377474
+    },
+    {
+      "dataset": "chicago",
+      "titre": "Chicago — accidents 2024",
+      "n_lignes": 112056,
+      "n_echantillon": 8000,
+      "cible": {
+        "nom": "target_classification",
+        "libelle": "Accidents avec blessés",
+        "nature": "taux",
+        "unite": "%"
+      },
+      "algo_retenu": "kmeans",
+      "provenance": "export d'origine",
+      "n_clusters": 5,
+      "metriques": {
+        "silhouette": 0.2323741997685903,
+        "davies_bouldin": 1.931551454715302,
+        "calinski_harabasz": 544.0076959388713,
+        "n_clusters": 5,
+        "bruit_pct": 0.0,
+        "couverture_pct": 100.0,
+        "n_bruit": 0,
+        "part_plus_grand_cluster_pct": 73.875,
+        "inertie": 253721.21709936432,
+        "stabilite_ari": 0.41024657401216996
+      },
+      "metriques_pipeline": null,
+      "algos_disponibles": [
+        "kmeans",
+        "dbscan",
+        "gmm"
+      ],
+      "comparaison": {
+        "kmeans": {
+          "provenance": "export d'origine",
+          "n_clusters": 5,
+          "silhouette": 0.2323741997685903,
+          "couverture_pct": 100.0,
+          "bruit_pct": 0.0
+        },
+        "dbscan": {
+          "provenance": "export d'origine",
+          "n_clusters": 2,
+          "silhouette": 0.39375587345288154,
+          "couverture_pct": 96.6125,
+          "bruit_pct": 3.3875
+        },
+        "gmm": {
+          "provenance": "export d'origine",
+          "n_clusters": 7,
+          "silhouette": -0.034687229097629654,
+          "couverture_pct": 100.0,
+          "bruit_pct": 0.0
+        }
+      },
+      "profil_marquant": {
+        "cluster": 2,
+        "taille": 748,
+        "part_pct": 9.35,
+        "resume_fr": "Conditions non renseignées (météo, chaussée, éclairage) — heure moyenne 13,6 h, limite moyenne 28,0 mph : 6,6 % d'accidents avec blessés"
+      },
+      "fichier": "/data/clusters/chicago.json",
+      "taille_octets": 380843
+    },
+    {
+      "dataset": "metro",
+      "titre": "Metro I-94 — trafic horaire 2012-2018",
+      "n_lignes": 40575,
+      "n_echantillon": 8000,
+      "cible": {
+        "nom": "target_regression",
+        "libelle": "Volume de trafic horaire moyen",
+        "nature": "moyenne",
+        "unite": "véh./h"
+      },
+      "algo_retenu": "dbscan",
+      "provenance": "export d'origine",
+      "n_clusters": 7,
+      "metriques": {
+        "silhouette": 0.3411164314660545,
+        "davies_bouldin": 1.060892219397393,
+        "calinski_harabasz": 1541.734009108785,
+        "n_clusters": 7,
+        "bruit_pct": 8.4125,
+        "couverture_pct": 91.5875,
+        "n_bruit": 673,
+        "part_plus_grand_cluster_pct": 39.6206,
+        "inertie": null,
+        "stabilite_ari": null
+      },
+      "metriques_pipeline": null,
+      "algos_disponibles": [
+        "kmeans",
+        "dbscan",
+        "gmm"
+      ],
+      "comparaison": {
+        "kmeans": {
+          "provenance": "export d'origine",
+          "n_clusters": 8,
+          "silhouette": 0.3034598930231382,
+          "couverture_pct": 100.0,
+          "bruit_pct": 0.0
+        },
+        "dbscan": {
+          "provenance": "export d'origine",
+          "n_clusters": 7,
+          "silhouette": 0.3411164314660545,
+          "couverture_pct": 91.5875,
+          "bruit_pct": 8.4125
+        },
+        "gmm": {
+          "provenance": "export d'origine",
+          "n_clusters": 8,
+          "silhouette": 0.2374704565435204,
+          "couverture_pct": 100.0,
+          "bruit_pct": 0.0
+        }
+      },
+      "profil_marquant": {
+        "cluster": 4,
+        "taille": 640,
+        "part_pct": 8.0,
+        "resume_fr": "Brume, 5,8 °C, nébulosité 60 %, heure moyenne 9,2 h : 2 922 véhicules/h en moyenne"
+      },
+      "fichier": "/data/clusters/metro.json",
+      "taille_octets": 378600
+    }
+  ]
+}

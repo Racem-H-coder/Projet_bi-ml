@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "genere_le": "2026-12-21T19:47:12+00:00",
+    "mode": "demo",
+    "source": "POST /copilote/chat {\"guide\": \"nuit\"} — http://localhost:8000",
+    "script": "api/app/copilote/enregistrer.py"
+  },
+  "question": "De nuit, sous la pluie, sur une route à 60 mph : quel risque qu’une collision soit grave ? Et de jour, par temps sec ?",
+  "etapes": [
+    {
+      "outil": "predict",
+      "libelle": "Interroge le modèle Collision UK — Classification de la gravité",
+      "duree_ms": 1592,
+      "resume": "Collision UK — Classification de la gravité · source modèle collision_classification",
+      "donnees": {
+        "type": "prediction",
+        "source": "modèle collision_classification",
+        "model_id": "collision_classification",
+        "titre": "Collision UK — Classification de la gravité",
+        "tache": "classification",
+        "cible": {
+          "nom": "severe_collision",
+          "definition": "1 si la collision est grave ou mortelle (`collision_severity` ≤ 2, définition du notebook de préparation), 0 sinon.",
+          "classes": {
+            "0": "Légère",
+            "1": "Grave ou mortelle (KSI)"
+          },
+          "unite": null
+        },
+        "entrees_fournies": {
+          "light_conditions": "4",
+          "weather_conditions": "2",
+          "road_surface_conditions": "2",
+          "speed_limit": 60.0
+        },
+        "defauts_utilises": [
+          "number_of_vehicles",
+          "hour",
+          "month",
+          "day_of_week",
+          "first_road_class",
+          "road_type",
+          "junction_detail",
+          "junction_control",
+          "second_road_class",
+          "pedestrian_crossing",
+          "special_conditions_at_site",
+          "carriageway_hazards",
+          "urban_or_rural_area",
+          "trunk_road_flag"
+        ],
+        "nb_entrees_fournies": 4,
+        "nb_defauts": 14,
+        "score": {
+          "valeur": 0.4316936672064874,
+          "nature": "probabilité de la classe « Grave ou mortelle (KSI) »"
+        },
+        "seuil": 0.4599999999999999,
+        "lien": "/predire/collision/classification?light_conditions=4&weather_conditions=2&road_surface_conditions=2&speed_limit=60",
+        "classe_predite": 0,
+        "libelle": "Légère",
+        "probabilites": [
+          {
+            "classe": "0",
+            "libelle": "Légère",
+            "valeur": 0.5683063327935126
+          },
+          {
+            "classe": "1",
+            "libelle": "Grave ou mortelle (KSI)",
+            "valeur": 0.4316936672064874
+          }
+        ],
+        "facteurs": [
+          {
+            "nom": "number_of_vehicles",
+            "valeur": 2.0,
+            "contribution": -0.053378098528318596,
+            "sens": "baisse"
+          },
+          {
+            "nom": "light_conditions",
+            "valeur": "4",
+            "contribution": 0.04815411471921904,
+            "sens": "hausse"
+          },
+          {
+            "nom": "junction_detail",
+            "valeur": "0",
+            "contribution": -0.022612563955615284,
+            "sens": "baisse"
+          },
+          {
+            "nom": "weather_conditions",
+            "valeur": "2",
+            "contribution": -0.016498577473659626,
+            "sens": "baisse"
+          }
+        ]
+      }
+    },
+    {
+      "outil": "compare_scenarios",
+      "libelle": "Compare des scénarios · Collision UK — Classification de la gravité",
+      "duree_ms": 41,
+      "resume": "Collision UK — Classification de la gravité · source modèle collision_classification",
+      "donnees": {
+        "type": "comparaison",
+        "source": "modèle collision_classification",
+        "model_id": "collision_classification",
+        "titre": "Collision UK — Classification de la gravité",
+        "tache": "classification",
+        "nature": "probabilité de la classe « Grave ou mortelle (KSI) »",
+        "unite": null,
+        "seuil": 0.4599999999999999,
+        "reference": {
+          "nom": "Référence",
+          "score": 0.4316936672064874,
+          "libelle": "Légère",
+          "entrees_fournies": {
+            "light_conditions": "4",
+            "weather_conditions": "2",
+            "road_surface_conditions": "2",
+            "speed_limit": 60.0
+          }
+        },
+        "scenarios": [
+          {
+            "nom": "De jour, temps sec",
+            "modifications": {
+              "light_conditions": "1",
+              "weather_conditions": "1",
+              "road_surface_conditions": "1"
+            },
+            "score": 0.44618649456651305,
+            "ecart": 0.014492827360025662,
+            "libelle": "Légère"
+          }
+        ],
+        "defauts_utilises": [
+          "number_of_vehicles",
+          "hour",
+          "month",
+          "day_of_week",
+          "first_road_class",
+          "road_type",
+          "junction_detail",
+          "junction_control",
+          "second_road_class",
+          "pedestrian_crossing",
+          "special_conditions_at_site",
+          "carriageway_hazards",
+          "urban_or_rural_area",
+          "trunk_road_flag"
+        ],
+        "nb_defauts": 14,
+        "lien": "/predire/collision/classification?light_conditions=4&weather_conditions=2&road_surface_conditions=2&speed_limit=60"
+      }
+    },
+    {
+      "outil": "open_page",
+      "libelle": "Prépare le lien vers la page",
+      "duree_ms": 1,
+      "resume": "Ouvrir dans Prédire (pré-rempli) · /predire/collision/classification?light_conditions=4&weather_conditions=2&road_surface_conditions=2&speed_limit=60",
+      "donnees": {
+        "type": "lien",
+        "source": "contrat d'URL du site",
+        "titre": "Ouvrir dans Prédire (pré-rempli)",
+        "lien": "/predire/collision/classification?light_conditions=4&weather_conditions=2&road_surface_conditions=2&speed_limit=60",
+        "espace": "predire"
+      }
+    }
+  ],
+  "reponse": "Le modèle **Collision UK — Classification de la gravité** estime la probabilité « Grave ou mortelle (KSI) » à **43,2 %** (seuil de décision 46,0 %) : classe prédite « Légère ».\n\nLes 14 autres entrées prennent la valeur par défaut de la fiche (détail dans la carte). Source : modèle `collision_classification`.\n\nComparaison avec **Collision UK — Classification de la gravité** (probabilité de la classe « Grave ou mortelle (KSI) ») :\n- Référence : **43,2 %**\n- De jour, temps sec : **44,6 %** (+1,4 point)\n\nRappel : ces données décrivent des accidents déclarés ; une association statistique ne démontre pas une causalité."
+}

@@ -1,0 +1,612 @@
+{
+  "meta": {
+    "genere_le": "2026-12-21T14:17:59+00:00",
+    "source": "ML_NEW/<dataset>/notebook output/<tâche>/ (model_card.json, classification_metrics.csv, regression_metrics.csv)",
+    "script": "pipelines/build_registry.py"
+  },
+  "modeles": [
+    {
+      "id": "collision_classification",
+      "dataset": "collision",
+      "task": "classification",
+      "title": "Collision UK — Classification de la gravité",
+      "champion": "HistGradientBoosting (équilibré)",
+      "selection_metric": "PR-AUC",
+      "metrique_principale": {
+        "nom": "PR-AUC",
+        "valeur": 0.3405354484533798,
+        "baseline": 0.22870833333333335,
+        "baseline_source": "Baseline (classe majoritaire)"
+      },
+      "metrics_test": {
+        "Accuracy": 0.5517916666666667,
+        "Balanced accuracy": 0.6044154106928135,
+        "Macro-F1": 0.5265362825968939,
+        "Precision (classe 1)": 0.29688463911165947,
+        "Recall (classe 1)": 0.7014028056112225,
+        "F1 (classe 1)": 0.4171858915316682,
+        "ROC-AUC": 0.6458088187119694,
+        "PR-AUC": 0.3405354484533798
+      },
+      "baseline_test": {
+        "Accuracy": 0.7712916666666667,
+        "Balanced accuracy": 0.5,
+        "Macro-F1": 0.4354402389969655,
+        "Precision (classe 1)": 0.0,
+        "Recall (classe 1)": 0.0,
+        "F1 (classe 1)": 0.0,
+        "ROC-AUC": 0.5,
+        "PR-AUC": 0.22870833333333335,
+        "Temps (s)": 1.48
+      },
+      "n_inputs": 18,
+      "decision_threshold": 0.4599999999999999,
+      "origin": "nouvelle_generation",
+      "target": {
+        "name": "severe_collision",
+        "definition": "1 si la collision est grave ou mortelle (`collision_severity` ≤ 2, définition du notebook de préparation), 0 sinon.",
+        "classes": {
+          "0": "Légère",
+          "1": "Grave ou mortelle (KSI)"
+        },
+        "count": false
+      },
+      "sizes": {
+        "train": 112000,
+        "validation": 24000,
+        "test": 24000
+      },
+      "figures": [
+        "1_comparaison_modeles.png",
+        "2_matrice_confusion.png",
+        "3_roc_precision_rappel.png",
+        "4_importance_variables.png"
+      ]
+    },
+    {
+      "id": "collision_regression",
+      "dataset": "collision",
+      "task": "regression",
+      "title": "Collision UK — Régression du nombre de victimes",
+      "champion": "HistGradientBoosting (Poisson)",
+      "selection_metric": "Déviance de Poisson",
+      "metrique_principale": {
+        "nom": "MAE",
+        "valeur": 0.40075953786415325,
+        "baseline": 0.44920081919642857,
+        "baseline_source": "Baseline (moyenne)"
+      },
+      "metrics_test": {
+        "MAE": 0.40075953786415325,
+        "RMSE": 0.6461776875837598,
+        "R²": 0.09056939571657951,
+        "Déviance de Poisson": 0.2287170063587393
+      },
+      "baseline_test": {
+        "MAE": 0.44920081919642857,
+        "RMSE": 0.6776042437397667,
+        "R²": -4.118011228859686e-05,
+        "Déviance de Poisson": 0.2591960881077949,
+        "Temps (s)": 1.18
+      },
+      "n_inputs": 18,
+      "decision_threshold": null,
+      "origin": "nouvelle_generation",
+      "target": {
+        "name": "number_of_casualties",
+        "definition": "Nombre de victimes de la collision (variable de comptage, souvent 1).",
+        "classes": null,
+        "count": true
+      },
+      "sizes": {
+        "train": 112000,
+        "validation": 24000,
+        "test": 24000
+      },
+      "figures": [
+        "1_comparaison_modeles.png",
+        "2_reel_vs_predit_residus.png",
+        "4_importance_variables.png"
+      ]
+    },
+    {
+      "id": "casualty_classification",
+      "dataset": "casualty",
+      "task": "classification",
+      "title": "Casualty UK — Classification KSI des victimes",
+      "champion": "HistGradientBoosting (équilibré)",
+      "selection_metric": "PR-AUC",
+      "metrique_principale": {
+        "nom": "PR-AUC",
+        "valeur": 0.3914890966779833,
+        "baseline": 0.19586517734665884,
+        "baseline_source": "Baseline (classe majoritaire)"
+      },
+      "metrics_test": {
+        "Accuracy": 0.6396237507348619,
+        "Balanced accuracy": 0.6540141847049596,
+        "Macro-F1": 0.5809603099041254,
+        "Precision (classe 1)": 0.30869730345613366,
+        "Recall (classe 1)": 0.6776721694180423,
+        "F1 (classe 1)": 0.42417284208328987,
+        "ROC-AUC": 0.716984400977549,
+        "PR-AUC": 0.3914890966779833
+      },
+      "baseline_test": {
+        "Accuracy": 0.8041348226533411,
+        "Balanced accuracy": 0.5,
+        "Macro-F1": 0.4457176994514745,
+        "Precision (classe 1)": 0.0,
+        "Recall (classe 1)": 0.0,
+        "F1 (classe 1)": 0.0,
+        "ROC-AUC": 0.5,
+        "PR-AUC": 0.19586517734665884,
+        "Temps (s)": 1.7
+      },
+      "n_inputs": 19,
+      "decision_threshold": 0.49999999999999994,
+      "origin": "nouvelle_generation",
+      "target": {
+        "name": "ksi",
+        "definition": "1 si la victime est tuée ou grièvement blessée (`casualty_severity` ≤ 2, définition du notebook de préparation), 0 sinon.",
+        "classes": {
+          "0": "Blessure légère",
+          "1": "Tuée ou grièvement blessée (KSI)"
+        },
+        "count": false
+      },
+      "sizes": {
+        "train": 143371,
+        "validation": 30438,
+        "test": 30618
+      },
+      "figures": [
+        "1_comparaison_modeles.png",
+        "2_matrice_confusion.png",
+        "3_roc_precision_rappel.png",
+        "4_importance_variables.png"
+      ]
+    },
+    {
+      "id": "casualty_regression",
+      "dataset": "casualty",
+      "task": "regression",
+      "title": "Casualty UK — Régression de l'âge des victimes",
+      "champion": "HistGradientBoosting",
+      "selection_metric": "MAE",
+      "metrique_principale": {
+        "nom": "MAE",
+        "valeur": 14.059860040152254,
+        "baseline": 15.63175436037967,
+        "baseline_source": "Baseline (moyenne)"
+      },
+      "metrics_test": {
+        "MAE": 14.059860040152254,
+        "RMSE": 17.37416499107751,
+        "R²": 0.16672343126357725
+      },
+      "baseline_test": {
+        "MAE": 15.63175436037967,
+        "RMSE": 19.033098764028395,
+        "R²": -6.66485382883053e-07,
+        "Temps (s)": 1.29
+      },
+      "n_inputs": 17,
+      "decision_threshold": null,
+      "origin": "nouvelle_generation",
+      "target": {
+        "name": "age_of_casualty",
+        "definition": "Âge de la victime (années), estimé à partir du contexte de la collision et du rôle de la victime.",
+        "classes": null,
+        "count": false
+      },
+      "sizes": {
+        "train": 140076,
+        "validation": 30026,
+        "test": 29927
+      },
+      "figures": [
+        "1_comparaison_modeles.png",
+        "2_reel_vs_predit_residus.png",
+        "4_importance_variables.png"
+      ]
+    },
+    {
+      "id": "driver_classification",
+      "dataset": "driver",
+      "task": "classification",
+      "title": "Driver UK — Classification jeune conducteur",
+      "champion": "HistGradientBoosting (équilibré)",
+      "selection_metric": "PR-AUC",
+      "metrique_principale": {
+        "nom": "PR-AUC",
+        "valeur": 0.42284552912875045,
+        "baseline": 0.1721634129474972,
+        "baseline_source": "Baseline (classe majoritaire)"
+      },
+      "metrics_test": {
+        "Accuracy": 0.7598010532475131,
+        "Balanced accuracy": 0.6746271798145773,
+        "Macro-F1": 0.6428501077714319,
+        "Precision (classe 1)": 0.3669094693028096,
+        "Recall (classe 1)": 0.5447242391472269,
+        "F1 (classe 1)": 0.43847540881676306,
+        "ROC-AUC": 0.7538820097321155,
+        "PR-AUC": 0.42284552912875045
+      },
+      "baseline_test": {
+        "Accuracy": 0.8278365870525028,
+        "Balanced accuracy": 0.5,
+        "Macro-F1": 0.45290514092807355,
+        "Precision (classe 1)": 0.0,
+        "Recall (classe 1)": 0.0,
+        "F1 (classe 1)": 0.0,
+        "ROC-AUC": 0.5,
+        "PR-AUC": 0.1721634129474972,
+        "Temps (s)": 1.64
+      },
+      "n_inputs": 17,
+      "decision_threshold": 0.58,
+      "origin": "nouvelle_generation",
+      "target": {
+        "name": "is_young_driver",
+        "definition": "1 si le conducteur a moins de 25 ans (`age_of_driver` < 25, définition du notebook de préparation), 0 sinon. Âges inconnus exclus.",
+        "classes": {
+          "0": "25 ans et plus",
+          "1": "Moins de 25 ans"
+        },
+        "count": false
+      },
+      "sizes": {
+        "train": 173832,
+        "validation": 37357,
+        "test": 37598
+      },
+      "figures": [
+        "1_comparaison_modeles.png",
+        "2_matrice_confusion.png",
+        "3_roc_precision_rappel.png",
+        "4_importance_variables.png"
+      ]
+    },
+    {
+      "id": "driver_regression",
+      "dataset": "driver",
+      "task": "regression",
+      "title": "Driver UK — Régression de l'âge du conducteur",
+      "champion": "HistGradientBoosting",
+      "selection_metric": "MAE",
+      "metrique_principale": {
+        "nom": "MAE",
+        "valeur": 12.466278983147717,
+        "baseline": 13.852339223231384,
+        "baseline_source": "Baseline (moyenne)"
+      },
+      "metrics_test": {
+        "MAE": 12.466278983147717,
+        "RMSE": 15.294093882796489,
+        "R²": 0.16804251103564782
+      },
+      "baseline_test": {
+        "MAE": 13.852339223231384,
+        "RMSE": 16.76802133782237,
+        "R²": -3.976138780314997e-05,
+        "Temps (s)": 1.65
+      },
+      "n_inputs": 17,
+      "decision_threshold": null,
+      "origin": "nouvelle_generation",
+      "target": {
+        "name": "age_of_driver",
+        "definition": "Âge du conducteur impliqué (années).",
+        "classes": null,
+        "count": false
+      },
+      "sizes": {
+        "train": 173832,
+        "validation": 37357,
+        "test": 37598
+      },
+      "figures": [
+        "1_comparaison_modeles.png",
+        "2_reel_vs_predit_residus.png",
+        "4_importance_variables.png"
+      ]
+    },
+    {
+      "id": "vehicle_classification",
+      "dataset": "vehicle",
+      "task": "classification",
+      "title": "Vehicle UK — Classification sortie de chaussée",
+      "champion": "HistGradientBoosting (équilibré)",
+      "selection_metric": "PR-AUC",
+      "metrique_principale": {
+        "nom": "PR-AUC",
+        "valeur": 0.4732497764045473,
+        "baseline": 0.10979384016372984,
+        "baseline_source": "Baseline (classe majoritaire)"
+      },
+      "metrics_test": {
+        "Accuracy": 0.8910797184645335,
+        "Balanced accuracy": 0.6841338696243784,
+        "Macro-F1": 0.6986730192201738,
+        "Precision (classe 1)": 0.5047932073404546,
+        "Recall (classe 1)": 0.4189588542850648,
+        "F1 (classe 1)": 0.457888198757764,
+        "ROC-AUC": 0.8103274318284475,
+        "PR-AUC": 0.4732497764045473
+      },
+      "baseline_test": {
+        "Accuracy": 0.8902061598362702,
+        "Balanced accuracy": 0.5,
+        "Macro-F1": 0.4709571785087082,
+        "Precision (classe 1)": 0.0,
+        "Recall (classe 1)": 0.0,
+        "F1 (classe 1)": 0.0,
+        "ROC-AUC": 0.5,
+        "PR-AUC": 0.10979384016372984,
+        "Temps (s)": 3.86
+      },
+      "n_inputs": 21,
+      "decision_threshold": 0.7,
+      "origin": "nouvelle_generation",
+      "target": {
+        "name": "is_leaving_carriageway",
+        "definition": "1 si le véhicule a quitté la chaussée (`vehicle_leaving_carriageway` > 0, définition du notebook de préparation), 0 sinon. Codes inconnus (-1, 9) exclus.",
+        "classes": {
+          "0": "Reste sur la chaussée",
+          "1": "Sort de la chaussée"
+        },
+        "count": false
+      },
+      "sizes": {
+        "train": 186954,
+        "validation": 39963,
+        "test": 40066
+      },
+      "figures": [
+        "1_comparaison_modeles.png",
+        "2_matrice_confusion.png",
+        "3_roc_precision_rappel.png",
+        "4_importance_variables.png"
+      ]
+    },
+    {
+      "id": "vehicle_regression",
+      "dataset": "vehicle",
+      "task": "regression",
+      "title": "Vehicle UK — Régression de l'âge du véhicule",
+      "champion": "Random Forest",
+      "selection_metric": "MAE",
+      "metrique_principale": {
+        "nom": "MAE",
+        "valeur": 3.1713516432647637,
+        "baseline": 4.680398055501462,
+        "baseline_source": "Baseline (moyenne)"
+      },
+      "metrics_test": {
+        "MAE": 3.1713516432647637,
+        "RMSE": 4.27051673286896,
+        "R²": 0.447719271453497
+      },
+      "baseline_test": {
+        "MAE": 4.680398055501462,
+        "RMSE": 5.746510869345068,
+        "R²": -1.726568517135263e-05,
+        "Temps (s)": 1.37
+      },
+      "n_inputs": 15,
+      "decision_threshold": null,
+      "origin": "nouvelle_generation",
+      "target": {
+        "name": "age_of_vehicle",
+        "definition": "Âge du véhicule impliqué (années) : profil du parc automobile accidenté.",
+        "classes": null,
+        "count": false
+      },
+      "sizes": {
+        "train": 133266,
+        "validation": 28510,
+        "test": 28583
+      },
+      "figures": [
+        "1_comparaison_modeles.png",
+        "2_reel_vs_predit_residus.png",
+        "4_importance_variables.png"
+      ]
+    },
+    {
+      "id": "chicago_classification",
+      "dataset": "chicago",
+      "task": "classification",
+      "title": "Chicago 2024 — Classification des accidents avec blessé",
+      "champion": "HistGradientBoosting (équilibré)",
+      "selection_metric": "ROC-AUC",
+      "metrique_principale": {
+        "nom": "PR-AUC",
+        "valeur": 0.5572,
+        "baseline": 0.1649673553349432,
+        "baseline_source": "Prévalence de la classe « avec blessé » dans le test (3689 / 22362) : « baseline aléatoire » de la courbe précision-rappel du notebook (cellule 22), calculée ici sur classification_predictions_test.csv"
+      },
+      "metrics_test": {
+        "Accuracy": 0.7487,
+        "Macro-F1": 0.6569,
+        "Precision (classe 1)": 0.3641,
+        "Recall (classe 1)": 0.7013,
+        "F1 (classe 1)": 0.4793,
+        "ROC-AUC": 0.8149,
+        "PR-AUC": 0.5572
+      },
+      "baseline_test": {
+        "PR-AUC": 0.1649673553349432
+      },
+      "n_inputs": 16,
+      "decision_threshold": 0.5,
+      "origin": "equipe",
+      "target": {
+        "name": "target_classification",
+        "definition": "1 si l'accident a fait au moins un blessé (`injuries_total` > 0), 0 sinon. Les entrées décrivent le contexte et le choc initial : le modèle ne prédit pas la survenue d'un accident.",
+        "classes": {
+          "0": "Sans blessé",
+          "1": "Avec blessé"
+        },
+        "count": false
+      },
+      "sizes": {
+        "train": 89445,
+        "validation": null,
+        "test": 22362
+      },
+      "figures": [
+        "1_eda_cible_et_type_choc.png",
+        "2_logreg_vs_C.png",
+        "3_knn_error_vs_k.png",
+        "4_svm_kernels_roc.png",
+        "5_matrices_confusion_comparees.png",
+        "6_roc_et_precision_recall.png",
+        "7_feature_importance_top15.png"
+      ]
+    },
+    {
+      "id": "chicago_regression",
+      "dataset": "chicago",
+      "task": "regression",
+      "title": "Chicago 2024 — Régression du nombre de blessés",
+      "champion": "HistGradientBoosting (Poisson)",
+      "selection_metric": "Déviance de Poisson",
+      "metrique_principale": {
+        "nom": "MAE",
+        "valeur": 0.2938905086664155,
+        "baseline": 0.37302832975922584,
+        "baseline_source": "Baseline (moyenne)"
+      },
+      "metrics_test": {
+        "MAE": 0.2938905086664155,
+        "RMSE": 0.5471046461976864,
+        "R²": 0.17001908968441282,
+        "Déviance de Poisson": 0.6371424491504889
+      },
+      "baseline_test": {
+        "MAE": 0.37302832975922584,
+        "RMSE": 0.6007828592879656,
+        "R²": -0.000834723682827665,
+        "Déviance de Poisson": 0.8553988282442927,
+        "Temps (s)": 0.68
+      },
+      "n_inputs": 16,
+      "decision_threshold": null,
+      "origin": "nouvelle_generation",
+      "target": {
+        "name": "injuries_total",
+        "definition": "Nombre total de blessés de l'accident (`injuries_total`, = `target_regression` de la préparation). Comptage avec beaucoup de zéros.",
+        "classes": null,
+        "count": true
+      },
+      "sizes": {
+        "train": 78259,
+        "validation": 16764,
+        "test": 16784
+      },
+      "figures": [
+        "1_comparaison_modeles.png",
+        "2_reel_vs_predit_residus.png",
+        "4_importance_variables.png"
+      ]
+    },
+    {
+      "id": "metro_classification",
+      "dataset": "metro",
+      "task": "classification",
+      "title": "Metro I-94 — Classification de la charge de trafic",
+      "champion": "HistGradientBoosting (équilibré)",
+      "selection_metric": "Macro-F1",
+      "metrique_principale": {
+        "nom": "Macro-F1",
+        "valeur": 0.9166074414507642,
+        "baseline": 0.16369195174351348,
+        "baseline_source": "Baseline (classe majoritaire)"
+      },
+      "metrics_test": {
+        "Accuracy": 0.9167077378018729,
+        "Balanced accuracy": 0.9164161153595788,
+        "Macro-F1": 0.9166074414507642,
+        "ROC-AUC (OvR)": 0.9834477479874625
+      },
+      "baseline_test": {
+        "Accuracy": 0.3254476753737473,
+        "Balanced accuracy": 0.3333333333333333,
+        "Macro-F1": 0.16369195174351348,
+        "ROC-AUC (OvR)": 0.5,
+        "Temps (s)": 0.16
+      },
+      "n_inputs": 9,
+      "decision_threshold": null,
+      "origin": "nouvelle_generation",
+      "target": {
+        "name": "charge_trafic",
+        "definition": "Charge de trafic horaire : 0 = faible (< 2 213 véh/h), 1 = moyenne, 2 = forte (≥ 4 571 véh/h). Seuils = terciles calculés sur le train par la préparation de l'équipe, figés.",
+        "classes": {
+          "0": "Faible",
+          "1": "Moyenne",
+          "2": "Forte"
+        },
+        "count": false
+      },
+      "sizes": {
+        "train": 28402,
+        "validation": 6086,
+        "test": 6087
+      },
+      "figures": [
+        "1_comparaison_modeles.png",
+        "2_matrice_confusion.png",
+        "4_importance_variables.png"
+      ]
+    },
+    {
+      "id": "metro_regression",
+      "dataset": "metro",
+      "task": "regression",
+      "title": "Metro I-94 — Régression du volume de trafic",
+      "champion": "HistGradientBoosting",
+      "selection_metric": "R²",
+      "metrique_principale": {
+        "nom": "MAE",
+        "valeur": 235.91,
+        "baseline": 805.98,
+        "baseline_source": "1. Régression Linéaire Multiple (Baseline)"
+      },
+      "metrics_test": {
+        "MAE": 235.91,
+        "RMSE": 390.68,
+        "R²": 0.9607
+      },
+      "baseline_test": {
+        "MAE": 805.98,
+        "RMSE": 1024.22,
+        "R²": 0.7297
+      },
+      "n_inputs": 9,
+      "decision_threshold": null,
+      "origin": "equipe",
+      "target": {
+        "name": "target_regression",
+        "definition": "Volume de trafic horaire sur l'autoroute I-94 (`traffic_volume`), en véhicules par heure.",
+        "classes": null,
+        "count": false,
+        "unit": "véh/h"
+      },
+      "sizes": {
+        "train": 32460,
+        "validation": null,
+        "test": 8115
+      },
+      "figures": [
+        "1_regularization_r2_vs_alpha.png",
+        "2_scatter_y_actual_vs_y_pred.png",
+        "3_serie_temporelle_168h.png",
+        "4_distribution_residus.png"
+      ]
+    }
+  ]
+}

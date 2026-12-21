@@ -1,0 +1,3507 @@
+{
+  "meta": {
+    "genere_le": "2026-12-21T14:12:50+00:00",
+    "source": [
+      "DATA_DW/CODES_DFT.csv",
+      "ML_NEW/collision/notebook output/classification/model_card.json",
+      "ML_NEW/collision/notebook output/regression/model_card.json",
+      "ML_NEW/casualty/notebook output/classification/model_card.json",
+      "ML_NEW/casualty/notebook output/regression/model_card.json",
+      "ML_NEW/driver/notebook output/classification/model_card.json",
+      "ML_NEW/driver/notebook output/regression/model_card.json",
+      "ML_NEW/vehicle/notebook output/classification/model_card.json",
+      "ML_NEW/vehicle/notebook output/regression/model_card.json",
+      "ML_NEW/chicago/notebook output/regression/model_card.json",
+      "ML_NEW/metro/notebook output/classification/model_card.json",
+      "ML_NEW/chicago/notebook output/preparation/cleaned_data.csv",
+      "ML_NEW/chicago/notebook output/classification/classification_predictions_test.csv",
+      "ML_NEW/metro/notebook output/preparation/cleaned_data.csv"
+    ],
+    "script": "pipelines/build_codebook.py",
+    "traductions": "pipelines/traductions/ (dft_glossaire.json, dft_exceptions.json, valeurs_hors_dft.json)",
+    "description": "variable -> valeur -> {fr, en}. « en » = libellé d'origine (dictionnaire DfT ou fiche modèle) ; quand la source n'a pas de libellé (heures, mois, catégories de Chicago et de Metro), « en » reprend la valeur brute.",
+    "nb_variables": 78,
+    "nb_valeurs": 769,
+    "variables_formulaires": [
+      "alignment",
+      "bus_or_coach_passenger",
+      "car_passenger",
+      "carriageway_hazards",
+      "casualty_class",
+      "casualty_imd_decile",
+      "casualty_type",
+      "crash_day_of_week",
+      "crash_hour",
+      "crash_month",
+      "day_of_week",
+      "driver_imd_decile",
+      "first_crash_type",
+      "first_road_class",
+      "holiday",
+      "hour",
+      "intersection_related_i",
+      "is_holiday",
+      "journey_purpose_of_driver",
+      "junction_control",
+      "junction_detail",
+      "junction_location",
+      "light_conditions",
+      "lighting_condition",
+      "month",
+      "pedestrian_crossing",
+      "pedestrian_location",
+      "pedestrian_movement",
+      "propulsion_code",
+      "road_defect",
+      "road_surface_conditions",
+      "road_type",
+      "roadway_surface_cond",
+      "second_road_class",
+      "sex_of_casualty",
+      "sex_of_driver",
+      "special_conditions_at_site",
+      "towing_and_articulation",
+      "traffic_control_device",
+      "trafficway_type",
+      "trunk_road_flag",
+      "urban_or_rural_area",
+      "vehicle_left_hand_drive",
+      "vehicle_location_restricted_lane",
+      "vehicle_manoeuvre",
+      "vehicle_type",
+      "weather_condition",
+      "weather_conditions",
+      "weather_main",
+      "weekday"
+    ],
+    "variables_par_modele": {
+      "collision_classification": [
+        "hour",
+        "month",
+        "day_of_week",
+        "first_road_class",
+        "road_type",
+        "junction_detail",
+        "junction_control",
+        "second_road_class",
+        "pedestrian_crossing",
+        "light_conditions",
+        "weather_conditions",
+        "road_surface_conditions",
+        "special_conditions_at_site",
+        "carriageway_hazards",
+        "urban_or_rural_area",
+        "trunk_road_flag"
+      ],
+      "collision_regression": [
+        "hour",
+        "month",
+        "day_of_week",
+        "first_road_class",
+        "road_type",
+        "junction_detail",
+        "junction_control",
+        "second_road_class",
+        "pedestrian_crossing",
+        "light_conditions",
+        "weather_conditions",
+        "road_surface_conditions",
+        "special_conditions_at_site",
+        "carriageway_hazards",
+        "urban_or_rural_area",
+        "trunk_road_flag"
+      ],
+      "casualty_classification": [
+        "casualty_class",
+        "sex_of_casualty",
+        "pedestrian_location",
+        "pedestrian_movement",
+        "car_passenger",
+        "bus_or_coach_passenger",
+        "casualty_type",
+        "casualty_imd_decile",
+        "hour",
+        "day_of_week",
+        "road_type",
+        "junction_detail",
+        "light_conditions",
+        "weather_conditions",
+        "road_surface_conditions",
+        "urban_or_rural_area"
+      ],
+      "casualty_regression": [
+        "casualty_class",
+        "sex_of_casualty",
+        "pedestrian_location",
+        "pedestrian_movement",
+        "car_passenger",
+        "bus_or_coach_passenger",
+        "casualty_type",
+        "casualty_imd_decile",
+        "hour",
+        "day_of_week",
+        "road_type",
+        "light_conditions",
+        "weather_conditions",
+        "road_surface_conditions",
+        "urban_or_rural_area"
+      ],
+      "driver_classification": [
+        "sex_of_driver",
+        "journey_purpose_of_driver",
+        "driver_imd_decile",
+        "vehicle_type",
+        "propulsion_code",
+        "vehicle_manoeuvre",
+        "hour",
+        "day_of_week",
+        "road_type",
+        "light_conditions",
+        "weather_conditions",
+        "road_surface_conditions",
+        "urban_or_rural_area"
+      ],
+      "driver_regression": [
+        "sex_of_driver",
+        "journey_purpose_of_driver",
+        "driver_imd_decile",
+        "vehicle_type",
+        "propulsion_code",
+        "vehicle_manoeuvre",
+        "hour",
+        "day_of_week",
+        "road_type",
+        "light_conditions",
+        "weather_conditions",
+        "road_surface_conditions",
+        "urban_or_rural_area"
+      ],
+      "vehicle_classification": [
+        "vehicle_type",
+        "towing_and_articulation",
+        "vehicle_manoeuvre",
+        "vehicle_location_restricted_lane",
+        "junction_location",
+        "vehicle_left_hand_drive",
+        "propulsion_code",
+        "sex_of_driver",
+        "journey_purpose_of_driver",
+        "hour",
+        "day_of_week",
+        "road_type",
+        "light_conditions",
+        "weather_conditions",
+        "road_surface_conditions",
+        "urban_or_rural_area"
+      ],
+      "vehicle_regression": [
+        "vehicle_type",
+        "propulsion_code",
+        "towing_and_articulation",
+        "vehicle_left_hand_drive",
+        "sex_of_driver",
+        "journey_purpose_of_driver",
+        "driver_imd_decile",
+        "urban_or_rural_area",
+        "road_type",
+        "hour",
+        "day_of_week"
+      ],
+      "chicago_regression": [
+        "crash_hour",
+        "crash_day_of_week",
+        "crash_month",
+        "first_crash_type",
+        "trafficway_type",
+        "traffic_control_device",
+        "weather_condition",
+        "lighting_condition",
+        "alignment",
+        "roadway_surface_cond",
+        "road_defect",
+        "intersection_related_i"
+      ],
+      "metro_classification": [
+        "hour",
+        "weekday",
+        "month",
+        "weather_main",
+        "is_holiday"
+      ],
+      "chicago_classification": [
+        "crash_hour",
+        "crash_day_of_week",
+        "crash_month",
+        "first_crash_type",
+        "trafficway_type",
+        "traffic_control_device",
+        "weather_condition",
+        "lighting_condition",
+        "alignment",
+        "roadway_surface_cond",
+        "road_defect",
+        "intersection_related_i"
+      ],
+      "metro_regression": [
+        "hour",
+        "weekday",
+        "month",
+        "weather_main",
+        "is_holiday",
+        "holiday"
+      ]
+    },
+    "champs_dft_non_traduits": {
+      "police_force": "noms propres (forces de police), non traduits",
+      "local_authority_district": "noms propres (collectivités locales), non traduits",
+      "local_authority_ons_district": "noms propres (collectivités locales, codes ONS), non traduits",
+      "local_authority_highway": "noms propres (autorités routières), non traduits",
+      "local_authority_highway_current": "renvoi vers une liste externe (URL), pas un code",
+      "first_road_number": "champ numérique (numéro de route), codes sentinelles seulement",
+      "second_road_number": "champ numérique (numéro de route), codes sentinelles seulement",
+      "speed_limit": "champ numérique (mph), codes sentinelles seulement",
+      "age_of_driver": "champ numérique (années), code sentinelle seulement",
+      "age_of_casualty": "champ numérique (années), code sentinelle seulement",
+      "engine_capacity_cc": "champ numérique (cm³), code sentinelle seulement",
+      "generic_make_model": "texte libre (marque et modèle), code sentinelle seulement"
+    },
+    "anomalies_sources": [
+      "carriageway_hazards / 0 : libellé absent de la fiche (NaN), repris de CODES_DFT.csv (« None »)",
+      "special_conditions_at_site / 0 : libellé absent de la fiche (NaN), repris de CODES_DFT.csv (« None »)"
+    ]
+  },
+  "variables": {
+    "collision_severity": {
+      "1": {
+        "fr": "Mortelle",
+        "en": "Fatal"
+      },
+      "2": {
+        "fr": "Grave",
+        "en": "Serious"
+      },
+      "3": {
+        "fr": "Légère",
+        "en": "Slight"
+      }
+    },
+    "enhanced_collision_severity": {
+      "1": {
+        "fr": "Mortelle",
+        "en": "Fatal"
+      },
+      "5": {
+        "fr": "Très grave",
+        "en": "Very Serious"
+      },
+      "6": {
+        "fr": "Modérément grave",
+        "en": "Moderately Serious"
+      },
+      "7": {
+        "fr": "Moins grave",
+        "en": "Less Serious"
+      },
+      "3": {
+        "fr": "Légère",
+        "en": "Slight"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "day_of_week": {
+      "1": {
+        "fr": "Dimanche",
+        "en": "Sunday"
+      },
+      "2": {
+        "fr": "Lundi",
+        "en": "Monday"
+      },
+      "3": {
+        "fr": "Mardi",
+        "en": "Tuesday"
+      },
+      "4": {
+        "fr": "Mercredi",
+        "en": "Wednesday"
+      },
+      "5": {
+        "fr": "Jeudi",
+        "en": "Thursday"
+      },
+      "6": {
+        "fr": "Vendredi",
+        "en": "Friday"
+      },
+      "7": {
+        "fr": "Samedi",
+        "en": "Saturday"
+      }
+    },
+    "first_road_class": {
+      "1": {
+        "fr": "Autoroute",
+        "en": "Motorway"
+      },
+      "2": {
+        "fr": "A(M) (route A à statut autoroutier)",
+        "en": "A(M)"
+      },
+      "3": {
+        "fr": "Route A (axe principal)",
+        "en": "A"
+      },
+      "4": {
+        "fr": "Route B (axe secondaire)",
+        "en": "B"
+      },
+      "5": {
+        "fr": "Route C (voie locale)",
+        "en": "C"
+      },
+      "6": {
+        "fr": "Route non classée",
+        "en": "Unclassified"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "road_type": {
+      "1": {
+        "fr": "Rond-point / giratoire",
+        "en": "Roundabout"
+      },
+      "2": {
+        "fr": "Rue à sens unique",
+        "en": "One way street"
+      },
+      "3": {
+        "fr": "Route à chaussées séparées",
+        "en": "Dual carriageway"
+      },
+      "6": {
+        "fr": "Route à chaussée unique",
+        "en": "Single carriageway"
+      },
+      "7": {
+        "fr": "Bretelle",
+        "en": "Slip road"
+      },
+      "9": {
+        "fr": "Inconnu",
+        "en": "Unknown"
+      },
+      "12": {
+        "fr": "Rue à sens unique / bretelle",
+        "en": "One way street/Slip road"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "junction_detail_historic": {
+      "0": {
+        "fr": "Hors intersection (à plus de 20 m)",
+        "en": "Not at junction or within 20 metres"
+      },
+      "1": {
+        "fr": "Rond-point / giratoire",
+        "en": "Roundabout"
+      },
+      "2": {
+        "fr": "Mini-giratoire",
+        "en": "Mini-roundabout"
+      },
+      "3": {
+        "fr": "Carrefour en T ou en baïonnette",
+        "en": "T or staggered junction"
+      },
+      "5": {
+        "fr": "Bretelle",
+        "en": "Slip road"
+      },
+      "6": {
+        "fr": "Carrefour en croix",
+        "en": "Crossroads"
+      },
+      "7": {
+        "fr": "Plus de 4 branches (hors giratoire)",
+        "en": "More than 4 arms (not roundabout)"
+      },
+      "8": {
+        "fr": "Voie d'accès ou entrée privée",
+        "en": "Private drive or entrance"
+      },
+      "9": {
+        "fr": "Autre intersection",
+        "en": "Other junction"
+      },
+      "99": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "junction_detail": {
+      "0": {
+        "fr": "Hors intersection (à plus de 20 m)",
+        "en": "Not at junction or within 20 metres"
+      },
+      "13": {
+        "fr": "Carrefour en T ou en baïonnette",
+        "en": "T or staggered junction"
+      },
+      "16": {
+        "fr": "Carrefour en croix",
+        "en": "Crossroads"
+      },
+      "17": {
+        "fr": "Carrefour à plus de quatre branches (hors giratoire)",
+        "en": "Junction with more than four arms (not roundabout)"
+      },
+      "18": {
+        "fr": "Utilisation d'une voie d'accès ou d'une entrée privée",
+        "en": "Using private drive or entrance"
+      },
+      "19": {
+        "fr": "Autre intersection",
+        "en": "Other junction"
+      },
+      "99": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "junction_control": {
+      "0": {
+        "fr": "Hors intersection (à plus de 20 m)",
+        "en": "Not at junction or within 20 metres"
+      },
+      "1": {
+        "fr": "Personne habilitée",
+        "en": "Authorised person"
+      },
+      "2": {
+        "fr": "Feux tricolores automatiques",
+        "en": "Auto traffic signal"
+      },
+      "3": {
+        "fr": "Panneau stop",
+        "en": "Stop sign"
+      },
+      "4": {
+        "fr": "Cédez-le-passage ou sans signalisation",
+        "en": "Give way or uncontrolled"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      }
+    },
+    "second_road_class": {
+      "0": {
+        "fr": "Hors intersection (à plus de 20 m)",
+        "en": "Not at junction or within 20 metres"
+      },
+      "1": {
+        "fr": "Autoroute",
+        "en": "Motorway"
+      },
+      "2": {
+        "fr": "A(M) (route A à statut autoroutier)",
+        "en": "A(M)"
+      },
+      "3": {
+        "fr": "Route A (axe principal)",
+        "en": "A"
+      },
+      "4": {
+        "fr": "Route B (axe secondaire)",
+        "en": "B"
+      },
+      "5": {
+        "fr": "Route C (voie locale)",
+        "en": "C"
+      },
+      "6": {
+        "fr": "Route non classée",
+        "en": "Unclassified"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration uniquement)",
+        "en": "Unknown (self rep only)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "pedestrian_crossing_human_control_historic": {
+      "0": {
+        "fr": "Aucun à moins de 50 m",
+        "en": "None within 50 metres "
+      },
+      "1": {
+        "fr": "Régulation par un agent de traversée scolaire",
+        "en": "Control by school crossing patrol"
+      },
+      "2": {
+        "fr": "Régulation par une autre personne habilitée",
+        "en": "Control by other authorised person"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      }
+    },
+    "pedestrian_crossing_physical_facilities_historic": {
+      "0": {
+        "fr": "Aucun aménagement de traversée à moins de 50 m",
+        "en": "No physical crossing facilities within 50 metres"
+      },
+      "1": {
+        "fr": "Passage piéton zébré",
+        "en": "Zebra"
+      },
+      "4": {
+        "fr": "Passage piéton à feux hors intersection (pelican, puffin, toucan ou similaire)",
+        "en": "Pelican, puffin, toucan or similar non-junction pedestrian light crossing"
+      },
+      "5": {
+        "fr": "Phase piétonne d'un carrefour à feux",
+        "en": "Pedestrian phase at traffic signal junction"
+      },
+      "7": {
+        "fr": "Passerelle ou passage souterrain",
+        "en": "Footbridge or subway"
+      },
+      "8": {
+        "fr": "Îlot refuge central",
+        "en": "Central refuge"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      }
+    },
+    "pedestrian_crossing": {
+      "0": {
+        "fr": "Aucun aménagement de traversée à moins de 50 m",
+        "en": "No physical crossing facility within 50m"
+      },
+      "11": {
+        "fr": "Traversée régulée par un agent de traversée scolaire",
+        "en": "Human crossing control by school crossing patrol"
+      },
+      "12": {
+        "fr": "Traversée régulée par une autre personne habilitée",
+        "en": "Human crossing control by other authorised person"
+      },
+      "13": {
+        "fr": "Passage piéton zébré",
+        "en": "Zebra crossing"
+      },
+      "14": {
+        "fr": "Passage piéton à feux (pelican, puffin, toucan ou similaire)",
+        "en": "Pedestrian light crossing (pelican or puffin or toucan or similar)"
+      },
+      "15": {
+        "fr": "Phase piétonne d'un carrefour à feux",
+        "en": "Pedestrian phase at traffic signal"
+      },
+      "16": {
+        "fr": "Passerelle ou passage souterrain",
+        "en": "Footbridge or subway"
+      },
+      "17": {
+        "fr": "Îlot refuge central, sans autre régulation",
+        "en": "Central refuge - no other controls"
+      },
+      "99": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "light_conditions": {
+      "1": {
+        "fr": "Plein jour",
+        "en": "Daylight"
+      },
+      "4": {
+        "fr": "Nuit, éclairage allumé",
+        "en": "Darkness - lights lit"
+      },
+      "5": {
+        "fr": "Nuit, éclairage éteint",
+        "en": "Darkness - lights unlit"
+      },
+      "6": {
+        "fr": "Nuit, sans éclairage public",
+        "en": "Darkness - no lighting"
+      },
+      "7": {
+        "fr": "Nuit, éclairage inconnu",
+        "en": "Darkness - lighting unknown"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "weather_conditions": {
+      "1": {
+        "fr": "Beau temps, sans vent fort",
+        "en": "Fine no high winds"
+      },
+      "2": {
+        "fr": "Pluie, sans vent fort",
+        "en": "Raining no high winds"
+      },
+      "3": {
+        "fr": "Neige, sans vent fort",
+        "en": "Snowing no high winds"
+      },
+      "4": {
+        "fr": "Beau temps et vent fort",
+        "en": "Fine + high winds"
+      },
+      "5": {
+        "fr": "Pluie et vent fort",
+        "en": "Raining + high winds"
+      },
+      "6": {
+        "fr": "Neige et vent fort",
+        "en": "Snowing + high winds"
+      },
+      "7": {
+        "fr": "Brouillard ou brume",
+        "en": "Fog or mist"
+      },
+      "8": {
+        "fr": "Autre",
+        "en": "Other"
+      },
+      "9": {
+        "fr": "Inconnu",
+        "en": "Unknown"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "road_surface_conditions": {
+      "1": {
+        "fr": "Sèche",
+        "en": "Dry"
+      },
+      "2": {
+        "fr": "Mouillée ou humide",
+        "en": "Wet or damp"
+      },
+      "3": {
+        "fr": "Enneigée",
+        "en": "Snow"
+      },
+      "4": {
+        "fr": "Gelée ou verglacée",
+        "en": "Frost or ice"
+      },
+      "5": {
+        "fr": "Inondée (plus de 3 cm d'eau)",
+        "en": "Flood over 3cm. deep"
+      },
+      "6": {
+        "fr": "Huile ou gazole",
+        "en": "Oil or diesel"
+      },
+      "7": {
+        "fr": "Boueuse",
+        "en": "Mud"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      }
+    },
+    "special_conditions_at_site": {
+      "0": {
+        "fr": "Aucune",
+        "en": "None"
+      },
+      "1": {
+        "fr": "Feux tricolores hors service",
+        "en": "Auto traffic signal - out"
+      },
+      "2": {
+        "fr": "Feux tricolores partiellement défectueux",
+        "en": "Auto signal part defective"
+      },
+      "3": {
+        "fr": "Signalisation (panneau ou marquage) défectueuse ou masquée",
+        "en": "Road sign or marking defective or obscured"
+      },
+      "4": {
+        "fr": "Travaux routiers",
+        "en": "Roadworks"
+      },
+      "5": {
+        "fr": "Revêtement de chaussée défectueux",
+        "en": "Road surface defective"
+      },
+      "6": {
+        "fr": "Huile ou gazole",
+        "en": "Oil or diesel"
+      },
+      "7": {
+        "fr": "Boue",
+        "en": "Mud"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      }
+    },
+    "carriageway_hazards_historic": {
+      "0": {
+        "fr": "Aucun",
+        "en": "None"
+      },
+      "1": {
+        "fr": "Chargement de véhicule sur la chaussée",
+        "en": "Vehicle load on road"
+      },
+      "2": {
+        "fr": "Autre objet sur la chaussée",
+        "en": "Other object on road"
+      },
+      "3": {
+        "fr": "Accident antérieur",
+        "en": "Previous accident"
+      },
+      "4": {
+        "fr": "Chien sur la chaussée",
+        "en": "Dog on road"
+      },
+      "5": {
+        "fr": "Autre animal sur la chaussée",
+        "en": "Other animal on road"
+      },
+      "6": {
+        "fr": "Piéton sur la chaussée, non blessé",
+        "en": "Pedestrian in carriageway - not injured"
+      },
+      "7": {
+        "fr": "Animal sur la chaussée (hors cheval monté)",
+        "en": "Any animal in carriageway (except ridden horse)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      }
+    },
+    "carriageway_hazards": {
+      "0": {
+        "fr": "Aucun",
+        "en": "None"
+      },
+      "11": {
+        "fr": "Feux tricolores défectueux",
+        "en": "Defective traffic signals"
+      },
+      "12": {
+        "fr": "Signalisation permanente (panneaux ou marquage) défectueuse, masquée ou inadaptée",
+        "en": "Permanent road signing or markings defective or obscured or inadequate"
+      },
+      "13": {
+        "fr": "Travaux routiers",
+        "en": "Roadworks"
+      },
+      "14": {
+        "fr": "Huile ou gazole",
+        "en": "Oil or diesel"
+      },
+      "15": {
+        "fr": "Boue",
+        "en": "Mud"
+      },
+      "16": {
+        "fr": "Chargement tombé d'un véhicule sur la chaussée",
+        "en": "Dislodged vehicle load in carriageway"
+      },
+      "17": {
+        "fr": "Autre objet sur la chaussée",
+        "en": "Other object in carriageway"
+      },
+      "18": {
+        "fr": "Implication dans une collision antérieure",
+        "en": "Involvement with previous collision"
+      },
+      "19": {
+        "fr": "Piéton sur la chaussée, non blessé",
+        "en": "Pedestrian in carriageway - not injured"
+      },
+      "20": {
+        "fr": "Animal sur la chaussée (hors cheval monté)",
+        "en": "Any animal in carriageway (except ridden horse)"
+      },
+      "21": {
+        "fr": "Revêtement de chaussée dégradé ou défectueux",
+        "en": "Poor or defective road surface"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      },
+      "99": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      }
+    },
+    "urban_or_rural_area": {
+      "1": {
+        "fr": "Zone urbaine",
+        "en": "Urban"
+      },
+      "2": {
+        "fr": "Zone rurale",
+        "en": "Rural"
+      },
+      "3": {
+        "fr": "Non attribué",
+        "en": "Unallocated"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "did_police_officer_attend_scene_of_collision": {
+      "1": {
+        "fr": "Oui",
+        "en": "Yes"
+      },
+      "2": {
+        "fr": "Non",
+        "en": "No"
+      },
+      "3": {
+        "fr": "Non : accident signalé par formulaire d'autodéclaration (autodéclaration uniquement)",
+        "en": "No - accident was reported using a self completion  form (self rep only)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "did_police_officer_attend_scene_of_accident": {
+      "1": {
+        "fr": "Oui",
+        "en": "Yes"
+      },
+      "2": {
+        "fr": "Non",
+        "en": "No"
+      },
+      "3": {
+        "fr": "Non : accident signalé par formulaire d'autodéclaration (autodéclaration uniquement)",
+        "en": "No - accident was reported using a self completion  form (self rep only)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "trunk_road_flag": {
+      "1": {
+        "fr": "Réseau routier national (routes gérées par Highways England)",
+        "en": "Trunk (Roads managed by Highways England)"
+      },
+      "2": {
+        "fr": "Hors réseau routier national",
+        "en": "Non-trunk"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "collision_injury_based": {
+      "0": {
+        "fr": "Fondé sur la déclaration de la gravité",
+        "en": "Based on severity reporting"
+      },
+      "1": {
+        "fr": "Fondé sur la déclaration des codes de blessure",
+        "en": "Based on Injury code reporting"
+      }
+    },
+    "vehicle_type": {
+      "1": {
+        "fr": "Vélo",
+        "en": "Pedal cycle"
+      },
+      "2": {
+        "fr": "Moto de 50 cm³ ou moins",
+        "en": "Motorcycle 50cc and under"
+      },
+      "3": {
+        "fr": "Moto de 125 cm³ ou moins",
+        "en": "Motorcycle 125cc and under"
+      },
+      "4": {
+        "fr": "Moto de plus de 125 cm³ et jusqu'à 500 cm³",
+        "en": "Motorcycle over 125cc and up to 500cc"
+      },
+      "5": {
+        "fr": "Moto de plus de 500 cm³",
+        "en": "Motorcycle over 500cc"
+      },
+      "8": {
+        "fr": "Taxi / voiture de transport avec chauffeur (VTC)",
+        "en": "Taxi/Private hire car"
+      },
+      "9": {
+        "fr": "Voiture",
+        "en": "Car"
+      },
+      "10": {
+        "fr": "Minibus (8 à 16 places passagers)",
+        "en": "Minibus (8 - 16 passenger seats)"
+      },
+      "11": {
+        "fr": "Autobus ou autocar (17 places passagers ou plus)",
+        "en": "Bus or coach (17 or more pass seats)"
+      },
+      "16": {
+        "fr": "Cheval monté",
+        "en": "Ridden horse"
+      },
+      "17": {
+        "fr": "Véhicule agricole",
+        "en": "Agricultural vehicle"
+      },
+      "18": {
+        "fr": "Tramway",
+        "en": "Tram"
+      },
+      "19": {
+        "fr": "Camionnette / utilitaire de 3,5 t de PTAC ou moins",
+        "en": "Van / Goods 3.5 tonnes mgw or under"
+      },
+      "20": {
+        "fr": "Poids lourd de plus de 3,5 t et de moins de 7,5 t",
+        "en": "Goods over 3.5t. and under 7.5t"
+      },
+      "21": {
+        "fr": "Poids lourd de 7,5 t de PTAC et plus",
+        "en": "Goods 7.5 tonnes mgw and over"
+      },
+      "22": {
+        "fr": "Scooter pour personne à mobilité réduite",
+        "en": "Mobility scooter"
+      },
+      "23": {
+        "fr": "Moto électrique",
+        "en": "Electric motorcycle"
+      },
+      "90": {
+        "fr": "Autre véhicule",
+        "en": "Other vehicle"
+      },
+      "97": {
+        "fr": "Moto de cylindrée inconnue",
+        "en": "Motorcycle - unknown cc"
+      },
+      "98": {
+        "fr": "Véhicule de transport de marchandises, poids inconnu",
+        "en": "Goods vehicle - unknown weight"
+      },
+      "99": {
+        "fr": "Type de véhicule inconnu (autodéclaration uniquement)",
+        "en": "Unknown vehicle type (self rep only)"
+      },
+      "103": {
+        "fr": "Moto : scooter (1979–1998)",
+        "en": "Motorcycle - Scooter (1979-1998)"
+      },
+      "104": {
+        "fr": "Moto (1979–1998)",
+        "en": "Motorcycle (1979-1998)"
+      },
+      "105": {
+        "fr": "Moto avec side-car (1979–1998)",
+        "en": "Motorcycle - Combination (1979-1998)"
+      },
+      "106": {
+        "fr": "Moto de plus de 125 cm³ (1999–2004)",
+        "en": "Motorcycle over 125cc (1999-2004)"
+      },
+      "108": {
+        "fr": "Taxi (hors voitures de transport avec chauffeur) (1979–2004)",
+        "en": "Taxi (excluding private hire cars) (1979-2004)"
+      },
+      "109": {
+        "fr": "Voiture (y compris voitures de transport avec chauffeur) (1979–2004)",
+        "en": "Car (including private hire cars) (1979-2004)"
+      },
+      "110": {
+        "fr": "Minibus / camping-car (1979–1998)",
+        "en": "Minibus/Motor caravan (1979-1998)"
+      },
+      "113": {
+        "fr": "Poids lourd de plus de 3,5 t (1979–1998)",
+        "en": "Goods over 3.5 tonnes (1979-1998)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "towing_and_articulation": {
+      "0": {
+        "fr": "Ni remorque ni articulation",
+        "en": "No tow/articulation"
+      },
+      "1": {
+        "fr": "Véhicule articulé",
+        "en": "Articulated vehicle"
+      },
+      "2": {
+        "fr": "Remorque double ou multiple",
+        "en": "Double or multiple trailer"
+      },
+      "3": {
+        "fr": "Caravane",
+        "en": "Caravan"
+      },
+      "4": {
+        "fr": "Remorque simple",
+        "en": "Single trailer"
+      },
+      "5": {
+        "fr": "Autre remorquage",
+        "en": "Other tow"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "vehicle_manoeuvre_historic": {
+      "1": {
+        "fr": "Recule (marche arrière)",
+        "en": "Reversing"
+      },
+      "2": {
+        "fr": "En stationnement",
+        "en": "Parked"
+      },
+      "3": {
+        "fr": "À l'arrêt, attend pour repartir (bloqué)",
+        "en": "Waiting to go - held up"
+      },
+      "4": {
+        "fr": "Ralentit ou s'arrête",
+        "en": "Slowing or stopping"
+      },
+      "5": {
+        "fr": "Démarre",
+        "en": "Moving off"
+      },
+      "6": {
+        "fr": "Fait demi-tour",
+        "en": "U-turn"
+      },
+      "7": {
+        "fr": "Tourne à gauche",
+        "en": "Turning left"
+      },
+      "8": {
+        "fr": "Attend pour tourner à gauche",
+        "en": "Waiting to turn left"
+      },
+      "9": {
+        "fr": "Tourne à droite",
+        "en": "Turning right"
+      },
+      "10": {
+        "fr": "Attend pour tourner à droite",
+        "en": "Waiting to turn right"
+      },
+      "11": {
+        "fr": "Change de voie vers la gauche",
+        "en": "Changing lane to left"
+      },
+      "12": {
+        "fr": "Change de voie vers la droite",
+        "en": "Changing lane to right"
+      },
+      "13": {
+        "fr": "Dépasse un véhicule en mouvement, par la droite (côté opposé au trottoir)",
+        "en": "Overtaking moving vehicle - offside"
+      },
+      "14": {
+        "fr": "Dépasse un véhicule à l'arrêt, par la droite (côté opposé au trottoir)",
+        "en": "Overtaking static vehicle - offside"
+      },
+      "15": {
+        "fr": "Dépasse par la gauche (côté trottoir)",
+        "en": "Overtaking - nearside"
+      },
+      "16": {
+        "fr": "Poursuit sa route, virage à gauche",
+        "en": "Going ahead left-hand bend"
+      },
+      "17": {
+        "fr": "Poursuit sa route, virage à droite",
+        "en": "Going ahead right-hand bend"
+      },
+      "18": {
+        "fr": "Poursuit sa route, autre cas",
+        "en": "Going ahead other"
+      },
+      "99": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "vehicle_manoeuvre": {
+      "1": {
+        "fr": "Recule (marche arrière)",
+        "en": "Reversing"
+      },
+      "2": {
+        "fr": "En stationnement",
+        "en": "Parked"
+      },
+      "3": {
+        "fr": "À l'arrêt, attend pour avancer",
+        "en": "Waiting to go ahead"
+      },
+      "4": {
+        "fr": "Ralentit ou s'arrête",
+        "en": "Slowing or stopping"
+      },
+      "5": {
+        "fr": "Démarre",
+        "en": "Moving off"
+      },
+      "6": {
+        "fr": "Fait demi-tour",
+        "en": "U-turn"
+      },
+      "7": {
+        "fr": "Tourne à gauche",
+        "en": "Turning left"
+      },
+      "8": {
+        "fr": "Attend pour tourner à gauche",
+        "en": "Waiting to turn left"
+      },
+      "9": {
+        "fr": "Tourne à droite",
+        "en": "Turning right"
+      },
+      "10": {
+        "fr": "Attend pour tourner à droite",
+        "en": "Waiting to turn right"
+      },
+      "11": {
+        "fr": "Change de voie vers la gauche",
+        "en": "Changing lane to left"
+      },
+      "12": {
+        "fr": "Change de voie vers la droite",
+        "en": "Changing lane to right"
+      },
+      "13": {
+        "fr": "Dépasse un véhicule en mouvement par sa droite (côté opposé au trottoir)",
+        "en": "Over taking moving vehicle on its offside"
+      },
+      "14": {
+        "fr": "Dépasse un véhicule à l'arrêt par sa droite (côté opposé au trottoir)",
+        "en": "Overtaking stationary vehicle on its offside"
+      },
+      "15": {
+        "fr": "Dépasse par la gauche (côté passager, le plus proche du trottoir)",
+        "en": "Overtaking on nearside (passengers side nearest kerb)"
+      },
+      "19": {
+        "fr": "Poursuit sa route (tout droit)",
+        "en": "Going ahead"
+      },
+      "20": {
+        "fr": "Se gare",
+        "en": "Parking"
+      },
+      "99": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "vehicle_direction_from": {
+      "0": {
+        "fr": "En stationnement",
+        "en": "Parked"
+      },
+      "1": {
+        "fr": "Nord",
+        "en": "North"
+      },
+      "2": {
+        "fr": "Nord-est",
+        "en": "North East"
+      },
+      "3": {
+        "fr": "Est",
+        "en": "East"
+      },
+      "4": {
+        "fr": "Sud-est",
+        "en": "South East"
+      },
+      "5": {
+        "fr": "Sud",
+        "en": "South"
+      },
+      "6": {
+        "fr": "Sud-ouest",
+        "en": "South West"
+      },
+      "7": {
+        "fr": "Ouest",
+        "en": "West"
+      },
+      "8": {
+        "fr": "Nord-ouest",
+        "en": "North West"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "vehicle_direction_to": {
+      "0": {
+        "fr": "En stationnement",
+        "en": "Parked"
+      },
+      "1": {
+        "fr": "Nord",
+        "en": "North"
+      },
+      "2": {
+        "fr": "Nord-est",
+        "en": "North East"
+      },
+      "3": {
+        "fr": "Est",
+        "en": "East"
+      },
+      "4": {
+        "fr": "Sud-est",
+        "en": "South East"
+      },
+      "5": {
+        "fr": "Sud",
+        "en": "South"
+      },
+      "6": {
+        "fr": "Sud-ouest",
+        "en": "South West"
+      },
+      "7": {
+        "fr": "Ouest",
+        "en": "West"
+      },
+      "8": {
+        "fr": "Nord-ouest",
+        "en": "North West"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "vehicle_location_restricted_lane_historic": {
+      "0": {
+        "fr": "Sur la chaussée principale, hors voie réservée",
+        "en": "On main c'way - not in restricted lane"
+      },
+      "1": {
+        "fr": "Voie de tramway ou de métro léger",
+        "en": "Tram/Light rail track"
+      },
+      "2": {
+        "fr": "Couloir de bus",
+        "en": "Bus lane"
+      },
+      "3": {
+        "fr": "Site propre bus (y compris bus guidé)",
+        "en": "Busway (including guided busway)"
+      },
+      "4": {
+        "fr": "Bande cyclable (sur la chaussée principale)",
+        "en": "Cycle lane (on main carriageway)"
+      },
+      "5": {
+        "fr": "Piste cyclable ou trottoir partagé (hors chaussée principale)",
+        "en": "Cycleway or shared use footway (not part of  main carriageway)"
+      },
+      "6": {
+        "fr": "Sur une aire d'arrêt ou la bande d'arrêt d'urgence",
+        "en": "On lay-by or hard shoulder"
+      },
+      "7": {
+        "fr": "Entre sur une aire d'arrêt ou la bande d'arrêt d'urgence",
+        "en": "Entering lay-by or hard shoulder"
+      },
+      "8": {
+        "fr": "Quitte une aire d'arrêt ou la bande d'arrêt d'urgence",
+        "en": "Leaving lay-by or hard shoulder"
+      },
+      "9": {
+        "fr": "Trottoir",
+        "en": "Footway (pavement)"
+      },
+      "10": {
+        "fr": "Hors chaussée",
+        "en": "Not on carriageway"
+      },
+      "99": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "vehicle_location_restricted_lane": {
+      "0": {
+        "fr": "Sur la chaussée principale (hors voie réservée)",
+        "en": "On main carriageway (not in restricted lane)"
+      },
+      "1": {
+        "fr": "Voie de tramway ou de métro léger",
+        "en": "Tram or Light rail track"
+      },
+      "2": {
+        "fr": "Couloir de bus ou site propre bus",
+        "en": "Bus lane or Busway"
+      },
+      "4": {
+        "fr": "Bande cyclable (sur la chaussée principale)",
+        "en": "Cycle lane (on main carriageway)"
+      },
+      "5": {
+        "fr": "Piste cyclable ou trottoir partagé (hors chaussée principale)",
+        "en": "Cycleway or shared use footway (not part of main carriageway)"
+      },
+      "6": {
+        "fr": "Aire d'arrêt ou bande d'arrêt d'urgence",
+        "en": "Lay-by or hard shoulder"
+      },
+      "9": {
+        "fr": "Trottoir",
+        "en": "Footway (pavement)"
+      },
+      "99": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "junction_location": {
+      "0": {
+        "fr": "Hors intersection (à plus de 20 m)",
+        "en": "Not at or within 20 metres of junction"
+      },
+      "1": {
+        "fr": "À l'approche de l'intersection, ou en attente / stationné à son approche",
+        "en": "Approaching junction or waiting/parked at junction approach"
+      },
+      "2": {
+        "fr": "Intersection franchie, ou en attente / stationné à sa sortie",
+        "en": "Cleared junction or waiting/parked at junction exit"
+      },
+      "3": {
+        "fr": "Sort du giratoire",
+        "en": "Leaving roundabout"
+      },
+      "4": {
+        "fr": "Entre dans le giratoire",
+        "en": "Entering roundabout"
+      },
+      "5": {
+        "fr": "Quitte la route principale",
+        "en": "Leaving main road"
+      },
+      "6": {
+        "fr": "S'engage sur la route principale",
+        "en": "Entering main road"
+      },
+      "7": {
+        "fr": "S'insère depuis une bretelle",
+        "en": "Entering from slip road"
+      },
+      "8": {
+        "fr": "Au milieu de l'intersection (sur le giratoire ou sur la route principale)",
+        "en": "Mid Junction - on roundabout or on main road"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "skidding_and_overturning": {
+      "0": {
+        "fr": "Aucun",
+        "en": "None"
+      },
+      "1": {
+        "fr": "Dérapage",
+        "en": "Skidded"
+      },
+      "2": {
+        "fr": "Dérapage et retournement",
+        "en": "Skidded and overturned"
+      },
+      "3": {
+        "fr": "Mise en portefeuille",
+        "en": "Jackknifed"
+      },
+      "4": {
+        "fr": "Mise en portefeuille et retournement",
+        "en": "Jackknifed and overturned"
+      },
+      "5": {
+        "fr": "Retournement",
+        "en": "Overturned"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "hit_object_in_carriageway": {
+      "0": {
+        "fr": "Aucun",
+        "en": "None"
+      },
+      "1": {
+        "fr": "Accident antérieur",
+        "en": "Previous accident"
+      },
+      "2": {
+        "fr": "Travaux routiers",
+        "en": "Road works"
+      },
+      "4": {
+        "fr": "Véhicule en stationnement",
+        "en": "Parked vehicle"
+      },
+      "5": {
+        "fr": "Pont (voûte ou tablier)",
+        "en": "Bridge (roof)"
+      },
+      "6": {
+        "fr": "Pont (paroi latérale)",
+        "en": "Bridge (side)"
+      },
+      "7": {
+        "fr": "Borne ou îlot refuge",
+        "en": "Bollard or refuge"
+      },
+      "8": {
+        "fr": "Portière ouverte d'un véhicule",
+        "en": "Open door of vehicle"
+      },
+      "9": {
+        "fr": "Îlot central de giratoire",
+        "en": "Central island of roundabout"
+      },
+      "10": {
+        "fr": "Bordure de trottoir",
+        "en": "Kerb"
+      },
+      "11": {
+        "fr": "Autre objet",
+        "en": "Other object"
+      },
+      "12": {
+        "fr": "Animal (hors cheval monté)",
+        "en": "Any animal (except ridden horse)"
+      },
+      "99": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "vehicle_leaving_carriageway": {
+      "0": {
+        "fr": "N'a pas quitté la chaussée",
+        "en": "Did not leave carriageway"
+      },
+      "1": {
+        "fr": "Sortie par la gauche (côté trottoir)",
+        "en": "Nearside"
+      },
+      "2": {
+        "fr": "Sortie par la gauche (côté trottoir), avec rebond",
+        "en": "Nearside and rebounded"
+      },
+      "3": {
+        "fr": "Tout droit à une intersection",
+        "en": "Straight ahead at junction"
+      },
+      "4": {
+        "fr": "Sortie par la droite, sur le terre-plein central",
+        "en": "Offside on to central reservation"
+      },
+      "5": {
+        "fr": "Sortie par la droite, sur le terre-plein central, avec rebond",
+        "en": "Offside on to centrl res + rebounded"
+      },
+      "6": {
+        "fr": "Sortie par la droite, terre-plein central franchi",
+        "en": "Offside - crossed central reservation"
+      },
+      "7": {
+        "fr": "Sortie par la droite (côté opposé au trottoir)",
+        "en": "Offside"
+      },
+      "8": {
+        "fr": "Sortie par la droite (côté opposé au trottoir), avec rebond",
+        "en": "Offside and rebounded"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "hit_object_off_carriageway": {
+      "0": {
+        "fr": "Aucun",
+        "en": "None"
+      },
+      "1": {
+        "fr": "Panneau ou feu de signalisation",
+        "en": "Road sign or traffic signal"
+      },
+      "2": {
+        "fr": "Lampadaire",
+        "en": "Lamp post"
+      },
+      "3": {
+        "fr": "Poteau télégraphique ou électrique",
+        "en": "Telegraph or electricity pole"
+      },
+      "4": {
+        "fr": "Arbre",
+        "en": "Tree"
+      },
+      "5": {
+        "fr": "Arrêt de bus ou abribus",
+        "en": "Bus stop or bus shelter"
+      },
+      "6": {
+        "fr": "Glissière de sécurité centrale",
+        "en": "Central crash barrier"
+      },
+      "7": {
+        "fr": "Glissière de sécurité latérale (gauche ou droite)",
+        "en": "Near/Offside crash barrier"
+      },
+      "8": {
+        "fr": "Immergé dans l'eau",
+        "en": "Submerged in water"
+      },
+      "9": {
+        "fr": "Tombé dans un fossé",
+        "en": "Entered ditch"
+      },
+      "10": {
+        "fr": "Autre obstacle fixe",
+        "en": "Other permanent object"
+      },
+      "11": {
+        "fr": "Mur ou clôture",
+        "en": "Wall or fence"
+      },
+      "99": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "first_point_of_impact": {
+      "0": {
+        "fr": "Aucun choc",
+        "en": "Did not impact"
+      },
+      "1": {
+        "fr": "Avant",
+        "en": "Front"
+      },
+      "2": {
+        "fr": "Arrière",
+        "en": "Back"
+      },
+      "3": {
+        "fr": "Côté droit (côté opposé au trottoir)",
+        "en": "Offside"
+      },
+      "4": {
+        "fr": "Côté gauche (côté trottoir)",
+        "en": "Nearside"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "vehicle_left_hand_drive": {
+      "1": {
+        "fr": "Non (volant à droite)",
+        "en": "No"
+      },
+      "2": {
+        "fr": "Oui (volant à gauche)",
+        "en": "Yes"
+      },
+      "9": {
+        "fr": "Inconnu",
+        "en": "Unknown"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "journey_purpose_of_driver_historic": {
+      "1": {
+        "fr": "Trajet dans le cadre du travail",
+        "en": "Journey as part of work"
+      },
+      "2": {
+        "fr": "Trajet domicile-travail",
+        "en": "Commuting to/from work"
+      },
+      "3": {
+        "fr": "Accompagnement d'un élève à l'école (aller ou retour)",
+        "en": "Taking pupil to/from school"
+      },
+      "4": {
+        "fr": "Élève se rendant à l'école ou en revenant",
+        "en": "Pupil riding to/from school"
+      },
+      "5": {
+        "fr": "Autre",
+        "en": "Other"
+      },
+      "6": {
+        "fr": "Non connu",
+        "en": "Not known"
+      },
+      "15": {
+        "fr": "Autre / non connu",
+        "en": "Other/Not known"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "journey_purpose_of_driver": {
+      "1": {
+        "fr": "Trajet dans le cadre du travail",
+        "en": "Journey as part of work"
+      },
+      "2": {
+        "fr": "Trajet domicile-travail",
+        "en": "Commuting to or from work"
+      },
+      "6": {
+        "fr": "Non connu ou non demandé",
+        "en": "Not known or not requested"
+      },
+      "7": {
+        "fr": "Trajet scolaire ou accompagnement scolaire",
+        "en": "Education and educational escort"
+      },
+      "8": {
+        "fr": "Véhicule d'urgence en intervention (gyrophare bleu)",
+        "en": "Emergency vehicle (blue light) on response"
+      },
+      "9": {
+        "fr": "Motif personnel ou loisirs",
+        "en": "Personal business or leisure"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "sex_of_driver": {
+      "1": {
+        "fr": "Homme",
+        "en": "Male"
+      },
+      "2": {
+        "fr": "Femme",
+        "en": "Female"
+      },
+      "3": {
+        "fr": "Non connu",
+        "en": "Not known"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "age_band_of_driver": {
+      "1": {
+        "fr": "0 à 5 ans",
+        "en": "0 - 5"
+      },
+      "2": {
+        "fr": "6 à 10 ans",
+        "en": "6 - 10"
+      },
+      "3": {
+        "fr": "11 à 15 ans",
+        "en": "11 - 15"
+      },
+      "4": {
+        "fr": "16 à 20 ans",
+        "en": "16 - 20"
+      },
+      "5": {
+        "fr": "21 à 25 ans",
+        "en": "21 - 25"
+      },
+      "6": {
+        "fr": "26 à 35 ans",
+        "en": "26 - 35"
+      },
+      "7": {
+        "fr": "36 à 45 ans",
+        "en": "36 - 45"
+      },
+      "8": {
+        "fr": "46 à 55 ans",
+        "en": "46 - 55"
+      },
+      "9": {
+        "fr": "56 à 65 ans",
+        "en": "56 - 65"
+      },
+      "10": {
+        "fr": "66 à 75 ans",
+        "en": "66 - 75"
+      },
+      "11": {
+        "fr": "Plus de 75 ans",
+        "en": "Over 75"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "propulsion_code": {
+      "1": {
+        "fr": "Essence",
+        "en": "Petrol"
+      },
+      "2": {
+        "fr": "Diesel (gazole)",
+        "en": "Heavy oil"
+      },
+      "3": {
+        "fr": "Électrique",
+        "en": "Electric"
+      },
+      "4": {
+        "fr": "Vapeur",
+        "en": "Steam"
+      },
+      "5": {
+        "fr": "Gaz",
+        "en": "Gas"
+      },
+      "6": {
+        "fr": "Essence / gaz (GPL)",
+        "en": "Petrol/Gas (LPG)"
+      },
+      "7": {
+        "fr": "Gaz / bicarburation",
+        "en": "Gas/Bi-fuel"
+      },
+      "8": {
+        "fr": "Hybride électrique",
+        "en": "Hybrid electric"
+      },
+      "9": {
+        "fr": "Gaz / diesel",
+        "en": "Gas Diesel"
+      },
+      "10": {
+        "fr": "Nouvelle technologie de carburant",
+        "en": "New fuel technology"
+      },
+      "11": {
+        "fr": "Pile à combustible",
+        "en": "Fuel cells"
+      },
+      "12": {
+        "fr": "Diesel-électrique",
+        "en": "Electric diesel"
+      },
+      "-1": {
+        "fr": "Non défini",
+        "en": "Undefined"
+      }
+    },
+    "driver_imd_decile": {
+      "1": {
+        "fr": "10 % les plus défavorisés",
+        "en": "Most deprived 10%"
+      },
+      "2": {
+        "fr": "Plus défavorisés, 10–20 %",
+        "en": "More deprived 10-20%"
+      },
+      "3": {
+        "fr": "Plus défavorisés, 20–30 %",
+        "en": "More deprived 20-30%"
+      },
+      "4": {
+        "fr": "Plus défavorisés, 30–40 %",
+        "en": "More deprived 30-40%"
+      },
+      "5": {
+        "fr": "Plus défavorisés, 40–50 %",
+        "en": "More deprived 40-50%"
+      },
+      "6": {
+        "fr": "Moins défavorisés, 40–50 %",
+        "en": "Less deprived 40-50%"
+      },
+      "7": {
+        "fr": "Moins défavorisés, 30–40 %",
+        "en": "Less deprived 30-40%"
+      },
+      "8": {
+        "fr": "Moins défavorisés, 20–30 %",
+        "en": "Less deprived 20-30%"
+      },
+      "9": {
+        "fr": "Moins défavorisés, 10–20 %",
+        "en": "Less deprived 10-20%"
+      },
+      "10": {
+        "fr": "10 % les moins défavorisés",
+        "en": "Least deprived 10%"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "escooter_flag": {
+      "1": {
+        "fr": "Le véhicule était une trottinette électrique",
+        "en": "Vehicle was an e-scooter"
+      },
+      "0": {
+        "fr": "Le véhicule n'était pas une trottinette électrique",
+        "en": "Vehicle was not an e-scooter"
+      }
+    },
+    "driver_distance_banding": {
+      "1": {
+        "fr": "Collision à moins de 5 km du code postal de résidence du conducteur",
+        "en": "Collision occurred within 5km of drivers home postcode"
+      },
+      "2": {
+        "fr": "Collision entre 5,001 et 10 km du code postal de résidence du conducteur",
+        "en": "Collision occurred between 5.001 and 10km of drivers home postcode"
+      },
+      "3": {
+        "fr": "Collision entre 10,001 et 20 km du code postal de résidence du conducteur",
+        "en": "Collision occurred between 10.001 and 20km of drivers home postcode"
+      },
+      "4": {
+        "fr": "Collision entre 20,001 et 100 km du code postal de résidence du conducteur",
+        "en": "Collision occurred between 20.001 and 100km of drivers home postcode"
+      },
+      "5": {
+        "fr": "Collision à plus de 100 km du code postal de résidence du conducteur",
+        "en": "Collision occurred over 100km of drivers home postcode"
+      }
+    },
+    "casualty_class": {
+      "1": {
+        "fr": "Conducteur, cycliste, motard ou cavalier",
+        "en": "Driver or rider"
+      },
+      "2": {
+        "fr": "Passager",
+        "en": "Passenger"
+      },
+      "3": {
+        "fr": "Piéton",
+        "en": "Pedestrian"
+      }
+    },
+    "sex_of_casualty": {
+      "1": {
+        "fr": "Homme",
+        "en": "Male"
+      },
+      "2": {
+        "fr": "Femme",
+        "en": "Female"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "age_band_of_casualty": {
+      "1": {
+        "fr": "0 à 5 ans",
+        "en": "0 - 5"
+      },
+      "2": {
+        "fr": "6 à 10 ans",
+        "en": "6 - 10"
+      },
+      "3": {
+        "fr": "11 à 15 ans",
+        "en": "11 - 15"
+      },
+      "4": {
+        "fr": "16 à 20 ans",
+        "en": "16 - 20"
+      },
+      "5": {
+        "fr": "21 à 25 ans",
+        "en": "21 - 25"
+      },
+      "6": {
+        "fr": "26 à 35 ans",
+        "en": "26 - 35"
+      },
+      "7": {
+        "fr": "36 à 45 ans",
+        "en": "36 - 45"
+      },
+      "8": {
+        "fr": "46 à 55 ans",
+        "en": "46 - 55"
+      },
+      "9": {
+        "fr": "56 à 65 ans",
+        "en": "56 - 65"
+      },
+      "10": {
+        "fr": "66 à 75 ans",
+        "en": "66 - 75"
+      },
+      "11": {
+        "fr": "Plus de 75 ans",
+        "en": "Over 75"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "casualty_severity": {
+      "1": {
+        "fr": "Tué",
+        "en": "Fatal"
+      },
+      "2": {
+        "fr": "Blessé grave",
+        "en": "Serious"
+      },
+      "3": {
+        "fr": "Blessé léger",
+        "en": "Slight"
+      }
+    },
+    "enhanced_casualty_severity": {
+      "1": {
+        "fr": "Tué",
+        "en": "Fatal"
+      },
+      "5": {
+        "fr": "Blessé très grave",
+        "en": "Very Serious"
+      },
+      "6": {
+        "fr": "Blessé modérément grave",
+        "en": "Moderately Serious"
+      },
+      "7": {
+        "fr": "Blessé moins grave",
+        "en": "Less Serious"
+      },
+      "3": {
+        "fr": "Blessé léger",
+        "en": "Slight"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "pedestrian_location": {
+      "0": {
+        "fr": "N'est pas un piéton",
+        "en": "Not a Pedestrian"
+      },
+      "1": {
+        "fr": "Traverse sur un passage piéton",
+        "en": "Crossing on pedestrian crossing facility"
+      },
+      "2": {
+        "fr": "Traverse dans la zone de lignes en zigzag, avant le passage",
+        "en": "Crossing in zig-zag approach lines"
+      },
+      "3": {
+        "fr": "Traverse dans la zone de lignes en zigzag, après le passage",
+        "en": "Crossing in zig-zag exit lines"
+      },
+      "4": {
+        "fr": "Traverse ailleurs, à moins de 50 m d'un passage piéton",
+        "en": "Crossing elsewhere within 50m. of pedestrian crossing"
+      },
+      "5": {
+        "fr": "Sur la chaussée, traverse ailleurs",
+        "en": "In carriageway, crossing elsewhere"
+      },
+      "6": {
+        "fr": "Sur le trottoir ou l'accotement",
+        "en": "On footway or verge"
+      },
+      "7": {
+        "fr": "Sur un refuge, un îlot central ou le terre-plein central",
+        "en": "On refuge, central island or central reservation"
+      },
+      "8": {
+        "fr": "Au centre de la chaussée, hors refuge, îlot ou terre-plein central",
+        "en": "In centre of carriageway - not on refuge, island or central reservation"
+      },
+      "9": {
+        "fr": "Sur la chaussée, ne traverse pas",
+        "en": "In carriageway, not crossing"
+      },
+      "10": {
+        "fr": "Inconnu ou autre",
+        "en": "Unknown or other"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "pedestrian_movement": {
+      "0": {
+        "fr": "N'est pas un piéton",
+        "en": "Not a Pedestrian"
+      },
+      "1": {
+        "fr": "Traverse depuis la gauche du conducteur (côté trottoir)",
+        "en": "Crossing from driver's nearside"
+      },
+      "2": {
+        "fr": "Traverse depuis la gauche (côté trottoir), masqué par un véhicule en stationnement ou à l'arrêt",
+        "en": "Crossing from nearside - masked by parked or stationary vehicle"
+      },
+      "3": {
+        "fr": "Traverse depuis la droite du conducteur (côté opposé au trottoir)",
+        "en": "Crossing from driver's offside"
+      },
+      "4": {
+        "fr": "Traverse depuis la droite (côté opposé au trottoir), masqué par un véhicule en stationnement ou à l'arrêt",
+        "en": "Crossing from offside - masked by  parked or stationary vehicle"
+      },
+      "5": {
+        "fr": "Sur la chaussée, immobile, ne traverse pas (debout ou en train de jouer)",
+        "en": "In carriageway, stationary - not crossing  (standing or playing)"
+      },
+      "6": {
+        "fr": "Sur la chaussée, immobile, ne traverse pas (debout ou en train de jouer), masqué par un véhicule en stationnement ou à l'arrêt",
+        "en": "In carriageway, stationary - not crossing  (standing or playing) - masked by parked or stationary vehicle"
+      },
+      "7": {
+        "fr": "Marche sur la chaussée, face à la circulation",
+        "en": "Walking along in carriageway, facing traffic"
+      },
+      "8": {
+        "fr": "Marche sur la chaussée, dos à la circulation",
+        "en": "Walking along in carriageway, back to traffic"
+      },
+      "9": {
+        "fr": "Inconnu ou autre",
+        "en": "Unknown or other"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "car_passenger": {
+      "0": {
+        "fr": "N'est pas passager d'une voiture",
+        "en": "Not car passenger"
+      },
+      "1": {
+        "fr": "Passager avant",
+        "en": "Front seat passenger"
+      },
+      "2": {
+        "fr": "Passager arrière",
+        "en": "Rear seat passenger"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "bus_or_coach_passenger": {
+      "0": {
+        "fr": "N'est pas passager d'un autobus ou d'un autocar",
+        "en": "Not a bus or coach passenger"
+      },
+      "1": {
+        "fr": "En train de monter",
+        "en": "Boarding"
+      },
+      "2": {
+        "fr": "En train de descendre",
+        "en": "Alighting"
+      },
+      "3": {
+        "fr": "Passager debout",
+        "en": "Standing passenger"
+      },
+      "4": {
+        "fr": "Passager assis",
+        "en": "Seated passenger"
+      },
+      "9": {
+        "fr": "Inconnu (autodéclaration)",
+        "en": "unknown (self reported)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "pedestrian_road_maintenance_worker": {
+      "0": {
+        "fr": "Non / sans objet",
+        "en": "No / Not applicable"
+      },
+      "1": {
+        "fr": "Oui",
+        "en": "Yes"
+      },
+      "2": {
+        "fr": "Non connu",
+        "en": "Not Known"
+      },
+      "3": {
+        "fr": "Probable",
+        "en": "Probable"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "casualty_type": {
+      "0": {
+        "fr": "Piéton",
+        "en": "Pedestrian"
+      },
+      "1": {
+        "fr": "Cycliste",
+        "en": "Cyclist"
+      },
+      "2": {
+        "fr": "Conducteur ou passager de moto de 50 cm³ ou moins",
+        "en": "Motorcycle 50cc and under rider or passenger"
+      },
+      "3": {
+        "fr": "Conducteur ou passager de moto de 125 cm³ ou moins",
+        "en": "Motorcycle 125cc and under rider or passenger"
+      },
+      "4": {
+        "fr": "Conducteur ou passager de moto de plus de 125 cm³ et jusqu'à 500 cm³",
+        "en": "Motorcycle over 125cc and up to 500cc rider or  passenger"
+      },
+      "5": {
+        "fr": "Conducteur ou passager de moto de plus de 500 cm³",
+        "en": "Motorcycle over 500cc rider or passenger"
+      },
+      "8": {
+        "fr": "Occupant de taxi / VTC",
+        "en": "Taxi/Private hire car occupant"
+      },
+      "9": {
+        "fr": "Occupant de voiture",
+        "en": "Car occupant"
+      },
+      "10": {
+        "fr": "Occupant de minibus (8 à 16 places passagers)",
+        "en": "Minibus (8 - 16 passenger seats) occupant"
+      },
+      "11": {
+        "fr": "Occupant d'autobus ou d'autocar (17 places passagers ou plus)",
+        "en": "Bus or coach occupant (17 or more pass seats)"
+      },
+      "16": {
+        "fr": "Cavalier",
+        "en": "Horse rider"
+      },
+      "17": {
+        "fr": "Occupant de véhicule agricole",
+        "en": "Agricultural vehicle occupant"
+      },
+      "18": {
+        "fr": "Occupant de tramway",
+        "en": "Tram occupant"
+      },
+      "19": {
+        "fr": "Occupant de camionnette / utilitaire (3,5 t de PTAC ou moins)",
+        "en": "Van / Goods vehicle (3.5 tonnes mgw or under) occupant"
+      },
+      "20": {
+        "fr": "Occupant de poids lourd (plus de 3,5 t et moins de 7,5 t)",
+        "en": "Goods vehicle (over 3.5t. and under 7.5t.) occupant"
+      },
+      "21": {
+        "fr": "Occupant de poids lourd (7,5 t de PTAC et plus)",
+        "en": "Goods vehicle (7.5 tonnes mgw and over) occupant"
+      },
+      "22": {
+        "fr": "Conducteur de scooter pour personne à mobilité réduite",
+        "en": "Mobility scooter rider"
+      },
+      "23": {
+        "fr": "Conducteur ou passager de moto électrique",
+        "en": "Electric motorcycle rider or passenger"
+      },
+      "90": {
+        "fr": "Occupant d'un autre véhicule",
+        "en": "Other vehicle occupant"
+      },
+      "97": {
+        "fr": "Conducteur ou passager de moto de cylindrée inconnue",
+        "en": "Motorcycle - unknown cc rider or passenger"
+      },
+      "98": {
+        "fr": "Occupant de véhicule de transport de marchandises (poids inconnu)",
+        "en": "Goods vehicle (unknown weight) occupant"
+      },
+      "99": {
+        "fr": "Type de véhicule inconnu (autodéclaration uniquement)",
+        "en": "Unknown vehicle type (self rep only)"
+      },
+      "103": {
+        "fr": "Moto : scooter (1979–1998)",
+        "en": "Motorcycle - Scooter (1979-1998)"
+      },
+      "104": {
+        "fr": "Moto (1979–1998)",
+        "en": "Motorcycle (1979-1998)"
+      },
+      "105": {
+        "fr": "Moto avec side-car (1979–1998)",
+        "en": "Motorcycle - Combination (1979-1998)"
+      },
+      "106": {
+        "fr": "Moto de plus de 125 cm³ (1999–2004)",
+        "en": "Motorcycle over 125cc (1999-2004)"
+      },
+      "108": {
+        "fr": "Taxi (hors voitures de transport avec chauffeur) (1979–2004)",
+        "en": "Taxi (excluding private hire cars) (1979-2004)"
+      },
+      "109": {
+        "fr": "Voiture (y compris voitures de transport avec chauffeur) (1979–2004)",
+        "en": "Car (including private hire cars) (1979-2004)"
+      },
+      "110": {
+        "fr": "Minibus / camping-car (1979–1998)",
+        "en": "Minibus/Motor caravan (1979-1998)"
+      },
+      "113": {
+        "fr": "Poids lourd de plus de 3,5 t (1979–1998)",
+        "en": "Goods over 3.5 tonnes (1979-1998)"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "casualty_imd_decile": {
+      "1": {
+        "fr": "10 % les plus défavorisés",
+        "en": "Most deprived 10%"
+      },
+      "2": {
+        "fr": "Plus défavorisés, 10–20 %",
+        "en": "More deprived 10-20%"
+      },
+      "3": {
+        "fr": "Plus défavorisés, 20–30 %",
+        "en": "More deprived 20-30%"
+      },
+      "4": {
+        "fr": "Plus défavorisés, 30–40 %",
+        "en": "More deprived 30-40%"
+      },
+      "5": {
+        "fr": "Plus défavorisés, 40–50 %",
+        "en": "More deprived 40-50%"
+      },
+      "6": {
+        "fr": "Moins défavorisés, 40–50 %",
+        "en": "Less deprived 40-50%"
+      },
+      "7": {
+        "fr": "Moins défavorisés, 30–40 %",
+        "en": "Less deprived 30-40%"
+      },
+      "8": {
+        "fr": "Moins défavorisés, 20–30 %",
+        "en": "Less deprived 20-30%"
+      },
+      "9": {
+        "fr": "Moins défavorisés, 10–20 %",
+        "en": "Less deprived 10-20%"
+      },
+      "10": {
+        "fr": "10 % les moins défavorisés",
+        "en": "Least deprived 10%"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "casualty_injury_based": {
+      "0": {
+        "fr": "Fondé sur la déclaration de la gravité",
+        "en": "Based on severity reporting"
+      },
+      "1": {
+        "fr": "Fondé sur la déclaration des codes de blessure",
+        "en": "Based on Injury code reporting"
+      }
+    },
+    "casualty_distance_banding": {
+      "1": {
+        "fr": "Collision à moins de 5 km du code postal de résidence de la victime",
+        "en": "Collision occurred within 5km of casualties home postcode"
+      },
+      "2": {
+        "fr": "Collision entre 5,001 et 10 km du code postal de résidence de la victime",
+        "en": "Collision occurred between 5.001 and 10km of casualties home postcode"
+      },
+      "3": {
+        "fr": "Collision entre 10,001 et 20 km du code postal de résidence de la victime",
+        "en": "Collision occurred between 10.001 and 20km of casualties home postcode"
+      },
+      "4": {
+        "fr": "Collision entre 20,001 et 100 km du code postal de résidence de la victime",
+        "en": "Collision occurred between 20.001 and 100km of casualties home postcode"
+      },
+      "5": {
+        "fr": "Collision à plus de 100 km du code postal de résidence de la victime",
+        "en": "Collision occurred over 100km of casualties home postcode"
+      },
+      "-1": {
+        "fr": "Donnée manquante ou hors plage",
+        "en": "Data missing or out of range"
+      }
+    },
+    "hour": {
+      "0": {
+        "fr": "0 h",
+        "en": "0"
+      },
+      "1": {
+        "fr": "1 h",
+        "en": "1"
+      },
+      "2": {
+        "fr": "2 h",
+        "en": "2"
+      },
+      "3": {
+        "fr": "3 h",
+        "en": "3"
+      },
+      "4": {
+        "fr": "4 h",
+        "en": "4"
+      },
+      "5": {
+        "fr": "5 h",
+        "en": "5"
+      },
+      "6": {
+        "fr": "6 h",
+        "en": "6"
+      },
+      "7": {
+        "fr": "7 h",
+        "en": "7"
+      },
+      "8": {
+        "fr": "8 h",
+        "en": "8"
+      },
+      "9": {
+        "fr": "9 h",
+        "en": "9"
+      },
+      "10": {
+        "fr": "10 h",
+        "en": "10"
+      },
+      "11": {
+        "fr": "11 h",
+        "en": "11"
+      },
+      "12": {
+        "fr": "12 h",
+        "en": "12"
+      },
+      "13": {
+        "fr": "13 h",
+        "en": "13"
+      },
+      "14": {
+        "fr": "14 h",
+        "en": "14"
+      },
+      "15": {
+        "fr": "15 h",
+        "en": "15"
+      },
+      "16": {
+        "fr": "16 h",
+        "en": "16"
+      },
+      "17": {
+        "fr": "17 h",
+        "en": "17"
+      },
+      "18": {
+        "fr": "18 h",
+        "en": "18"
+      },
+      "19": {
+        "fr": "19 h",
+        "en": "19"
+      },
+      "20": {
+        "fr": "20 h",
+        "en": "20"
+      },
+      "21": {
+        "fr": "21 h",
+        "en": "21"
+      },
+      "22": {
+        "fr": "22 h",
+        "en": "22"
+      },
+      "23": {
+        "fr": "23 h",
+        "en": "23"
+      }
+    },
+    "month": {
+      "1": {
+        "fr": "Janvier",
+        "en": "1"
+      },
+      "2": {
+        "fr": "Février",
+        "en": "2"
+      },
+      "3": {
+        "fr": "Mars",
+        "en": "3"
+      },
+      "4": {
+        "fr": "Avril",
+        "en": "4"
+      },
+      "5": {
+        "fr": "Mai",
+        "en": "5"
+      },
+      "6": {
+        "fr": "Juin",
+        "en": "6"
+      },
+      "7": {
+        "fr": "Juillet",
+        "en": "7"
+      },
+      "8": {
+        "fr": "Août",
+        "en": "8"
+      },
+      "9": {
+        "fr": "Septembre",
+        "en": "9"
+      },
+      "10": {
+        "fr": "Octobre",
+        "en": "10"
+      },
+      "11": {
+        "fr": "Novembre",
+        "en": "11"
+      },
+      "12": {
+        "fr": "Décembre",
+        "en": "12"
+      }
+    },
+    "crash_day_of_week": {
+      "1": {
+        "fr": "Dimanche",
+        "en": "1"
+      },
+      "2": {
+        "fr": "Lundi",
+        "en": "2"
+      },
+      "3": {
+        "fr": "Mardi",
+        "en": "3"
+      },
+      "4": {
+        "fr": "Mercredi",
+        "en": "4"
+      },
+      "5": {
+        "fr": "Jeudi",
+        "en": "5"
+      },
+      "6": {
+        "fr": "Vendredi",
+        "en": "6"
+      },
+      "7": {
+        "fr": "Samedi",
+        "en": "7"
+      }
+    },
+    "weekday": {
+      "0": {
+        "fr": "Lundi",
+        "en": "0"
+      },
+      "1": {
+        "fr": "Mardi",
+        "en": "1"
+      },
+      "2": {
+        "fr": "Mercredi",
+        "en": "2"
+      },
+      "3": {
+        "fr": "Jeudi",
+        "en": "3"
+      },
+      "4": {
+        "fr": "Vendredi",
+        "en": "4"
+      },
+      "5": {
+        "fr": "Samedi",
+        "en": "5"
+      },
+      "6": {
+        "fr": "Dimanche",
+        "en": "6"
+      }
+    },
+    "first_crash_type": {
+      "ANGLE": {
+        "fr": "Collision en angle",
+        "en": "ANGLE"
+      },
+      "ANIMAL": {
+        "fr": "Collision avec un animal",
+        "en": "ANIMAL"
+      },
+      "FIXED OBJECT": {
+        "fr": "Collision avec un obstacle fixe",
+        "en": "FIXED OBJECT"
+      },
+      "HEAD ON": {
+        "fr": "Collision frontale",
+        "en": "HEAD ON"
+      },
+      "OTHER NONCOLLISION": {
+        "fr": "Autre événement sans collision",
+        "en": "OTHER NONCOLLISION"
+      },
+      "OTHER OBJECT": {
+        "fr": "Collision avec un autre objet",
+        "en": "OTHER OBJECT"
+      },
+      "OVERTURNED": {
+        "fr": "Retournement du véhicule",
+        "en": "OVERTURNED"
+      },
+      "PARKED MOTOR VEHICLE": {
+        "fr": "Collision avec un véhicule en stationnement",
+        "en": "PARKED MOTOR VEHICLE"
+      },
+      "PEDALCYCLIST": {
+        "fr": "Collision avec un cycliste",
+        "en": "PEDALCYCLIST"
+      },
+      "PEDESTRIAN": {
+        "fr": "Collision avec un piéton",
+        "en": "PEDESTRIAN"
+      },
+      "REAR END": {
+        "fr": "Collision arrière",
+        "en": "REAR END"
+      },
+      "REAR TO FRONT": {
+        "fr": "Arrière contre avant",
+        "en": "REAR TO FRONT"
+      },
+      "REAR TO REAR": {
+        "fr": "Arrière contre arrière",
+        "en": "REAR TO REAR"
+      },
+      "REAR TO SIDE": {
+        "fr": "Arrière contre côté",
+        "en": "REAR TO SIDE"
+      },
+      "SIDESWIPE OPPOSITE DIRECTION": {
+        "fr": "Accrochage latéral, sens opposés",
+        "en": "SIDESWIPE OPPOSITE DIRECTION"
+      },
+      "SIDESWIPE SAME DIRECTION": {
+        "fr": "Accrochage latéral, même sens",
+        "en": "SIDESWIPE SAME DIRECTION"
+      },
+      "TRAIN": {
+        "fr": "Collision avec un train",
+        "en": "TRAIN"
+      },
+      "TURNING": {
+        "fr": "Collision lors d'un changement de direction",
+        "en": "TURNING"
+      },
+      "UNKNOWN": {
+        "fr": "Inconnu",
+        "en": "UNKNOWN"
+      },
+      "INCONNU": {
+        "fr": "Inconnu",
+        "en": "INCONNU"
+      },
+      "AUTRE_RARE": {
+        "fr": "Autre (catégories rares regroupées)",
+        "en": "AUTRE_RARE"
+      }
+    },
+    "trafficway_type": {
+      "ALLEY": {
+        "fr": "Ruelle",
+        "en": "ALLEY"
+      },
+      "CENTER TURN LANE": {
+        "fr": "Voie centrale de tourne-à-gauche",
+        "en": "CENTER TURN LANE"
+      },
+      "DIVIDED - W/MEDIAN (NOT RAISED)": {
+        "fr": "Chaussées séparées, terre-plein non surélevé",
+        "en": "DIVIDED - W/MEDIAN (NOT RAISED)"
+      },
+      "DIVIDED - W/MEDIAN BARRIER": {
+        "fr": "Chaussées séparées, terre-plein avec barrière",
+        "en": "DIVIDED - W/MEDIAN BARRIER"
+      },
+      "DRIVEWAY": {
+        "fr": "Voie d'accès privée",
+        "en": "DRIVEWAY"
+      },
+      "FIVE POINT, OR MORE": {
+        "fr": "Carrefour à cinq branches ou plus",
+        "en": "FIVE POINT, OR MORE"
+      },
+      "FOUR WAY": {
+        "fr": "Carrefour à quatre branches",
+        "en": "FOUR WAY"
+      },
+      "L-INTERSECTION": {
+        "fr": "Intersection en L",
+        "en": "L-INTERSECTION"
+      },
+      "NOT DIVIDED": {
+        "fr": "Chaussée non séparée",
+        "en": "NOT DIVIDED"
+      },
+      "NOT REPORTED": {
+        "fr": "Non renseigné",
+        "en": "NOT REPORTED"
+      },
+      "ONE-WAY": {
+        "fr": "Sens unique",
+        "en": "ONE-WAY"
+      },
+      "OTHER": {
+        "fr": "Autre",
+        "en": "OTHER"
+      },
+      "PARKING LOT": {
+        "fr": "Parc de stationnement",
+        "en": "PARKING LOT"
+      },
+      "RAMP": {
+        "fr": "Bretelle",
+        "en": "RAMP"
+      },
+      "ROUNDABOUT": {
+        "fr": "Rond-point / giratoire",
+        "en": "ROUNDABOUT"
+      },
+      "T-INTERSECTION": {
+        "fr": "Intersection en T",
+        "en": "T-INTERSECTION"
+      },
+      "TRAFFIC ROUTE": {
+        "fr": "Itinéraire de circulation",
+        "en": "TRAFFIC ROUTE"
+      },
+      "UNKNOWN": {
+        "fr": "Inconnu",
+        "en": "UNKNOWN"
+      },
+      "UNKNOWN INTERSECTION TYPE": {
+        "fr": "Type d'intersection inconnu",
+        "en": "UNKNOWN INTERSECTION TYPE"
+      },
+      "Y-INTERSECTION": {
+        "fr": "Intersection en Y",
+        "en": "Y-INTERSECTION"
+      },
+      "INCONNU": {
+        "fr": "Inconnu",
+        "en": "INCONNU"
+      },
+      "AUTRE_RARE": {
+        "fr": "Autre (catégories rares regroupées)",
+        "en": "AUTRE_RARE"
+      }
+    },
+    "traffic_control_device": {
+      "BICYCLE CROSSING SIGN": {
+        "fr": "Panneau de traversée cyclable",
+        "en": "BICYCLE CROSSING SIGN"
+      },
+      "DELINEATORS": {
+        "fr": "Délinéateurs (balises)",
+        "en": "DELINEATORS"
+      },
+      "FLASHING CONTROL SIGNAL": {
+        "fr": "Signal de régulation clignotant",
+        "en": "FLASHING CONTROL SIGNAL"
+      },
+      "LANE USE MARKING": {
+        "fr": "Marquage d'affectation des voies",
+        "en": "LANE USE MARKING"
+      },
+      "NO CONTROLS": {
+        "fr": "Aucune signalisation",
+        "en": "NO CONTROLS"
+      },
+      "NO PASSING": {
+        "fr": "Interdiction de dépasser",
+        "en": "NO PASSING"
+      },
+      "OTHER": {
+        "fr": "Autre",
+        "en": "OTHER"
+      },
+      "OTHER RAILROAD CROSSING": {
+        "fr": "Autre signalisation de passage à niveau",
+        "en": "OTHER RAILROAD CROSSING"
+      },
+      "OTHER REG. SIGN": {
+        "fr": "Autre panneau de prescription",
+        "en": "OTHER REG. SIGN"
+      },
+      "OTHER WARNING SIGN": {
+        "fr": "Autre panneau de danger",
+        "en": "OTHER WARNING SIGN"
+      },
+      "PEDESTRIAN CROSSING SIGN": {
+        "fr": "Panneau de passage piéton",
+        "en": "PEDESTRIAN CROSSING SIGN"
+      },
+      "POLICE/FLAGMAN": {
+        "fr": "Police / signaleur",
+        "en": "POLICE/FLAGMAN"
+      },
+      "RAILROAD CROSSING GATE": {
+        "fr": "Barrière de passage à niveau",
+        "en": "RAILROAD CROSSING GATE"
+      },
+      "RR CROSSING SIGN": {
+        "fr": "Panneau de passage à niveau",
+        "en": "RR CROSSING SIGN"
+      },
+      "SCHOOL ZONE": {
+        "fr": "Zone scolaire",
+        "en": "SCHOOL ZONE"
+      },
+      "STOP SIGN/FLASHER": {
+        "fr": "Panneau stop / feu clignotant",
+        "en": "STOP SIGN/FLASHER"
+      },
+      "TRAFFIC SIGNAL": {
+        "fr": "Feux tricolores",
+        "en": "TRAFFIC SIGNAL"
+      },
+      "UNKNOWN": {
+        "fr": "Inconnu",
+        "en": "UNKNOWN"
+      },
+      "YIELD": {
+        "fr": "Cédez-le-passage",
+        "en": "YIELD"
+      },
+      "INCONNU": {
+        "fr": "Inconnu",
+        "en": "INCONNU"
+      },
+      "AUTRE_RARE": {
+        "fr": "Autre (catégories rares regroupées)",
+        "en": "AUTRE_RARE"
+      }
+    },
+    "weather_condition": {
+      "BLOWING SAND, SOIL, DIRT": {
+        "fr": "Vent de sable, de terre ou de poussière",
+        "en": "BLOWING SAND, SOIL, DIRT"
+      },
+      "BLOWING SNOW": {
+        "fr": "Neige soufflée par le vent",
+        "en": "BLOWING SNOW"
+      },
+      "CLEAR": {
+        "fr": "Temps clair",
+        "en": "CLEAR"
+      },
+      "CLOUDY/OVERCAST": {
+        "fr": "Nuageux / couvert",
+        "en": "CLOUDY/OVERCAST"
+      },
+      "FOG/SMOKE/HAZE": {
+        "fr": "Brouillard / fumée / brume sèche",
+        "en": "FOG/SMOKE/HAZE"
+      },
+      "FREEZING RAIN/DRIZZLE": {
+        "fr": "Pluie ou bruine verglaçante",
+        "en": "FREEZING RAIN/DRIZZLE"
+      },
+      "OTHER": {
+        "fr": "Autre",
+        "en": "OTHER"
+      },
+      "RAIN": {
+        "fr": "Pluie",
+        "en": "RAIN"
+      },
+      "SEVERE CROSS WIND GATE": {
+        "fr": "Vent de travers violent",
+        "en": "SEVERE CROSS WIND GATE"
+      },
+      "SLEET/HAIL": {
+        "fr": "Grésil / grêle",
+        "en": "SLEET/HAIL"
+      },
+      "SNOW": {
+        "fr": "Neige",
+        "en": "SNOW"
+      },
+      "UNKNOWN": {
+        "fr": "Inconnu",
+        "en": "UNKNOWN"
+      },
+      "INCONNU": {
+        "fr": "Inconnu",
+        "en": "INCONNU"
+      },
+      "AUTRE_RARE": {
+        "fr": "Autre (catégories rares regroupées)",
+        "en": "AUTRE_RARE"
+      }
+    },
+    "lighting_condition": {
+      "DARKNESS": {
+        "fr": "Nuit (obscurité)",
+        "en": "DARKNESS"
+      },
+      "DARKNESS, LIGHTED ROAD": {
+        "fr": "Nuit, route éclairée",
+        "en": "DARKNESS, LIGHTED ROAD"
+      },
+      "DAWN": {
+        "fr": "Aube",
+        "en": "DAWN"
+      },
+      "DAYLIGHT": {
+        "fr": "Plein jour",
+        "en": "DAYLIGHT"
+      },
+      "DUSK": {
+        "fr": "Crépuscule",
+        "en": "DUSK"
+      },
+      "UNKNOWN": {
+        "fr": "Inconnu",
+        "en": "UNKNOWN"
+      },
+      "INCONNU": {
+        "fr": "Inconnu",
+        "en": "INCONNU"
+      },
+      "AUTRE_RARE": {
+        "fr": "Autre (catégories rares regroupées)",
+        "en": "AUTRE_RARE"
+      }
+    },
+    "alignment": {
+      "STRAIGHT AND LEVEL": {
+        "fr": "Ligne droite, à plat",
+        "en": "STRAIGHT AND LEVEL"
+      },
+      "STRAIGHT ON GRADE": {
+        "fr": "Ligne droite, en pente",
+        "en": "STRAIGHT ON GRADE"
+      },
+      "STRAIGHT ON HILLCREST": {
+        "fr": "Ligne droite, en sommet de côte",
+        "en": "STRAIGHT ON HILLCREST"
+      },
+      "CURVE, LEVEL": {
+        "fr": "Virage, à plat",
+        "en": "CURVE, LEVEL"
+      },
+      "CURVE ON GRADE": {
+        "fr": "Virage, en pente",
+        "en": "CURVE ON GRADE"
+      },
+      "CURVE ON HILLCREST": {
+        "fr": "Virage, en sommet de côte",
+        "en": "CURVE ON HILLCREST"
+      },
+      "UNKNOWN": {
+        "fr": "Inconnu",
+        "en": "UNKNOWN"
+      },
+      "INCONNU": {
+        "fr": "Inconnu",
+        "en": "INCONNU"
+      },
+      "AUTRE_RARE": {
+        "fr": "Autre (catégories rares regroupées)",
+        "en": "AUTRE_RARE"
+      }
+    },
+    "roadway_surface_cond": {
+      "DRY": {
+        "fr": "Sèche",
+        "en": "DRY"
+      },
+      "WET": {
+        "fr": "Mouillée",
+        "en": "WET"
+      },
+      "SNOW OR SLUSH": {
+        "fr": "Neige ou neige fondante",
+        "en": "SNOW OR SLUSH"
+      },
+      "ICE": {
+        "fr": "Verglacée",
+        "en": "ICE"
+      },
+      "SAND, MUD, DIRT": {
+        "fr": "Sable, boue ou terre",
+        "en": "SAND, MUD, DIRT"
+      },
+      "OTHER": {
+        "fr": "Autre",
+        "en": "OTHER"
+      },
+      "UNKNOWN": {
+        "fr": "Inconnu",
+        "en": "UNKNOWN"
+      },
+      "INCONNU": {
+        "fr": "Inconnu",
+        "en": "INCONNU"
+      },
+      "AUTRE_RARE": {
+        "fr": "Autre (catégories rares regroupées)",
+        "en": "AUTRE_RARE"
+      }
+    },
+    "road_defect": {
+      "NO DEFECTS": {
+        "fr": "Aucun défaut",
+        "en": "NO DEFECTS"
+      },
+      "DEBRIS ON ROADWAY": {
+        "fr": "Débris sur la chaussée",
+        "en": "DEBRIS ON ROADWAY"
+      },
+      "RUT, HOLES": {
+        "fr": "Ornières, nids-de-poule",
+        "en": "RUT, HOLES"
+      },
+      "SHOULDER DEFECT": {
+        "fr": "Défaut de l'accotement",
+        "en": "SHOULDER DEFECT"
+      },
+      "WORN SURFACE": {
+        "fr": "Revêtement usé",
+        "en": "WORN SURFACE"
+      },
+      "OTHER": {
+        "fr": "Autre",
+        "en": "OTHER"
+      },
+      "UNKNOWN": {
+        "fr": "Inconnu",
+        "en": "UNKNOWN"
+      },
+      "INCONNU": {
+        "fr": "Inconnu",
+        "en": "INCONNU"
+      },
+      "AUTRE_RARE": {
+        "fr": "Autre (catégories rares regroupées)",
+        "en": "AUTRE_RARE"
+      }
+    },
+    "intersection_related_i": {
+      "Y": {
+        "fr": "Oui",
+        "en": "Y"
+      },
+      "N": {
+        "fr": "Non",
+        "en": "N"
+      },
+      "-1": {
+        "fr": "Inconnu",
+        "en": "-1"
+      },
+      "UNKNOWN": {
+        "fr": "Inconnu",
+        "en": "UNKNOWN"
+      },
+      "INCONNU": {
+        "fr": "Inconnu",
+        "en": "INCONNU"
+      },
+      "AUTRE_RARE": {
+        "fr": "Autre (catégories rares regroupées)",
+        "en": "AUTRE_RARE"
+      }
+    },
+    "weather_main": {
+      "Clear": {
+        "fr": "Ciel dégagé",
+        "en": "Clear"
+      },
+      "Clouds": {
+        "fr": "Nuageux",
+        "en": "Clouds"
+      },
+      "Drizzle": {
+        "fr": "Bruine",
+        "en": "Drizzle"
+      },
+      "Fog": {
+        "fr": "Brouillard",
+        "en": "Fog"
+      },
+      "Haze": {
+        "fr": "Brume sèche",
+        "en": "Haze"
+      },
+      "Mist": {
+        "fr": "Brume",
+        "en": "Mist"
+      },
+      "Rain": {
+        "fr": "Pluie",
+        "en": "Rain"
+      },
+      "Smoke": {
+        "fr": "Fumée",
+        "en": "Smoke"
+      },
+      "Snow": {
+        "fr": "Neige",
+        "en": "Snow"
+      },
+      "Squall": {
+        "fr": "Grain (rafales soudaines)",
+        "en": "Squall"
+      },
+      "Thunderstorm": {
+        "fr": "Orage",
+        "en": "Thunderstorm"
+      },
+      "INCONNU": {
+        "fr": "Inconnu",
+        "en": "INCONNU"
+      },
+      "AUTRE_RARE": {
+        "fr": "Autre (catégories rares regroupées)",
+        "en": "AUTRE_RARE"
+      }
+    },
+    "is_holiday": {
+      "0": {
+        "fr": "Jour ordinaire",
+        "en": "0"
+      },
+      "1": {
+        "fr": "Jour férié",
+        "en": "1"
+      }
+    },
+    "holiday": {
+      "0": {
+        "fr": "Jour ordinaire",
+        "en": "0"
+      },
+      "1": {
+        "fr": "Jour férié",
+        "en": "1"
+      },
+      "None": {
+        "fr": "Aucun (jour ordinaire)",
+        "en": "None"
+      },
+      "New Years Day": {
+        "fr": "Jour de l'An",
+        "en": "New Years Day"
+      },
+      "Martin Luther King Jr Day": {
+        "fr": "Journée Martin Luther King",
+        "en": "Martin Luther King Jr Day"
+      },
+      "Washingtons Birthday": {
+        "fr": "Anniversaire de Washington",
+        "en": "Washingtons Birthday"
+      },
+      "Memorial Day": {
+        "fr": "Memorial Day (jour du Souvenir)",
+        "en": "Memorial Day"
+      },
+      "Independence Day": {
+        "fr": "Fête de l'Indépendance",
+        "en": "Independence Day"
+      },
+      "State Fair": {
+        "fr": "Foire de l'État (State Fair)",
+        "en": "State Fair"
+      },
+      "Labor Day": {
+        "fr": "Fête du Travail (Labor Day)",
+        "en": "Labor Day"
+      },
+      "Columbus Day": {
+        "fr": "Jour de Christophe Colomb",
+        "en": "Columbus Day"
+      },
+      "Veterans Day": {
+        "fr": "Journée des anciens combattants",
+        "en": "Veterans Day"
+      },
+      "Thanksgiving Day": {
+        "fr": "Thanksgiving",
+        "en": "Thanksgiving Day"
+      },
+      "Christmas Day": {
+        "fr": "Noël",
+        "en": "Christmas Day"
+      }
+    },
+    "crash_hour": {
+      "0": {
+        "fr": "0 h",
+        "en": "0"
+      },
+      "1": {
+        "fr": "1 h",
+        "en": "1"
+      },
+      "2": {
+        "fr": "2 h",
+        "en": "2"
+      },
+      "3": {
+        "fr": "3 h",
+        "en": "3"
+      },
+      "4": {
+        "fr": "4 h",
+        "en": "4"
+      },
+      "5": {
+        "fr": "5 h",
+        "en": "5"
+      },
+      "6": {
+        "fr": "6 h",
+        "en": "6"
+      },
+      "7": {
+        "fr": "7 h",
+        "en": "7"
+      },
+      "8": {
+        "fr": "8 h",
+        "en": "8"
+      },
+      "9": {
+        "fr": "9 h",
+        "en": "9"
+      },
+      "10": {
+        "fr": "10 h",
+        "en": "10"
+      },
+      "11": {
+        "fr": "11 h",
+        "en": "11"
+      },
+      "12": {
+        "fr": "12 h",
+        "en": "12"
+      },
+      "13": {
+        "fr": "13 h",
+        "en": "13"
+      },
+      "14": {
+        "fr": "14 h",
+        "en": "14"
+      },
+      "15": {
+        "fr": "15 h",
+        "en": "15"
+      },
+      "16": {
+        "fr": "16 h",
+        "en": "16"
+      },
+      "17": {
+        "fr": "17 h",
+        "en": "17"
+      },
+      "18": {
+        "fr": "18 h",
+        "en": "18"
+      },
+      "19": {
+        "fr": "19 h",
+        "en": "19"
+      },
+      "20": {
+        "fr": "20 h",
+        "en": "20"
+      },
+      "21": {
+        "fr": "21 h",
+        "en": "21"
+      },
+      "22": {
+        "fr": "22 h",
+        "en": "22"
+      },
+      "23": {
+        "fr": "23 h",
+        "en": "23"
+      }
+    },
+    "crash_month": {
+      "1": {
+        "fr": "Janvier",
+        "en": "1"
+      },
+      "2": {
+        "fr": "Février",
+        "en": "2"
+      },
+      "3": {
+        "fr": "Mars",
+        "en": "3"
+      },
+      "4": {
+        "fr": "Avril",
+        "en": "4"
+      },
+      "5": {
+        "fr": "Mai",
+        "en": "5"
+      },
+      "6": {
+        "fr": "Juin",
+        "en": "6"
+      },
+      "7": {
+        "fr": "Juillet",
+        "en": "7"
+      },
+      "8": {
+        "fr": "Août",
+        "en": "8"
+      },
+      "9": {
+        "fr": "Septembre",
+        "en": "9"
+      },
+      "10": {
+        "fr": "Octobre",
+        "en": "10"
+      },
+      "11": {
+        "fr": "Novembre",
+        "en": "11"
+      },
+      "12": {
+        "fr": "Décembre",
+        "en": "12"
+      }
+    }
+  }
+}

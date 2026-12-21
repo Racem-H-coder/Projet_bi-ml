@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Mire d’aperçu · rapport Power BI</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #07090c;
+        color: #f3f1ea;
+        font-family: "Overpass", "Arial Narrow", system-ui, sans-serif;
+        overflow: hidden;
+      }
+      svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .texte {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        gap: 0.6rem;
+        padding: 1rem;
+      }
+      .signal {
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-size: clamp(0.55rem, 1.2vw, 0.85rem);
+      }
+      .ambre {
+        color: #ffb020;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(1rem, 3.4vw, 2.6rem);
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0;
+        color: #b9c0c9;
+        font-family: system-ui, sans-serif;
+        font-size: clamp(0.6rem, 1.3vw, 1rem);
+      }
+    </style>
+  </head>
+  <body>
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="f" cx="50%" cy="50%" r="70%">
+          <stop offset="0" stop-color="#1d2a33" />
+          <stop offset="0.6" stop-color="#0d1217" />
+          <stop offset="1" stop-color="#050709" />
+        </radialGradient>
+        <pattern id="g" width="100" height="100" patternUnits="userSpaceOnUse">
+          <path d="M100 0H0V100" fill="none" stroke="#f3f1ea" stroke-opacity="0.07" />
+        </pattern>
+      </defs>
+      <rect width="1600" height="900" fill="url(#f)" />
+      <rect width="1600" height="900" fill="url(#g)" />
+      <g fill="none" stroke="#35e0d2">
+        <circle cx="800" cy="450" r="340" stroke-opacity="0.35" stroke-width="2" />
+        <circle cx="800" cy="450" r="230" stroke-opacity="0.18" stroke-dasharray="6 10" />
+        <path d="M420 450h760M800 90v720" stroke-opacity="0.2" />
+      </g>
+      <g opacity="0.6">
+        <rect x="590" y="660" width="60" height="40" fill="#f3f1ea" />
+        <rect x="650" y="660" width="60" height="40" fill="#ffb020" />
+        <rect x="710" y="660" width="60" height="40" fill="#35e0d2" />
+        <rect x="770" y="660" width="60" height="40" fill="#3ddc84" />
+        <rect x="830" y="660" width="60" height="40" fill="#4c7dff" />
+        <rect x="890" y="660" width="60" height="40" fill="#ff3b30" />
+        <rect x="950" y="660" width="60" height="40" fill="#1a2027" />
+      </g>
+    </svg>
+    <div class="texte">
+      <span class="signal ambre">Mire d’aperçu · Power BI</span>
+      <h1 id="page">Rapport non publié</h1>
+      <p>Cette mire remplace le rapport tant qu’aucune adresse de publication n’est configurée.</p>
+    </div>
+    <script>
+      // Affiche le nom de la page demandée (texte seul, jamais interprété comme du HTML).
+      var nom = new URLSearchParams(location.search).get("page");
+      if (nom && /^[\p{L} \-]{1,40}$/u.test(nom)) document.getElementById("page").textContent = "Page « " + nom + " »";
+    </script>
+  </body>
+</html>

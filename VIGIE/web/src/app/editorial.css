@@ -1,0 +1,771 @@
+/* Accueil — classes éditoriales. Couleurs : jetons de rôle (Nuit / Jour), sauf dans le héros qui reste nocturne. */
+
+/* ---------------------------------------------------------------- héros */
+.route-hero {
+  isolation: isolate;
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  background: #0a1019;
+  color: #f3f1ea;
+}
+.route-poster {
+  object-fit: fill;
+}
+.route-voile {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #080d15f2 0%, #0a101bd0 27%, transparent 75%);
+  pointer-events: none;
+}
+.route-titre {
+  position: relative;
+  padding-block: 7rem;
+  pointer-events: none;
+}
+.route-titre a,
+.route-titre button {
+  pointer-events: auto;
+}
+.route-surtitre {
+  margin-bottom: 1.5rem;
+  color: #ffb020;
+}
+.route-titre h1 {
+  font-size: clamp(3.2rem, 7.6vw, 8.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  font-weight: 580;
+}
+/* Révélation ligne par ligne : chaque ligne est un masque, son contenu monte de sous la ligne de base. */
+.route-titre h1 .ligne {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.route-titre h1 .ligne > span {
+  display: block;
+  animation: ligne-revele 1.1s var(--sortie-douce) both;
+}
+.route-titre h1 .ligne + .ligne > span {
+  animation-delay: 0.14s;
+}
+.route-titre h1 em {
+  font-style: normal;
+  color: #ffba52;
+}
+.route-chapo {
+  margin-top: 1.5rem;
+  max-width: 46ch;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: #d3d8db;
+  animation: fondu-monte 0.9s 0.35s var(--sortie-douce) both;
+}
+.route-actions {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  animation: fondu-monte 0.9s 0.5s var(--sortie-douce) both;
+}
+.route-titre .route-secondaire {
+  border-color: #84919c;
+  background: #10161dcc;
+  color: #fff;
+}
+
+/* Légende du trafic : heure en mono qui défile, histogramme des 24 heures */
+.trafic-legende {
+  position: absolute;
+  bottom: 4%;
+  left: var(--marge);
+  z-index: 2;
+  display: flex;
+  gap: 0.85em;
+  align-items: center;
+  flex-wrap: wrap;
+  font:
+    500 0.75rem var(--font-mono),
+    monospace;
+  background: #0b111de8;
+  color: #edeff2;
+  padding: 0.6em 0.9em;
+  border-left: 2px solid #ffb020;
+}
+.trafic-source {
+  color: #b9c2cb;
+}
+.trafic-heure {
+  min-width: 4.2ch;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffb020;
+  font-variant-numeric: tabular-nums;
+}
+.trafic-histo {
+  width: 96px;
+  height: 22px;
+}
+.trafic-histo rect {
+  fill: #5d6b78;
+  transition: fill 0.4s;
+}
+.trafic-histo rect.actif {
+  fill: #ffb020;
+}
+.trafic-valeur {
+  color: #c0c8d0;
+}
+.trafic-valeur b {
+  color: #f3f1ea;
+  font-variant-numeric: tabular-nums;
+}
+.trafic-legende button {
+  min-width: 28px;
+  min-height: 28px;
+  border: 1px solid #71818c;
+}
+
+/* ---------------------------------------------------------------- PK 01 */
+.kpi-bande {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid var(--bordure-forte);
+}
+.kpi-bande article {
+  padding: 1.7rem 0.6rem;
+}
+.kpi-bande article + article {
+  border-left: 1px solid var(--bordure);
+  padding-left: 1.4rem;
+}
+.kpi-bande p {
+  color: var(--texte-doux);
+}
+.kpi-bande article > span {
+  font-size: clamp(1.6rem, 3.5vw, 4rem);
+  margin: 0.7rem 0;
+}
+.kpi-bande small,
+.editorial-grid small {
+  display: block;
+  font-family: var(--font-mono);
+  color: var(--texte-doux);
+}
+.kpi-bande .kpi-hausse {
+  color: var(--danger-texte);
+}
+.kpi-bande .kpi-baisse {
+  color: var(--ia);
+}
+.tendance {
+  margin-top: 2.5rem;
+  color: var(--donnee-texte);
+  max-width: 52rem;
+}
+.tendance svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.tendance-ligne {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.tendance-axe {
+  stroke: var(--bordure-forte);
+}
+.tendance-point {
+  fill: currentColor;
+}
+.tendance-courant {
+  fill: var(--accent);
+  stroke: var(--fond);
+  stroke-width: 2;
+}
+.tendance-annee {
+  font: 500 12px var(--font-mono);
+  fill: var(--texte-doux);
+}
+.tendance-valeur {
+  font: 600 13px var(--font-mono);
+  fill: var(--texte);
+}
+.tendance figcaption {
+  margin-top: 0.6rem;
+  font: 0.75rem var(--font-mono);
+  color: var(--texte-doux);
+}
+
+/* ---------------------------------------------------------------- portiques entre chapitres */
+.portique-passage {
+  position: relative;
+  padding-block: clamp(2.5rem, 6vw, 5rem) 0;
+  overflow: hidden;
+}
+.portique-scene {
+  perspective: 900px;
+  perspective-origin: 50% 120%;
+}
+.portique-cadre {
+  max-width: 64rem;
+  margin-inline: auto;
+  transform-origin: 50% 0%;
+}
+.portique-panneau {
+  min-width: min(15rem, 100%);
+  transition:
+    opacity var(--d-2) var(--sortie-douce),
+    filter var(--d-2) var(--sortie-douce);
+}
+/* Panneau éteint : couleur désaturée et assombrie, sans transparence (le texte garde un contraste AA). */
+.portique-eteint {
+  filter: saturate(0.3) brightness(0.8);
+  box-shadow: none;
+}
+.portique-eteint:hover,
+.portique-eteint:focus-visible {
+  filter: none;
+}
+.portique-actif {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.18),
+    0 18px 44px -14px rgb(0 0 0 / 0.85),
+    0 0 46px -8px rgb(76 125 255 / 0.45);
+}
+/* Route sous le portique : marquage central en pointillés qui file vers l'horizon */
+.portique-route {
+  height: 4.5rem;
+  margin-inline: auto;
+  width: min(60rem, 92%);
+  background:
+    linear-gradient(
+        90deg,
+        transparent calc(50% - 2px),
+        color-mix(in srgb, var(--texte) 55%, transparent) calc(50% - 2px) calc(50% + 2px),
+        transparent calc(50% + 2px)
+      )
+      center / 100% 22px repeat-y,
+    linear-gradient(180deg, var(--fond-eleve), transparent);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  mask-image: linear-gradient(180deg, #000 0 75%, transparent 100%);
+  opacity: 0.8;
+}
+
+/* ---------------------------------------------------------------- PK 02 / PK 03 */
+.atlas-apercu {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.atlas-image {
+  position: relative;
+  display: block;
+  min-height: 24rem;
+  background: #07101a;
+  border-radius: var(--r-3);
+  overflow: hidden;
+}
+.atlas-image img {
+  object-fit: contain;
+  transition: transform var(--d-3) var(--sortie-douce);
+}
+.atlas-image:hover img {
+  transform: scale(1.03);
+}
+.atlas-image strong {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: #0a101bcc;
+  color: white;
+  padding: 0.5rem 1rem;
+}
+.atlas-apercu h3,
+.editorial-grid h3,
+.registre h3 {
+  font-family: var(--police-titre);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.sortie {
+  border-bottom: 1px solid var(--bordure-forte);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+.sortie span {
+  color: var(--donnee-texte);
+}
+.sortie:hover span {
+  transform: translate(2px, -2px);
+}
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.3rem 3rem;
+}
+.editorial-grid > a,
+.editorial-grid > article {
+  border-top: 1px solid var(--bordure-forte);
+  padding: 1rem 0;
+}
+.editorial-grid > a:hover h3 {
+  color: var(--donnee-texte);
+}
+.editorial-grid h3 {
+  margin: 0.5rem 0;
+}
+.editorial-grid p,
+.registre p {
+  color: var(--texte-doux);
+}
+
+/* ---------------------------------------------------------------- PK 04 : tableau de bord des modèles */
+.tableau-legende {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font: 0.78rem var(--font-mono);
+  color: var(--texte-doux);
+  margin-bottom: 1.5rem;
+}
+.tableau-rangees {
+  display: grid;
+  border-top: 1px solid var(--bordure-forte);
+}
+.tableau-rangee {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 1.4fr) minmax(0, 1.4fr);
+  gap: 0 clamp(1rem, 3vw, 2.5rem);
+  align-items: stretch;
+  border-bottom: 1px solid var(--bordure);
+}
+.tableau-rangee h3 {
+  align-self: center;
+  font-family: var(--police-titre);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding-block: 1rem;
+}
+.instrument-modele {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "tete valeur"
+    "pistes pistes"
+    "pied pied";
+  gap: 0.5rem 1rem;
+  padding: 1rem 1.1rem;
+  margin-block: 0.4rem;
+  border-radius: var(--r-2);
+  border: 1px solid transparent;
+  transition:
+    background-color var(--d-1) var(--sortie-douce),
+    border-color var(--d-1) var(--sortie-douce);
+}
+.instrument-modele:hover,
+.instrument-modele:focus-visible {
+  background: var(--surface);
+  border-color: var(--bordure-forte);
+}
+.instrument-tete {
+  grid-area: tete;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--texte-doux);
+}
+.instrument-valeur {
+  grid-area: valeur;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.instrument-valeur small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--texte-doux);
+}
+.instrument-pistes {
+  grid-area: pistes;
+  display: grid;
+  gap: 4px;
+}
+.instrument-pistes > span {
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--grille);
+  overflow: hidden;
+}
+.instrument-pistes i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ia);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ia) 70%, transparent);
+}
+.instrument-pistes .instrument-baseline i {
+  background: var(--texte-discret);
+  box-shadow: none;
+}
+.instrument-pied {
+  grid-area: pied;
+  font-size: 0.7rem;
+  color: var(--texte-doux);
+}
+
+/* ---------------------------------------------------------------- PK 05 : échange enregistré */
+.conversation-apercu {
+  border-inline-start: 3px solid var(--ia);
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--surface);
+  border-radius: 0 var(--r-3) var(--r-3) 0;
+}
+.conversation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.echange-meta {
+  font: 0.74rem var(--font-mono);
+  color: var(--texte-doux);
+  letter-spacing: 0.04em;
+}
+.echange-question {
+  margin-top: 0.75rem;
+  font-family: var(--police-titre);
+  font-size: var(--t-3);
+  font-weight: 600;
+  line-height: 1.2;
+  max-width: 40ch;
+}
+.echange-corps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  margin-top: 1.5rem;
+}
+.echange-etapes {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+}
+.echange-etapes::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  border-left: 2px dashed color-mix(in srgb, var(--ia) 45%, var(--bordure));
+}
+.echange-etapes li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05rem 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.38rem 0;
+  font-size: 0.92rem;
+  transition: opacity var(--d-1);
+}
+/* Étape en attente : nœud estompé, libellé en texte discret (contraste AA conservé, pas de transparence). */
+.echange-etapes li[data-etat="attente"] {
+  color: var(--texte-discret);
+}
+.echange-etapes li[data-etat="attente"] .echange-noeud {
+  opacity: 0.4;
+}
+.echange-etapes li[data-etat="courant"] > span:nth-child(2) {
+  color: var(--texte-doux);
+}
+.echange-etapes .chiffre {
+  font-size: 0.74rem;
+  color: var(--ia);
+}
+.echange-noeud {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  border: 2px solid var(--ia);
+  background: var(--surface);
+  color: var(--ia-encre);
+}
+li[data-etat="fini"] .echange-noeud {
+  background: var(--ia);
+}
+li[data-etat="courant"] .echange-noeud::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--ia);
+  animation: onde-echange 1.2s var(--sortie-douce) infinite;
+}
+.echange-reponse {
+  margin-top: 1.25rem;
+  min-height: 6rem;
+  max-width: 62ch;
+  line-height: 1.65;
+}
+.echange-reponse p + p,
+.echange-reponse p + ul,
+.echange-reponse ul + p {
+  margin-top: 0.7rem;
+}
+.echange-reponse ul {
+  padding-left: 1.1rem;
+  list-style: "– ";
+}
+.echange-reponse code {
+  font: 0.84em var(--font-mono);
+}
+.echange-curseur {
+  display: inline-block;
+  width: 0.5rem;
+  height: 1em;
+  background: var(--ia);
+  vertical-align: text-bottom;
+  animation: clignote-echange 1s steps(2) infinite;
+}
+.echange-instrument {
+  width: 200px;
+  transition: opacity var(--d-2) var(--sortie-douce);
+}
+.echange-instrument[data-visible="true"] {
+  animation: fondu-monte var(--d-3) var(--sortie-douce) both;
+}
+.echange-instrument-attente {
+  display: block;
+  width: 200px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px dashed color-mix(in srgb, var(--ia) 30%, var(--bordure));
+}
+.echange-rejouer {
+  margin-top: 1rem;
+  font: 0.76rem var(--font-mono);
+  color: var(--texte-doux);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.echange-rejouer:hover {
+  color: var(--texte);
+}
+
+/* ---------------------------------------------------------------- PK 06 et pages éditoriales */
+.registre li {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 2rem;
+  align-items: baseline;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--bordure-forte);
+}
+.flux,
+.dimension {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.flux li,
+.dimension li {
+  border: 1px solid var(--bordure-forte);
+  padding: 0.7rem 1rem;
+  border-radius: var(--r-1);
+}
+.flux li {
+  border-top: 2px solid var(--ia);
+  animation: lever 0.65s both;
+}
+.flux li + li:before {
+  content: "→ ";
+  color: var(--texte-doux);
+}
+.dimension {
+  font: 500 0.8rem var(--font-mono);
+}
+
+/* ---------------------------------------------------------------- mouvement */
+@keyframes lever {
+  from {
+    transform: translateY(10px);
+  }
+}
+@keyframes ligne-revele {
+  from {
+    transform: translateY(108%);
+  }
+}
+@keyframes fondu-monte {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes onde-echange {
+  from {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+@keyframes clignote-echange {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes revele-monte {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes portique-passe {
+  0% {
+    transform: translateY(2.5rem) rotateX(44deg) scale(0.82);
+    opacity: 0.15;
+  }
+  45%,
+  60% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-1.5rem) rotateX(-24deg) scale(1.06);
+    opacity: 0.55;
+  }
+}
+@keyframes route-defile {
+  to {
+    background-position-y: 22px, 0;
+  }
+}
+
+/* Animations liées au défilement (navigateurs compatibles), jamais en reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .revele {
+      animation: revele-monte linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .portique-cadre {
+      animation: portique-passe linear both;
+      animation-timeline: view();
+      animation-range: entry 10% exit 90%;
+    }
+  }
+  .portique-route {
+    animation: route-defile 0.9s linear infinite;
+  }
+}
+
+@media (max-width: 960px) {
+  .tableau-rangee {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tableau-rangee h3 {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+  }
+  .echange-corps {
+    grid-template-columns: 1fr;
+  }
+  .echange-instrument {
+    justify-self: center;
+  }
+}
+@media (max-width: 720px) {
+  .atlas-apercu,
+  .editorial-grid {
+    grid-template-columns: 1fr;
+  }
+  .kpi-bande {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kpi-bande article + article {
+    border-left: 0;
+    padding-left: 0.6rem;
+  }
+  .kpi-bande article:nth-child(even) {
+    border-left: 1px solid var(--bordure);
+    padding-left: 1rem;
+  }
+  .kpi-bande article:nth-child(n + 3) {
+    border-top: 1px solid var(--bordure);
+  }
+  .tableau-rangee {
+    grid-template-columns: 1fr;
+  }
+  .registre li {
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1rem;
+  }
+  .registre li > p {
+    grid-column: 2;
+  }
+  .atlas-image {
+    min-height: 20rem;
+  }
+  .route-voile {
+    background: linear-gradient(180deg, #090f19b0, #090f1980 65%, #090f1933);
+  }
+  .route-poster {
+    object-fit: cover;
+    object-position: 64% center;
+  }
+  .route-titre {
+    padding-bottom: 12rem;
+  }
+  .trafic-legende {
+    bottom: 5rem;
+    right: 1.5rem;
+    left: 1.5rem;
+    font-size: 0.64rem;
+  }
+  .portique-panneau {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+  .portique-eteint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-titre h1 .ligne > span,
+  .route-chapo,
+  .route-actions,
+  .flux li,
+  .echange-curseur,
+  .echange-instrument[data-visible="true"],
+  li[data-etat="courant"] .echange-noeud::after {
+    animation: none;
+  }
+}
+[data-theme="jour"] body:has(.route-hero) header > div {
+  background: var(--fond);
+}

@@ -1,0 +1,5 @@
+.next
+node_modules
+public
+package-lock.json
+src/i18n/*.json

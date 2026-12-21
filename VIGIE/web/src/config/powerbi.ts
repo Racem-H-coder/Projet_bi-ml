@@ -1,0 +1,118 @@
+/**
+ * Pages du rapport Power BI « TP_RappRoadSafety » (canevas 1920 × 1080).
+ * Les `pageId` viennent de l'inspection du .pbix (docs/AUDIT.md, section 5) et servent aux liens profonds `&pageName=`.
+ *
+ * Bonus (membres 4 et 5) : après avoir ajouté les pages Chicago et Metro au rapport et republié,
+ * renseignez leur `pageId` ci-dessous et passez `disponible` à `true` : le site les affichera automatiquement.
+ */
+
+import type { NomPicto } from "@/components/ui/WarningLight";
+
+export type ModePowerBi = "public" | "secure" | "images" | "attente";
+
+export interface PagePowerBi {
+  slug: string;
+  titre: string;
+  /** Nom de la page dans le rapport (onglet Power BI). */
+  nomRapport: string;
+  pageId: string | null;
+  description: string;
+  picto: NomPicto;
+  disponible: boolean;
+  /** Vue 3D et jeu de données de clustering associés (liens croisés). */
+  vue3d?: { href: string; label: string };
+  clusters?: { href: string; label: string };
+}
+
+export const pagesPowerBi: PagePowerBi[] = [
+  {
+    slug: "home",
+    titre: "Vue d'ensemble",
+    nomRapport: "Home",
+    pageId: "f32ea7c050e707b44052",
+    description: "Collisions, accidents graves ou mortels (KSI), taux KSI, saisonnalité mensuelle, évolution annuelle et synthèse par année.",
+    picto: "route",
+    disponible: true,
+    vue3d: { href: "/explorer/carte-uk", label: "Carte 3D du Royaume-Uni" },
+    clusters: { href: "/explorer/clusters/collision", label: "Clusters des collisions" },
+  },
+  {
+    slug: "collision",
+    titre: "Collisions",
+    nomRapport: "Collision",
+    pageId: "2ff7e98635abdd7d142e",
+    description: "Collisions, KSI et taux de gravité ; répartition par gravité et par type de route.",
+    picto: "jonction",
+    disponible: true,
+    vue3d: { href: "/explorer/carte-uk", label: "Carte 3D du Royaume-Uni" },
+    clusters: { href: "/explorer/clusters/collision", label: "Clusters des collisions" },
+  },
+  {
+    slug: "vehicule",
+    titre: "Véhicules",
+    nomRapport: "Vehicle",
+    pageId: "b47530504780d9082d29",
+    description: "Véhicules impliqués, moyenne et maximum par collision, répartition par type de véhicule et par nombre de véhicules.",
+    picto: "vehicule",
+    disponible: true,
+    clusters: { href: "/explorer/clusters/vehicle", label: "Clusters des véhicules" },
+  },
+  {
+    slug: "victimes",
+    titre: "Victimes",
+    nomRapport: "Casualty",
+    pageId: "6e2cdb270d70ae2ab197",
+    description: "Victimes, moyenne et maximum par collision, répartition par nombre de victimes, évolution annuelle.",
+    picto: "victime",
+    disponible: true,
+    clusters: { href: "/explorer/clusters/casualty", label: "Clusters des victimes" },
+  },
+  {
+    slug: "conducteur",
+    titre: "Conducteurs",
+    nomRapport: "Conducteur",
+    pageId: "cd06b9b4746ac3f3d8b5",
+    description: "Taux KSI des 16-24 ans face à l'objectif, collisions et taux KSI par tranche d'âge, part des conductrices.",
+    picto: "conducteur",
+    disponible: true,
+    clusters: { href: "/explorer/clusters/driver", label: "Clusters des conducteurs" },
+  },
+  {
+    slug: "chicago",
+    titre: "Chicago",
+    nomRapport: "Chicago",
+    pageId: null,
+    description: "Emplacement réservé : page à ajouter au rapport par l'équipe (accidents de Chicago 2024).",
+    picto: "lieu",
+    disponible: false,
+    vue3d: { href: "/explorer/chicago", label: "Carte 3D de Chicago" },
+    clusters: { href: "/explorer/clusters/chicago", label: "Clusters de Chicago" },
+  },
+  {
+    slug: "metro",
+    titre: "Metro I-94",
+    nomRapport: "Metro",
+    pageId: null,
+    description: "Emplacement réservé : page à ajouter au rapport par l'équipe (trafic horaire de l'autoroute I-94).",
+    picto: "trafic",
+    disponible: false,
+    vue3d: { href: "/explorer/metro", label: "Surface 3D du trafic" },
+    clusters: { href: "/explorer/clusters/metro", label: "Clusters du trafic" },
+  },
+];
+
+export function pageParSlug(slug: string): PagePowerBi | undefined {
+  return pagesPowerBi.find((p) => p.slug === slug);
+}
+
+/** Mode d'intégration, lu dans l'environnement. Vide ou inconnu = « en attente ». */
+export function modePowerBi(): ModePowerBi {
+  const mode = (process.env.NEXT_PUBLIC_PBI_MODE ?? "").trim().toLowerCase();
+  if (mode === "images") return "images";
+  if ((mode === "public" || mode === "secure") && urlRapport()) return mode;
+  return "attente";
+}
+
+export function urlRapport(): string {
+  return (process.env.NEXT_PUBLIC_PBI_REPORT_URL ?? "").trim();
+}

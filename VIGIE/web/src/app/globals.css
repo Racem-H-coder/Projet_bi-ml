@@ -1,0 +1,525 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   VIGIE — design system « route de nuit »
+   Référence : docs/brief/04_DIRECTION_ARTISTIQUE.md
+   ========================================================================== */
+
+@custom-variant jour (&:where([data-theme="jour"], [data-theme="jour"] *));
+
+:root {
+  /* Palette de référence (fixe) */
+  --asphalte: #0a0c0f;
+  --bitume: #12161b;
+  --graphite: #1a2027;
+  --bordure-graphite: #262e37;
+  --marquage: #f3f1ea;
+  --beton: #8c96a3;
+  --ambre: #ffb020;
+  --feu: #ff3b30;
+  --cyan: #35e0d2;
+  --nuit: #4c7dff;
+  --vert: #3ddc84;
+  --portique-bleu: #1d4e9e;
+  --portique-vert: #00703c;
+  --grille: #1f262e;
+
+  /* Rôles (changent avec le mode Jour) */
+  --fond: var(--asphalte);
+  --fond-eleve: var(--bitume);
+  --surface: var(--graphite);
+  --bordure: var(--bordure-graphite);
+  --bordure-forte: #36404c;
+  --texte: var(--marquage);
+  --texte-doux: var(--beton);
+  --texte-discret: #7f8995;
+  --accent: var(--ambre);
+  --accent-encre: #1a1204; /* texte posé sur l'ambre */
+  --accent-texte: var(--ambre); /* ambre utilisé comme couleur de texte */
+  --danger: var(--feu);
+  --danger-texte: #ff6259; /* rouge lisible en petit corps sur fond sombre */
+  --ia: var(--cyan);
+  --ia-encre: #04201d; /* texte posé sur le cyan */
+  --donnee-encre: #0a0c0f; /* texte posé sur le bleu « donnée » */
+  --danger-encre: #0a0c0f; /* texte posé sur le rouge */
+  --donnee: var(--nuit);
+  --donnee-texte: #7fa2ff;
+  --positif: var(--vert);
+  --verre: rgb(18 22 27 / 0.72);
+  --verre-bord: rgb(243 241 234 / 0.09);
+
+  /* Rayons */
+  --r-1: 4px;
+  --r-2: 10px;
+  --r-3: 18px;
+
+  /* Ombres lumineuses */
+  --lueur-ambre: 0 0 0 1px rgb(255 176 32 / 0.35), 0 0 24px -2px rgb(255 176 32 / 0.45), 0 0 64px -12px rgb(255 176 32 / 0.35);
+  --lueur-cyan: 0 0 0 1px rgb(53 224 210 / 0.35), 0 0 24px -2px rgb(53 224 210 / 0.4), 0 0 64px -12px rgb(53 224 210 / 0.3);
+  --lueur-rouge: 0 0 0 1px rgb(255 59 48 / 0.4), 0 0 24px -2px rgb(255 59 48 / 0.5), 0 0 64px -12px rgb(255 59 48 / 0.35);
+  --ombre-carte: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 24px 48px -24px rgb(0 0 0 / 0.6);
+
+  /* Mouvement */
+  --sortie-douce: cubic-bezier(0.22, 1, 0.36, 1);
+  --d-1: 300ms;
+  --d-2: 500ms;
+  --d-3: 700ms;
+  --d-revelation: 1200ms;
+
+  /* Mise en page */
+  --marge: clamp(1.5rem, 6vw, 6rem);
+  --largeur-max: 1440px;
+  --hauteur-nav: 4rem;
+
+  /* Échelle typographique fluide */
+  --t-hero: clamp(3.25rem, 9.2vw + 0.4rem, 10rem);
+  --t-1: clamp(2.5rem, 4.6vw + 1rem, 5.5rem);
+  --t-2: clamp(1.9rem, 2.6vw + 1rem, 3.5rem);
+  --t-3: clamp(1.3rem, 1vw + 1rem, 1.9rem);
+  --t-chapo: clamp(1.05rem, 0.4vw + 0.98rem, 1.3rem);
+
+  color-scheme: dark;
+}
+
+[data-theme="jour"] {
+  --fond: #edebe6;
+  --fond-eleve: #e4e1da;
+  --surface: #f7f5f0;
+  --bordure: #cfcbc1;
+  --bordure-forte: #b3aea2;
+  --texte: #111111;
+  --texte-doux: #4d535b;
+  --texte-discret: #5c626b;
+  --accent: #f2c200;
+  --accent-encre: #111111;
+  --accent-texte: #7a4f00; /* ≥ 5,5:1 sur les fonds Jour */
+  --danger: #c8261d;
+  --danger-texte: #b3201a;
+  --ia: #086a63;
+  --ia-encre: #ffffff;
+  --donnee-encre: #ffffff;
+  --danger-encre: #ffffff;
+  --donnee: #2b55c9;
+  --donnee-texte: #2b55c9;
+  --positif: #0f6b33; /* ≥ 5:1 sur les fonds Jour (texte et pastilles) */
+  --grille: #d9d5cc;
+  --verre: rgb(247 245 240 / 0.78);
+  --verre-bord: rgb(17 17 17 / 0.1);
+  --lueur-ambre: 0 0 0 1px rgb(17 17 17 / 0.9), 0 8px 24px -8px rgb(242 194 0 / 0.7);
+  --lueur-cyan: 0 0 0 1px rgb(11 125 117 / 0.6), 0 8px 24px -10px rgb(11 125 117 / 0.5);
+  --lueur-rouge: 0 0 0 1px rgb(200 38 29 / 0.6), 0 8px 24px -10px rgb(200 38 29 / 0.5);
+  --ombre-carte: 0 1px 0 0 rgb(255 255 255 / 0.6) inset, 0 18px 40px -28px rgb(17 17 17 / 0.45);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-fond: var(--fond);
+  --color-fond-eleve: var(--fond-eleve);
+  --color-surface: var(--surface);
+  --color-bordure: var(--bordure);
+  --color-bordure-forte: var(--bordure-forte);
+  --color-texte: var(--texte);
+  --color-texte-doux: var(--texte-doux);
+  --color-texte-discret: var(--texte-discret);
+  --color-accent: var(--accent);
+  --color-accent-encre: var(--accent-encre);
+  --color-accent-texte: var(--accent-texte);
+  --color-danger: var(--danger);
+  --color-danger-texte: var(--danger-texte);
+  --color-ia: var(--ia);
+  --color-ia-encre: var(--ia-encre);
+  --color-donnee-encre: var(--donnee-encre);
+  --color-danger-encre: var(--danger-encre);
+  --color-donnee: var(--donnee);
+  --color-donnee-texte: var(--donnee-texte);
+  --color-positif: var(--positif);
+  --color-grille: var(--grille);
+  --color-asphalte: var(--asphalte);
+  --color-bitume: var(--bitume);
+  --color-graphite: var(--graphite);
+  --color-marquage: var(--marquage);
+  --color-beton: var(--beton);
+  --color-ambre: var(--ambre);
+  --color-feu: var(--feu);
+  --color-cyan: var(--cyan);
+  --color-nuit: var(--nuit);
+  --color-vert: var(--vert);
+  --color-portique-bleu: var(--portique-bleu);
+  --color-portique-vert: var(--portique-vert);
+
+  --font-titre: var(--police-titre), "Clash Display", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: var(--police-texte), "Satoshi", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-signal: var(--police-signal), "Overpass", "Arial Narrow", system-ui, sans-serif;
+  --font-mono: var(--police-mono), "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --radius-1: var(--r-1);
+  --radius-2: var(--r-2);
+  --radius-3: var(--r-3);
+
+  --shadow-lueur-ambre: var(--lueur-ambre);
+  --shadow-lueur-cyan: var(--lueur-cyan);
+  --shadow-lueur-rouge: var(--lueur-rouge);
+  --shadow-carte: var(--ombre-carte);
+
+  --ease-sortie: var(--sortie-douce);
+
+  --text-hero: var(--t-hero);
+  --text-hero--line-height: 0.95;
+  --text-hero--letter-spacing: -0.02em;
+  --text-titre-1: var(--t-1);
+  --text-titre-1--line-height: 1.02;
+  --text-titre-1--letter-spacing: -0.02em;
+  --text-titre-2: var(--t-2);
+  --text-titre-2--line-height: 1.08;
+  --text-titre-2--letter-spacing: -0.02em;
+  --text-titre-3: var(--t-3);
+  --text-titre-3--line-height: 1.15;
+  --text-titre-3--letter-spacing: -0.012em;
+  --text-chapo: var(--t-chapo);
+  --text-chapo--line-height: 1.55;
+  --text-signal: 0.75rem;
+  --text-signal--line-height: 1;
+  --text-signal--letter-spacing: 0.14em;
+
+  --animate-defile: defile 1.1s linear infinite;
+  --animate-balayage: balayage 2.4s var(--sortie-douce) infinite;
+  --animate-pouls: pouls 2.4s ease-in-out infinite;
+  --animate-tunnel: tunnel 400ms var(--sortie-douce) both;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+@layer base {
+  * {
+    border-color: var(--bordure);
+  }
+
+  html {
+    background: var(--fond);
+    scroll-padding-top: calc(var(--hauteur-nav) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-feature-settings: "ss01", "kern";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  /* Asphalte : très subtile variation de luminosité, fixe derrière tout le site */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 70% at 78% -10%, rgb(255 176 32 / 0.045), transparent 60%),
+      radial-gradient(90% 60% at 8% 12%, rgb(76 125 255 / 0.04), transparent 62%),
+      radial-gradient(140% 90% at 50% 110%, rgb(255 255 255 / 0.022), transparent 55%);
+  }
+
+  [data-theme="jour"] body::before {
+    background:
+      radial-gradient(120% 70% at 78% -10%, rgb(242 194 0 / 0.16), transparent 60%),
+      radial-gradient(140% 90% at 50% 110%, rgb(17 17 17 / 0.05), transparent 55%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-titre);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    word-spacing: 0.07em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-weight: 550;
+  }
+
+  h3,
+  h4 {
+    font-weight: 500;
+  }
+
+  .font-titre {
+    word-spacing: 0.07em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-encre);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--r-1);
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+
+  /* Barre de défilement discrète */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--bordure-forte) transparent;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Utilitaires maison
+   -------------------------------------------------------------------------- */
+
+@utility conteneur {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding-inline: var(--marge);
+}
+
+/* Étiquette de signalétique : Overpass 700, capitales, interlettrage large */
+@utility signal {
+  font-family: var(--font-signal);
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Chiffres : mono, tabulaires */
+@utility chiffre {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero", "tnum";
+  letter-spacing: -0.02em;
+}
+
+/* Verre fumé (HUD, info-bulles, navigation) */
+@utility verre {
+  background: var(--verre);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--verre-bord);
+}
+
+/* Lignes de balayage : uniquement dans les zones HUD */
+@utility balayage {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.028) 0 1px, transparent 1px 3px);
+    mix-blend-mode: overlay;
+  }
+}
+
+/* Marquage au sol : pointillés horizontaux (CSS pur, pour les petits séparateurs) */
+@utility pointilles {
+  height: 2px;
+  background-image: linear-gradient(to right, currentColor 0 55%, transparent 55% 100%);
+  background-size: 28px 2px;
+  background-repeat: repeat-x;
+}
+
+@utility texte-lueur-ambre {
+  text-shadow:
+    0 0 28px rgb(255 176 32 / 0.55),
+    0 0 2px rgb(255 176 32 / 0.6);
+}
+
+@utility texte-lueur-cyan {
+  text-shadow:
+    0 0 28px rgb(53 224 210 / 0.5),
+    0 0 2px rgb(53 224 210 / 0.55);
+}
+
+@utility masque-ligne {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* --------------------------------------------------------------------------
+   Texture : grain photographique + vignettage (posés une fois, dans le layout)
+   -------------------------------------------------------------------------- */
+
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+[data-theme="jour"] .grain {
+  opacity: 0.05;
+  filter: invert(1);
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  pointer-events: none;
+  background: radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgb(0 0 0 / 0.42) 100%);
+}
+
+[data-theme="jour"] .vignette {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Animations
+   -------------------------------------------------------------------------- */
+
+@keyframes defile {
+  to {
+    background-position-x: -56px;
+  }
+}
+
+@keyframes balayage {
+  0% {
+    transform: translateX(-120%);
+  }
+  60%,
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes pouls {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes tunnel {
+  0% {
+    transform: translateX(-100%) skewX(-18deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes chevron-avance {
+  0% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.25;
+  }
+}
+
+/* Squelette « marquage qui défile » */
+.squelette {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-2);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  border: 1px solid var(--bordure);
+}
+
+.squelette::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  opacity: 0.5;
+  color: var(--texte-doux);
+  background-image: linear-gradient(to right, currentColor 0 50%, transparent 50% 100%);
+  background-size: 56px 2px;
+  animation: defile 0.9s linear infinite;
+}
+
+/* Défilement fluide (Lenis) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* MapLibre : contrôles au ton du site */
+.maplibregl-ctrl-attrib {
+  background: rgb(10 12 15 / 0.7) !important;
+  color: var(--beton) !important;
+  font-family: var(--font-mono);
+  font-size: 10px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--beton) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
