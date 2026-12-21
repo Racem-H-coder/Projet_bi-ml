@@ -229,3 +229,45 @@ Exécutez `SQL_Scripts/05_VERIFICATION_ET_KPIS_SSMS.sql` pour valider les volum�
 ### 4. Consultation du Tableau de Bord Power BI
 Ouvrez directement dans **Power BI Desktop** :  
 👉 **`PowerBI_RoadSafety/TP_RappRoadSafety.pbix`**
+
+---
+
+## Lancer VIGIE
+
+Plateforme web du projet (dossier `VIGIE/`) : API FastAPI qui sert les 12 modèles, site Next.js.
+
+**Prérequis** : Python 3.14, Node.js 24 ou plus, Git (`git config core.longpaths true` sous Windows).
+
+**Installation** (PowerShell, depuis `VIGIE/`) :
+
+```powershell
+py -3.14 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r pipelines\requirements.txt
+copy .env.example .env
+cd web ; npm ci ; cd ..
+```
+
+**API** (http://localhost:8000/docs) :
+
+```powershell
+$env:PYTHONUTF8=1
+.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir api --port 8000
+```
+
+**Site** (http://localhost:3000, autre terminal) :
+
+```powershell
+cd web ; npm run build ; npm run start
+```
+
+**Variables à renseigner** (jamais commitées) :
+
+| Variable | Fichier | Rôle |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | `VIGIE/.env` | Clé du copilote. Vide = mode démo (questions guidées, vrais outils). |
+| `NEXT_PUBLIC_PBI_MODE` | `VIGIE/web/.env.local` | `public`, `secure`, `images` ou vide (écran « en attente »). |
+| `NEXT_PUBLIC_PBI_REPORT_URL` | `VIGIE/web/.env.local` | URL du rapport Power BI publié. |
+
+Les variables `NEXT_PUBLIC_*` sont lues à la compilation : relancer `npm run build` après les avoir modifiées.
+
+**Tests** : `.venv\Scripts\python.exe -m pytest pipelines api` et, dans `web/`, `npx playwright test`.

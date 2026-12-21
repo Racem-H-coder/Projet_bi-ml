@@ -1,0 +1,42 @@
+# Secrets
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
+# Tests et rapports
+web/test-results/
+web/playwright-report/
+web/blob-report/
+web/.lighthouseci/
+coverage/
+
+# Exécutions de notebooks (copies de travail, données intermédiaires)
+pipelines/_runs/
+
+# Données volumineuses : jamais dans le dépôt
+*.csv
+!web/public/modeles-csv/*.csv
+!api/artifacts/**/*.csv
+*.parquet
+*.pbix
+
+# Système
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

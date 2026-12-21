@@ -1,0 +1,25 @@
+[project]
+name = "vigie"
+version = "1.0.0"
+description = "VIGIE · Intelligence routière — pipelines et API"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+extend-exclude = ["pipelines/_runs", "web", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "BLE"]
+ignore = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.File", "fastapi.Query", "fastapi.Depends", "fastapi.Body"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "pipelines"]
+
+[tool.pytest.ini_options]
+testpaths = ["pipelines/tests", "api/tests"]
+addopts = "-q --import-mode=importlib"
+filterwarnings = ["ignore::DeprecationWarning"]

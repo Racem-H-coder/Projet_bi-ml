@@ -1,0 +1,16 @@
+**
+!api/
+!api/app/
+!api/app/**
+!api/requirements.txt
+!api/registry/
+!api/registry/**
+!api/artifacts/
+!api/artifacts/**
+!web/
+!web/public/
+!web/public/data/
+!web/public/data/**
+**/__pycache__
+**/*.pyc
+**/.env*
