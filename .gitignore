@@ -75,3 +75,23 @@ Data 5years/*.csv
 # Scratch directory
 scratch/
 
+
+# ------------------------------------------------------------------------------
+# 7. ML et VIGIE (notebooks, site, API)
+# ------------------------------------------------------------------------------
+*.md
+/VIGIE/docs/
+/ML/**/*.csv
+/ML/**/*.xlsx
+/ML/**/*.parquet
+/ML/**/*.json
+/ML/**/*.joblib
+/ML/**/*.png
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
