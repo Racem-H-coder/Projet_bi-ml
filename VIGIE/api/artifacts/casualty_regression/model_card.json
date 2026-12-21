@@ -1,0 +1,963 @@
+{
+  "id": "casualty_regression",
+  "dataset": "casualty",
+  "task": "regression",
+  "title": "Casualty UK — Régression de l'âge des victimes",
+  "target": {
+    "name": "age_of_casualty",
+    "definition": "Âge de la victime (années), estimé à partir du contexte de la collision et du rôle de la victime.",
+    "classes": null,
+    "count": false
+  },
+  "champion": "HistGradientBoosting",
+  "selection_metric": "MAE",
+  "decision_threshold": null,
+  "metrics_test": {
+    "MAE": 14.059860040152254,
+    "RMSE": 17.37416499107751,
+    "R²": 0.16672343126357725
+  },
+  "baseline_test": {
+    "MAE": 15.63175436037967,
+    "RMSE": 19.033098764028395,
+    "R²": -6.66485382883053e-07,
+    "Temps (s)": 1.29
+  },
+  "sizes": {
+    "train": 140076,
+    "validation": 30026,
+    "test": 29927
+  },
+  "inputs": [
+    {
+      "name": "speed_limit",
+      "type": "number",
+      "min": 20.0,
+      "max": 70.0,
+      "abs_min": 20.0,
+      "abs_max": 70.0,
+      "default": 30.0,
+      "integer": true
+    },
+    {
+      "name": "number_of_vehicles",
+      "type": "number",
+      "min": 1.0,
+      "max": 4.0,
+      "abs_min": 1.0,
+      "abs_max": 17.0,
+      "default": 2.0,
+      "integer": true
+    },
+    {
+      "name": "casualty_class",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Driver or rider",
+          "count": 93596,
+          "freq": 0.6681801307861447
+        },
+        {
+          "value": "2",
+          "label": "Passenger",
+          "count": 26318,
+          "freq": 0.18788372026614122
+        },
+        {
+          "value": "3",
+          "label": "Pedestrian",
+          "count": 20162,
+          "freq": 0.1439361489477141
+        }
+      ]
+    },
+    {
+      "name": "sex_of_casualty",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Male",
+          "count": 85804,
+          "freq": 0.6125531854136326
+        },
+        {
+          "value": "2",
+          "label": "Female",
+          "count": 53744,
+          "freq": 0.3836774322510637
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 512,
+          "freq": 0.003655158628173277
+        }
+      ]
+    },
+    {
+      "name": "pedestrian_location",
+      "type": "category",
+      "default": "0",
+      "values": [
+        {
+          "value": "0",
+          "label": "Not a Pedestrian",
+          "count": 119911,
+          "freq": 0.8560424341071989
+        },
+        {
+          "value": "5",
+          "label": "In carriageway, crossing elsewhere",
+          "count": 7578,
+          "freq": 0.05409920328964277
+        },
+        {
+          "value": "1",
+          "label": "Crossing on pedestrian crossing facility",
+          "count": 3313,
+          "freq": 0.02365144635769154
+        },
+        {
+          "value": "6",
+          "label": "On footway or verge",
+          "count": 2428,
+          "freq": 0.017333447557040464
+        },
+        {
+          "value": "9",
+          "label": "In carriageway, not crossing",
+          "count": 2155,
+          "freq": 0.015384505554127759
+        },
+        {
+          "value": "10",
+          "label": "Unknown or other",
+          "count": 1910,
+          "freq": 0.01363545503869328
+        },
+        {
+          "value": "8",
+          "label": "In centre of carriageway - not on refuge, island or central reservation",
+          "count": 1337,
+          "freq": 0.009544818527085297
+        },
+        {
+          "value": "4",
+          "label": "Crossing elsewhere within 50m. of pedestrian crossing",
+          "count": 1202,
+          "freq": 0.00858105599817242
+        },
+        {
+          "value": "7",
+          "label": "On refuge, central island or central reservation",
+          "count": 113,
+          "freq": 0.0008067049316085554
+        },
+        {
+          "value": "2",
+          "label": "Crossing in zig-zag approach lines",
+          "count": 76,
+          "freq": 0.0005425626088694708
+        },
+        {
+          "value": "3",
+          "label": "Crossing in zig-zag exit lines",
+          "count": 41,
+          "freq": 0.00029269824952168823
+        }
+      ]
+    },
+    {
+      "name": "pedestrian_movement",
+      "type": "category",
+      "default": "0",
+      "values": [
+        {
+          "value": "0",
+          "label": "Not a Pedestrian",
+          "count": 119910,
+          "freq": 0.8560352951255032
+        },
+        {
+          "value": "1",
+          "label": "Crossing from driver's nearside",
+          "count": 6389,
+          "freq": 0.04561095405351381
+        },
+        {
+          "value": "9",
+          "label": "Unknown or other",
+          "count": 5567,
+          "freq": 0.03974271109968874
+        },
+        {
+          "value": "3",
+          "label": "Crossing from driver's offside",
+          "count": 4128,
+          "freq": 0.029469716439647048
+        },
+        {
+          "value": "5",
+          "label": "In carriageway, stationary - not crossing  (standing or playing)",
+          "count": 1067,
+          "freq": 0.007617293469259545
+        },
+        {
+          "value": "2",
+          "label": "Crossing from nearside - masked by parked or stationary vehicle",
+          "count": 914,
+          "freq": 0.006525029269824952
+        },
+        {
+          "value": "4",
+          "label": "Crossing from offside - masked by  parked or stationary vehicle",
+          "count": 708,
+          "freq": 0.00505439904052086
+        },
+        {
+          "value": "7",
+          "label": "Walking along in carriageway, facing traffic",
+          "count": 690,
+          "freq": 0.0049258973699991436
+        },
+        {
+          "value": "8",
+          "label": "Walking along in carriageway, back to traffic",
+          "count": 560,
+          "freq": 0.003997829749564522
+        },
+        {
+          "value": "6",
+          "label": "In carriageway, stationary - not crossing  (standing or playing) - masked by parked or stationary vehicle",
+          "count": 131,
+          "freq": 0.0009352066021302721
+        }
+      ]
+    },
+    {
+      "name": "car_passenger",
+      "type": "category",
+      "default": "0",
+      "values": [
+        {
+          "value": "0",
+          "label": "Not car passenger",
+          "count": 117005,
+          "freq": 0.8352965532996374
+        },
+        {
+          "value": "1",
+          "label": "Front seat passenger",
+          "count": 14174,
+          "freq": 0.10118792655415632
+        },
+        {
+          "value": "2",
+          "label": "Rear seat passenger",
+          "count": 8266,
+          "freq": 0.05901082269625061
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 535,
+          "freq": 0.003819355207173249
+        },
+        {
+          "value": "9",
+          "label": "unknown (self reported)",
+          "count": 96,
+          "freq": 0.0006853422427824896
+        }
+      ]
+    },
+    {
+      "name": "bus_or_coach_passenger",
+      "type": "category",
+      "default": "0",
+      "values": [
+        {
+          "value": "0",
+          "label": "Not a bus or coach passenger",
+          "count": 138119,
+          "freq": 0.9860290128216112
+        },
+        {
+          "value": "4",
+          "label": "Seated passenger",
+          "count": 1167,
+          "freq": 0.008331191638824637
+        },
+        {
+          "value": "3",
+          "label": "Standing passenger",
+          "count": 543,
+          "freq": 0.003876467060738456
+        },
+        {
+          "value": "2",
+          "label": "Alighting",
+          "count": 92,
+          "freq": 0.0006567863159998858
+        },
+        {
+          "value": "1",
+          "label": "Boarding",
+          "count": 72,
+          "freq": 0.0005140066820868671
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 68,
+          "freq": 0.0004854507553042634
+        }
+      ]
+    },
+    {
+      "name": "casualty_type",
+      "type": "category",
+      "default": "9",
+      "values": [
+        {
+          "value": "9",
+          "label": "Car occupant",
+          "count": 75546,
+          "freq": 0.5393215111796453
+        },
+        {
+          "value": "0",
+          "label": "Pedestrian",
+          "count": 20162,
+          "freq": 0.1439361489477141
+        },
+        {
+          "value": "1",
+          "label": "Cyclist",
+          "count": 16580,
+          "freq": 0.11836431651389245
+        },
+        {
+          "value": "3",
+          "label": "Motorcycle 125cc and under rider or passenger",
+          "count": 8651,
+          "freq": 0.06175933064907622
+        },
+        {
+          "value": "5",
+          "label": "Motorcycle over 500cc rider or passenger",
+          "count": 4820,
+          "freq": 0.03440989177303749
+        },
+        {
+          "value": "19",
+          "label": "Van / Goods vehicle (3.5 tonnes mgw or under) occupant",
+          "count": 4026,
+          "freq": 0.028741540306690655
+        },
+        {
+          "value": "11",
+          "label": "Bus or coach occupant (17 or more pass seats)",
+          "count": 2140,
+          "freq": 0.015277420828692996
+        },
+        {
+          "value": "4",
+          "label": "Motorcycle over 125cc and up to 500cc rider or  passenger",
+          "count": 1946,
+          "freq": 0.013892458379736714
+        },
+        {
+          "value": "8",
+          "label": "Taxi/Private hire car occupant",
+          "count": 1607,
+          "freq": 0.011472343584911048
+        },
+        {
+          "value": "2",
+          "label": "Motorcycle 50cc and under rider or passenger",
+          "count": 1065,
+          "freq": 0.0076030155058682426
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 906,
+          "freq": 0.006467917416259745
+        },
+        {
+          "value": "21",
+          "label": "Goods vehicle (7.5 tonnes mgw and over) occupant",
+          "count": 522,
+          "freq": 0.003726548445129787
+        },
+        {
+          "value": "90",
+          "label": "Other vehicle occupant",
+          "count": 507,
+          "freq": 0.0036194637196950226
+        },
+        {
+          "value": "97",
+          "label": "Motorcycle - unknown cc rider or passenger",
+          "count": 311,
+          "freq": 0.00222022330734744
+        },
+        {
+          "value": "22",
+          "label": "Mobility scooter rider",
+          "count": 266,
+          "freq": 0.001898969131043148
+        },
+        {
+          "value": "23",
+          "label": "Electric motorcycle rider or passenger",
+          "count": 252,
+          "freq": 0.001799023387304035
+        },
+        {
+          "value": "20",
+          "label": "Goods vehicle (over 3.5t. and under 7.5t.) occupant",
+          "count": 232,
+          "freq": 0.0016562437533910164
+        },
+        {
+          "value": "10",
+          "label": "Minibus (8 - 16 passenger seats) occupant",
+          "count": 204,
+          "freq": 0.0014563522659127902
+        },
+        {
+          "value": "98",
+          "label": "Goods vehicle (unknown weight) occupant",
+          "count": 154,
+          "freq": 0.0010994031811302435
+        },
+        {
+          "value": "17",
+          "label": "Agricultural vehicle occupant",
+          "count": 91,
+          "freq": 0.0006496473343042348
+        },
+        {
+          "value": "16",
+          "label": "Horse rider",
+          "count": 80,
+          "freq": 0.0005711185356520746
+        }
+      ]
+    },
+    {
+      "name": "casualty_imd_decile",
+      "type": "category",
+      "default": "2",
+      "values": [
+        {
+          "value": "2",
+          "label": "More deprived 10-20%",
+          "count": 15653,
+          "freq": 0.11174648048202404
+        },
+        {
+          "value": "1",
+          "label": "Most deprived 10%",
+          "count": 15579,
+          "freq": 0.11121819583654588
+        },
+        {
+          "value": "3",
+          "label": "More deprived 20-30%",
+          "count": 15014,
+          "freq": 0.1071846711785031
+        },
+        {
+          "value": "4",
+          "label": "More deprived 30-40%",
+          "count": 14144,
+          "freq": 0.1009737571032868
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 14036,
+          "freq": 0.10020274708015649
+        },
+        {
+          "value": "5",
+          "label": "More deprived 40-50%",
+          "count": 13118,
+          "freq": 0.09364916188354894
+        },
+        {
+          "value": "6",
+          "label": "Less deprived 40-50%",
+          "count": 12339,
+          "freq": 0.08808789514263686
+        },
+        {
+          "value": "7",
+          "label": "Less deprived 30-40%",
+          "count": 11306,
+          "freq": 0.08071332705102945
+        },
+        {
+          "value": "8",
+          "label": "Less deprived 20-30%",
+          "count": 10547,
+          "freq": 0.07529483994403038
+        },
+        {
+          "value": "9",
+          "label": "Less deprived 10-20%",
+          "count": 9746,
+          "freq": 0.06957651560581399
+        },
+        {
+          "value": "10",
+          "label": "Least deprived 10%",
+          "count": 8594,
+          "freq": 0.061352408692424115
+        }
+      ]
+    },
+    {
+      "name": "hour",
+      "type": "category",
+      "default": "17",
+      "values": [
+        {
+          "value": "17",
+          "label": null,
+          "count": 12116,
+          "freq": 0.08649590222450669
+        },
+        {
+          "value": "15",
+          "label": null,
+          "count": 11444,
+          "freq": 0.08169850652502927
+        },
+        {
+          "value": "16",
+          "label": null,
+          "count": 11411,
+          "freq": 0.08146292012907279
+        },
+        {
+          "value": "18",
+          "label": null,
+          "count": 9893,
+          "freq": 0.07062594591507468
+        },
+        {
+          "value": "14",
+          "label": null,
+          "count": 8954,
+          "freq": 0.06392244210285845
+        },
+        {
+          "value": "8",
+          "label": null,
+          "count": 8681,
+          "freq": 0.06197350009994575
+        },
+        {
+          "value": "13",
+          "label": null,
+          "count": 8444,
+          "freq": 0.060281561438076475
+        },
+        {
+          "value": "12",
+          "label": null,
+          "count": 8294,
+          "freq": 0.059210714183728835
+        },
+        {
+          "value": "19",
+          "label": null,
+          "count": 7483,
+          "freq": 0.053421000028555925
+        },
+        {
+          "value": "11",
+          "label": null,
+          "count": 7302,
+          "freq": 0.05212884434164311
+        },
+        {
+          "value": "10",
+          "label": null,
+          "count": 6119,
+          "freq": 0.043683428995688056
+        },
+        {
+          "value": "9",
+          "label": null,
+          "count": 5868,
+          "freq": 0.04189154459007967
+        },
+        {
+          "value": "20",
+          "label": null,
+          "count": 5682,
+          "freq": 0.0405636939946886
+        },
+        {
+          "value": "7",
+          "label": null,
+          "count": 5466,
+          "freq": 0.039021673948427996
+        },
+        {
+          "value": "21",
+          "label": null,
+          "count": 4845,
+          "freq": 0.03458836631542877
+        },
+        {
+          "value": "22",
+          "label": null,
+          "count": 4126,
+          "freq": 0.029455438476255747
+        },
+        {
+          "value": "23",
+          "label": null,
+          "count": 3194,
+          "freq": 0.022801907535909077
+        },
+        {
+          "value": "6",
+          "label": null,
+          "count": 2603,
+          "freq": 0.018582769353779376
+        },
+        {
+          "value": "0",
+          "label": null,
+          "count": 2238,
+          "freq": 0.015977041034866787
+        },
+        {
+          "value": "1",
+          "label": null,
+          "count": 1587,
+          "freq": 0.01132956395099803
+        },
+        {
+          "value": "5",
+          "label": null,
+          "count": 1263,
+          "freq": 0.009016533881607128
+        },
+        {
+          "value": "2",
+          "label": null,
+          "count": 1162,
+          "freq": 0.008295496730346383
+        },
+        {
+          "value": "3",
+          "label": null,
+          "count": 1013,
+          "freq": 0.007231788457694395
+        },
+        {
+          "value": "4",
+          "label": null,
+          "count": 888,
+          "freq": 0.006339415745738028
+        }
+      ]
+    },
+    {
+      "name": "day_of_week",
+      "type": "category",
+      "default": "6",
+      "values": [
+        {
+          "value": "6",
+          "label": "Friday",
+          "count": 23054,
+          "freq": 0.1645820840115366
+        },
+        {
+          "value": "5",
+          "label": "Thursday",
+          "count": 20810,
+          "freq": 0.1485622090864959
+        },
+        {
+          "value": "4",
+          "label": "Wednesday",
+          "count": 20364,
+          "freq": 0.14537822325023558
+        },
+        {
+          "value": "3",
+          "label": "Tuesday",
+          "count": 19977,
+          "freq": 0.14261543733401869
+        },
+        {
+          "value": "7",
+          "label": "Saturday",
+          "count": 19775,
+          "freq": 0.1411733630314972
+        },
+        {
+          "value": "2",
+          "label": "Monday",
+          "count": 19748,
+          "freq": 0.14098061052571462
+        },
+        {
+          "value": "1",
+          "label": "Sunday",
+          "count": 16348,
+          "freq": 0.11670807276050144
+        }
+      ]
+    },
+    {
+      "name": "road_type",
+      "type": "category",
+      "default": "6",
+      "values": [
+        {
+          "value": "6",
+          "label": "Single carriageway",
+          "count": 101534,
+          "freq": 0.7248493674862218
+        },
+        {
+          "value": "3",
+          "label": "Dual carriageway",
+          "count": 22781,
+          "freq": 0.1626331420086239
+        },
+        {
+          "value": "1",
+          "label": "Roundabout",
+          "count": 7861,
+          "freq": 0.05611953510951198
+        },
+        {
+          "value": "2",
+          "label": "One way street",
+          "count": 2789,
+          "freq": 0.01991061994917045
+        },
+        {
+          "value": "9",
+          "label": "Unknown",
+          "count": 2650,
+          "freq": 0.01891830149347497
+        },
+        {
+          "value": "7",
+          "label": "Slip road",
+          "count": 2461,
+          "freq": 0.017569033952996943
+        }
+      ]
+    },
+    {
+      "name": "light_conditions",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Daylight",
+          "count": 99667,
+          "freq": 0.7115208886604415
+        },
+        {
+          "value": "4",
+          "label": "Darkness - lights lit",
+          "count": 28594,
+          "freq": 0.20413204260544277
+        },
+        {
+          "value": "6",
+          "label": "Darkness - no lighting",
+          "count": 8525,
+          "freq": 0.0608598189554242
+        },
+        {
+          "value": "7",
+          "label": "Darkness - lighting unknown",
+          "count": 2309,
+          "freq": 0.016483908735258002
+        },
+        {
+          "value": "5",
+          "label": "Darkness - lights unlit",
+          "count": 978,
+          "freq": 0.006981924098346612
+        }
+      ]
+    },
+    {
+      "name": "weather_conditions",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Fine no high winds",
+          "count": 112079,
+          "freq": 0.8001299294668609
+        },
+        {
+          "value": "2",
+          "label": "Raining no high winds",
+          "count": 16607,
+          "freq": 0.11855706901967504
+        },
+        {
+          "value": "8",
+          "label": "Other",
+          "count": 3901,
+          "freq": 0.027849167594734287
+        },
+        {
+          "value": "9",
+          "label": "Unknown",
+          "count": 3337,
+          "freq": 0.023822781918387163
+        },
+        {
+          "value": "5",
+          "label": "Raining + high winds",
+          "count": 1634,
+          "freq": 0.011665096090693624
+        },
+        {
+          "value": "4",
+          "label": "Fine + high winds",
+          "count": 1392,
+          "freq": 0.009937462520346097
+        },
+        {
+          "value": "7",
+          "label": "Fog or mist",
+          "count": 584,
+          "freq": 0.004169165310260145
+        },
+        {
+          "value": "3",
+          "label": "Snowing no high winds",
+          "count": 471,
+          "freq": 0.003362460378651589
+        },
+        {
+          "value": "6",
+          "label": "Snowing + high winds",
+          "count": 70,
+          "freq": 0.0004997287186955653
+        }
+      ]
+    },
+    {
+      "name": "road_surface_conditions",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Dry",
+          "count": 99948,
+          "freq": 0.7135269425169194
+        },
+        {
+          "value": "2",
+          "label": "Wet or damp",
+          "count": 35860,
+          "freq": 0.2560038836060424
+        },
+        {
+          "value": "4",
+          "label": "Frost or ice",
+          "count": 1692,
+          "freq": 0.012079157029041377
+        },
+        {
+          "value": "9",
+          "label": "unknown (self reported)",
+          "count": 1277,
+          "freq": 0.00911647962534624
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 726,
+          "freq": 0.005182900711042577
+        },
+        {
+          "value": "3",
+          "label": "Snow",
+          "count": 328,
+          "freq": 0.002341585996173506
+        },
+        {
+          "value": "5",
+          "label": "Flood over 3cm. deep",
+          "count": 245,
+          "freq": 0.0017490505154344783
+        }
+      ]
+    },
+    {
+      "name": "urban_or_rural_area",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Urban",
+          "count": 88875,
+          "freq": 0.6344769982009766
+        },
+        {
+          "value": "2",
+          "label": "Rural",
+          "count": 51179,
+          "freq": 0.3653659442017191
+        }
+      ]
+    }
+  ],
+  "excluded_features": {
+    "age_band_of_casualty": "tranche d'âge = la cible",
+    "casualty_severity": "conséquence"
+  },
+  "files": {
+    "model": "model.joblib",
+    "metrics": "metrics.csv",
+    "predictions": "predictions_test.csv",
+    "importance": "feature_importance.csv",
+    "figures": [
+      "1_comparaison_modeles.png",
+      "2_reel_vs_predit_residus.png",
+      "4_importance_variables.png"
+    ],
+    "sample": "echantillon_test.json"
+  },
+  "provenance": {
+    "notebook": "regression_casualty.ipynb",
+    "generated_by": "build_supervised_notebooks.py (Claude, à la demande de l'équipe)",
+    "sklearn": "1.9.1",
+    "created_utc": "2026-12-21T13:33:44+00:00",
+    "seed": 42
+  },
+  "adapter": null,
+  "baseline_name": "Baseline (moyenne)"
+}

@@ -1,0 +1,1094 @@
+{
+  "id": "chicago_classification",
+  "dataset": "chicago",
+  "task": "classification",
+  "title": "Chicago 2024 — Classification des accidents avec blessé",
+  "target": {
+    "name": "target_classification",
+    "definition": "1 si l'accident a fait au moins un blessé (`injuries_total` > 0), 0 sinon. Les entrées décrivent le contexte et le choc initial : le modèle ne prédit pas la survenue d'un accident.",
+    "classes": {
+      "0": "Sans blessé",
+      "1": "Avec blessé"
+    },
+    "count": false
+  },
+  "champion": "HistGradientBoosting (équilibré)",
+  "selection_metric": "ROC-AUC",
+  "decision_threshold": 0.5,
+  "metrics_test": {
+    "Accuracy": 0.7487,
+    "Macro-F1": 0.6569,
+    "Precision (classe 1)": 0.3641,
+    "Recall (classe 1)": 0.7013,
+    "F1 (classe 1)": 0.4793,
+    "ROC-AUC": 0.8149,
+    "PR-AUC": 0.5572
+  },
+  "baseline_test": {
+    "PR-AUC": 0.1649673553349432
+  },
+  "sizes": {
+    "train": 89445,
+    "validation": null,
+    "test": 22362
+  },
+  "inputs": [
+    {
+      "name": "posted_speed_limit",
+      "type": "number",
+      "min": 10.0,
+      "max": 40.0,
+      "abs_min": 2.0,
+      "abs_max": 70.0,
+      "default": 30.0,
+      "integer": true,
+      "unit": "mph",
+      "note": "Hors de 1 à 80, la valeur est traitée comme manquante (médiane du train)."
+    },
+    {
+      "name": "num_units",
+      "type": "number",
+      "min": 1.0,
+      "max": 4.0,
+      "abs_min": 1.0,
+      "abs_max": 18.0,
+      "default": 2.0,
+      "integer": true,
+      "note": "Véhicules, piétons et cyclistes impliqués."
+    },
+    {
+      "name": "latitude",
+      "type": "number",
+      "min": 41.67611901678,
+      "max": 42.011297888235,
+      "abs_min": 0.0,
+      "abs_max": 42.0227798611,
+      "default": 41.8766711564,
+      "integer": false,
+      "unit": "°"
+    },
+    {
+      "name": "longitude",
+      "type": "number",
+      "min": -87.81807014719,
+      "max": -87.55198941697,
+      "abs_min": -87.9171631972,
+      "abs_max": 0.0,
+      "default": -87.6759355606,
+      "integer": false,
+      "unit": "°"
+    },
+    {
+      "name": "crash_hour",
+      "type": "category",
+      "default": "15",
+      "values": [
+        {
+          "value": "15",
+          "label": null,
+          "count": 7102,
+          "freq": 0.07940074906367041
+        },
+        {
+          "value": "16",
+          "label": null,
+          "count": 6792,
+          "freq": 0.0759349320811672
+        },
+        {
+          "value": "17",
+          "label": null,
+          "count": 6652,
+          "freq": 0.07436972441164962
+        },
+        {
+          "value": "14",
+          "label": null,
+          "count": 5801,
+          "freq": 0.06485549779193918
+        },
+        {
+          "value": "18",
+          "label": null,
+          "count": 5536,
+          "freq": 0.06189278327463805
+        },
+        {
+          "value": "13",
+          "label": null,
+          "count": 5200,
+          "freq": 0.05813628486779585
+        },
+        {
+          "value": "12",
+          "label": null,
+          "count": 5158,
+          "freq": 0.05766672256694058
+        },
+        {
+          "value": "8",
+          "label": null,
+          "count": 4805,
+          "freq": 0.05372016322879982
+        },
+        {
+          "value": "11",
+          "label": null,
+          "count": 4539,
+          "freq": 0.050746268656716415
+        },
+        {
+          "value": "10",
+          "label": null,
+          "count": 4040,
+          "freq": 0.04516742132036447
+        },
+        {
+          "value": "19",
+          "label": null,
+          "count": 4003,
+          "freq": 0.044753759293420535
+        },
+        {
+          "value": "9",
+          "label": null,
+          "count": 3994,
+          "freq": 0.044653138800380125
+        },
+        {
+          "value": "7",
+          "label": null,
+          "count": 3958,
+          "freq": 0.04425065682821846
+        },
+        {
+          "value": "20",
+          "label": null,
+          "count": 3365,
+          "freq": 0.03762088434233328
+        },
+        {
+          "value": "21",
+          "label": null,
+          "count": 2952,
+          "freq": 0.033003521717256415
+        },
+        {
+          "value": "22",
+          "label": null,
+          "count": 2702,
+          "freq": 0.030208508021689305
+        },
+        {
+          "value": "23",
+          "label": null,
+          "count": 2373,
+          "freq": 0.026530269998322992
+        },
+        {
+          "value": "0",
+          "label": null,
+          "count": 2011,
+          "freq": 0.02248309016714182
+        },
+        {
+          "value": "6",
+          "label": null,
+          "count": 1868,
+          "freq": 0.020884342333277434
+        },
+        {
+          "value": "1",
+          "label": null,
+          "count": 1672,
+          "freq": 0.01869305159595282
+        },
+        {
+          "value": "2",
+          "label": null,
+          "count": 1388,
+          "freq": 0.015517916037788584
+        },
+        {
+          "value": "3",
+          "label": null,
+          "count": 1279,
+          "freq": 0.014299290066521326
+        },
+        {
+          "value": "5",
+          "label": null,
+          "count": 1220,
+          "freq": 0.013639666834367488
+        },
+        {
+          "value": "4",
+          "label": null,
+          "count": 1035,
+          "freq": 0.011571356699647829
+        }
+      ],
+      "note": "Heure de 0 à 23."
+    },
+    {
+      "name": "crash_day_of_week",
+      "type": "category",
+      "default": "6",
+      "values": [
+        {
+          "value": "6",
+          "label": "Friday",
+          "count": 14142,
+          "freq": 0.15810833473084018
+        },
+        {
+          "value": "7",
+          "label": "Saturday",
+          "count": 13086,
+          "freq": 0.1463021968807647
+        },
+        {
+          "value": "5",
+          "label": "Thursday",
+          "count": 12943,
+          "freq": 0.14470344904690033
+        },
+        {
+          "value": "3",
+          "label": "Tuesday",
+          "count": 12787,
+          "freq": 0.14295936050086647
+        },
+        {
+          "value": "4",
+          "label": "Wednesday",
+          "count": 12775,
+          "freq": 0.14282519984347924
+        },
+        {
+          "value": "2",
+          "label": "Monday",
+          "count": 12146,
+          "freq": 0.13579294538543238
+        },
+        {
+          "value": "1",
+          "label": "Sunday",
+          "count": 11566,
+          "freq": 0.1293085136117167
+        }
+      ],
+      "note": "1 = dimanche … 7 = samedi."
+    },
+    {
+      "name": "crash_month",
+      "type": "category",
+      "default": "5",
+      "values": [
+        {
+          "value": "5",
+          "label": null,
+          "count": 8607,
+          "freq": 0.0962267315109844
+        },
+        {
+          "value": "6",
+          "label": null,
+          "count": 8136,
+          "freq": 0.09096092570853598
+        },
+        {
+          "value": "9",
+          "label": null,
+          "count": 7897,
+          "freq": 0.08828889261557382
+        },
+        {
+          "value": "8",
+          "label": null,
+          "count": 7882,
+          "freq": 0.08812119179383979
+        },
+        {
+          "value": "10",
+          "label": null,
+          "count": 7880,
+          "freq": 0.08809883168427525
+        },
+        {
+          "value": "7",
+          "label": null,
+          "count": 7725,
+          "freq": 0.08636592319302365
+        },
+        {
+          "value": "4",
+          "label": null,
+          "count": 7306,
+          "freq": 0.08168148023925317
+        },
+        {
+          "value": "11",
+          "label": null,
+          "count": 7161,
+          "freq": 0.08006037229582424
+        },
+        {
+          "value": "3",
+          "label": null,
+          "count": 7099,
+          "freq": 0.07936720889932361
+        },
+        {
+          "value": "12",
+          "label": null,
+          "count": 6995,
+          "freq": 0.07820448320196768
+        },
+        {
+          "value": "1",
+          "label": null,
+          "count": 6535,
+          "freq": 0.0730616580021242
+        },
+        {
+          "value": "2",
+          "label": null,
+          "count": 6222,
+          "freq": 0.06956230085527419
+        }
+      ],
+      "note": "Mois de 1 à 12."
+    },
+    {
+      "name": "first_crash_type",
+      "type": "category",
+      "default": "PARKED MOTOR VEHICLE",
+      "values": [
+        {
+          "value": "PARKED MOTOR VEHICLE",
+          "label": null,
+          "count": 19936,
+          "freq": 0.2228855721393035
+        },
+        {
+          "value": "REAR END",
+          "label": null,
+          "count": 17673,
+          "freq": 0.19758510816703
+        },
+        {
+          "value": "SIDESWIPE SAME DIRECTION",
+          "label": null,
+          "count": 14525,
+          "freq": 0.16239029571244898
+        },
+        {
+          "value": "TURNING",
+          "label": null,
+          "count": 13756,
+          "freq": 0.15379283358488458
+        },
+        {
+          "value": "ANGLE",
+          "label": null,
+          "count": 9918,
+          "freq": 0.11088378333053832
+        },
+        {
+          "value": "FIXED OBJECT",
+          "label": null,
+          "count": 3755,
+          "freq": 0.04198110570741797
+        },
+        {
+          "value": "PEDESTRIAN",
+          "label": null,
+          "count": 2426,
+          "freq": 0.027122812901783217
+        },
+        {
+          "value": "PEDALCYCLIST",
+          "label": null,
+          "count": 1829,
+          "freq": 0.020448320196768965
+        },
+        {
+          "value": "REAR TO FRONT",
+          "label": null,
+          "count": 1462,
+          "freq": 0.016345240091676448
+        },
+        {
+          "value": "SIDESWIPE OPPOSITE DIRECTION",
+          "label": null,
+          "count": 1056,
+          "freq": 0.011806137850075466
+        },
+        {
+          "value": "OTHER OBJECT",
+          "label": null,
+          "count": 910,
+          "freq": 0.010173849851864274
+        },
+        {
+          "value": "REAR TO SIDE",
+          "label": null,
+          "count": 880,
+          "freq": 0.009838448208396222
+        },
+        {
+          "value": "HEAD ON",
+          "label": null,
+          "count": 741,
+          "freq": 0.00828442059366091
+        },
+        {
+          "value": "REAR TO REAR",
+          "label": null,
+          "count": 284,
+          "freq": 0.003175135558164235,
+          "rare": true
+        },
+        {
+          "value": "OTHER NONCOLLISION",
+          "label": null,
+          "count": 177,
+          "freq": 0.0019788696964615124,
+          "rare": true
+        },
+        {
+          "value": "ANIMAL",
+          "label": null,
+          "count": 67,
+          "freq": 0.000749063670411985,
+          "rare": true
+        },
+        {
+          "value": "OVERTURNED",
+          "label": null,
+          "count": 48,
+          "freq": 0.0005366426295488847,
+          "rare": true
+        },
+        {
+          "value": "TRAIN",
+          "label": null,
+          "count": 2,
+          "freq": 2.2360109564536866e-05,
+          "rare": true
+        }
+      ],
+      "note": "Modalités sous 0,5 % du train regroupées par le modèle (`rare`)."
+    },
+    {
+      "name": "trafficway_type",
+      "type": "category",
+      "default": "NOT DIVIDED",
+      "values": [
+        {
+          "value": "NOT DIVIDED",
+          "label": null,
+          "count": 35427,
+          "freq": 0.3960758007714238
+        },
+        {
+          "value": "DIVIDED - W/MEDIAN (NOT RAISED)",
+          "label": null,
+          "count": 12371,
+          "freq": 0.1383084577114428
+        },
+        {
+          "value": "FOUR WAY",
+          "label": null,
+          "count": 11755,
+          "freq": 0.13142154396556543
+        },
+        {
+          "value": "ONE-WAY",
+          "label": null,
+          "count": 10366,
+          "freq": 0.11589244787299458
+        },
+        {
+          "value": "PARKING LOT",
+          "label": null,
+          "count": 5708,
+          "freq": 0.06381575269718821
+        },
+        {
+          "value": "DIVIDED - W/MEDIAN BARRIER",
+          "label": null,
+          "count": 4529,
+          "freq": 0.050634468108893736
+        },
+        {
+          "value": "OTHER",
+          "label": null,
+          "count": 2208,
+          "freq": 0.0246855609592487
+        },
+        {
+          "value": "T-INTERSECTION",
+          "label": null,
+          "count": 2166,
+          "freq": 0.024215998658393426
+        },
+        {
+          "value": "ALLEY",
+          "label": null,
+          "count": 1388,
+          "freq": 0.015517916037788584
+        },
+        {
+          "value": "UNKNOWN",
+          "label": null,
+          "count": 1153,
+          "freq": 0.012890603163955504
+        },
+        {
+          "value": "CENTER TURN LANE",
+          "label": null,
+          "count": 509,
+          "freq": 0.005690647884174633
+        },
+        {
+          "value": "UNKNOWN INTERSECTION TYPE",
+          "label": null,
+          "count": 406,
+          "freq": 0.004539102241600984,
+          "rare": true
+        },
+        {
+          "value": "RAMP",
+          "label": null,
+          "count": 284,
+          "freq": 0.003175135558164235,
+          "rare": true
+        },
+        {
+          "value": "FIVE POINT, OR MORE",
+          "label": null,
+          "count": 264,
+          "freq": 0.0029515344625188665,
+          "rare": true
+        },
+        {
+          "value": "DRIVEWAY",
+          "label": null,
+          "count": 250,
+          "freq": 0.002795013695567108,
+          "rare": true
+        },
+        {
+          "value": "TRAFFIC ROUTE",
+          "label": null,
+          "count": 237,
+          "freq": 0.0026496729833976186,
+          "rare": true
+        },
+        {
+          "value": "Y-INTERSECTION",
+          "label": null,
+          "count": 225,
+          "freq": 0.0025155123260103976,
+          "rare": true
+        },
+        {
+          "value": "NOT REPORTED",
+          "label": null,
+          "count": 128,
+          "freq": 0.0014310470121303594,
+          "rare": true
+        },
+        {
+          "value": "ROUNDABOUT",
+          "label": null,
+          "count": 49,
+          "freq": 0.0005478226843311533,
+          "rare": true
+        },
+        {
+          "value": "L-INTERSECTION",
+          "label": null,
+          "count": 22,
+          "freq": 0.00024596120520990554,
+          "rare": true
+        }
+      ],
+      "note": "Modalités sous 0,5 % du train regroupées par le modèle (`rare`)."
+    },
+    {
+      "name": "traffic_control_device",
+      "type": "category",
+      "default": "NO CONTROLS",
+      "values": [
+        {
+          "value": "NO CONTROLS",
+          "label": null,
+          "count": 48457,
+          "freq": 0.5417519145843814
+        },
+        {
+          "value": "TRAFFIC SIGNAL",
+          "label": null,
+          "count": 25020,
+          "freq": 0.2797249706523562
+        },
+        {
+          "value": "STOP SIGN/FLASHER",
+          "label": null,
+          "count": 8867,
+          "freq": 0.09913354575437419
+        },
+        {
+          "value": "UNKNOWN",
+          "label": null,
+          "count": 5673,
+          "freq": 0.06342445077980882
+        },
+        {
+          "value": "OTHER",
+          "label": null,
+          "count": 592,
+          "freq": 0.0066185924311029124
+        },
+        {
+          "value": "OTHER REG. SIGN",
+          "label": null,
+          "count": 197,
+          "freq": 0.002202470792106881,
+          "rare": true
+        },
+        {
+          "value": "YIELD",
+          "label": null,
+          "count": 167,
+          "freq": 0.0018670691486388283,
+          "rare": true
+        },
+        {
+          "value": "PEDESTRIAN CROSSING SIGN",
+          "label": null,
+          "count": 122,
+          "freq": 0.001363966683436749,
+          "rare": true
+        },
+        {
+          "value": "RAILROAD CROSSING GATE",
+          "label": null,
+          "count": 54,
+          "freq": 0.0006037229582424953,
+          "rare": true
+        },
+        {
+          "value": "OTHER WARNING SIGN",
+          "label": null,
+          "count": 52,
+          "freq": 0.0005813628486779585,
+          "rare": true
+        },
+        {
+          "value": "FLASHING CONTROL SIGNAL",
+          "label": null,
+          "count": 51,
+          "freq": 0.0005701827938956901,
+          "rare": true
+        },
+        {
+          "value": "SCHOOL ZONE",
+          "label": null,
+          "count": 47,
+          "freq": 0.0005254625747666163,
+          "rare": true
+        },
+        {
+          "value": "RR CROSSING SIGN",
+          "label": null,
+          "count": 44,
+          "freq": 0.0004919224104198111,
+          "rare": true
+        },
+        {
+          "value": "DELINEATORS",
+          "label": null,
+          "count": 35,
+          "freq": 0.00039130191737939515,
+          "rare": true
+        },
+        {
+          "value": "POLICE/FLAGMAN",
+          "label": null,
+          "count": 33,
+          "freq": 0.0003689418078148583,
+          "rare": true
+        },
+        {
+          "value": "OTHER RAILROAD CROSSING",
+          "label": null,
+          "count": 13,
+          "freq": 0.00014534071216948963,
+          "rare": true
+        },
+        {
+          "value": "NO PASSING",
+          "label": null,
+          "count": 11,
+          "freq": 0.00012298060260495277,
+          "rare": true
+        },
+        {
+          "value": "BICYCLE CROSSING SIGN",
+          "label": null,
+          "count": 10,
+          "freq": 0.00011180054782268433,
+          "rare": true
+        }
+      ],
+      "note": "Modalités sous 0,5 % du train regroupées par le modèle (`rare`)."
+    },
+    {
+      "name": "weather_condition",
+      "type": "category",
+      "default": "CLEAR",
+      "values": [
+        {
+          "value": "CLEAR",
+          "label": null,
+          "count": 70020,
+          "freq": 0.7828274358544357
+        },
+        {
+          "value": "RAIN",
+          "label": null,
+          "count": 7343,
+          "freq": 0.0820951422661971
+        },
+        {
+          "value": "UNKNOWN",
+          "label": null,
+          "count": 7040,
+          "freq": 0.07870758566716977
+        },
+        {
+          "value": "CLOUDY/OVERCAST",
+          "label": null,
+          "count": 2553,
+          "freq": 0.02854267985913131
+        },
+        {
+          "value": "SNOW",
+          "label": null,
+          "count": 1713,
+          "freq": 0.019151433842025826
+        },
+        {
+          "value": "FREEZING RAIN/DRIZZLE",
+          "label": null,
+          "count": 286,
+          "freq": 0.003197495667728772,
+          "rare": true
+        },
+        {
+          "value": "OTHER",
+          "label": null,
+          "count": 268,
+          "freq": 0.00299625468164794,
+          "rare": true
+        },
+        {
+          "value": "FOG/SMOKE/HAZE",
+          "label": null,
+          "count": 116,
+          "freq": 0.0012968863547431382,
+          "rare": true
+        },
+        {
+          "value": "SLEET/HAIL",
+          "label": null,
+          "count": 59,
+          "freq": 0.0006596232321538375,
+          "rare": true
+        },
+        {
+          "value": "BLOWING SNOW",
+          "label": null,
+          "count": 42,
+          "freq": 0.0004695623008552742,
+          "rare": true
+        },
+        {
+          "value": "SEVERE CROSS WIND GATE",
+          "label": null,
+          "count": 4,
+          "freq": 4.472021912907373e-05,
+          "rare": true
+        },
+        {
+          "value": "BLOWING SAND, SOIL, DIRT",
+          "label": null,
+          "count": 1,
+          "freq": 1.1180054782268433e-05,
+          "rare": true
+        }
+      ],
+      "note": "Modalités sous 0,5 % du train regroupées par le modèle (`rare`)."
+    },
+    {
+      "name": "lighting_condition",
+      "type": "category",
+      "default": "DAYLIGHT",
+      "values": [
+        {
+          "value": "DAYLIGHT",
+          "label": null,
+          "count": 56759,
+          "freq": 0.634568729386774
+        },
+        {
+          "value": "DARKNESS, LIGHTED ROAD",
+          "label": null,
+          "count": 19193,
+          "freq": 0.21457879143607803
+        },
+        {
+          "value": "UNKNOWN",
+          "label": null,
+          "count": 5655,
+          "freq": 0.06322320979372799
+        },
+        {
+          "value": "DARKNESS",
+          "label": null,
+          "count": 3973,
+          "freq": 0.044418357649952486
+        },
+        {
+          "value": "DUSK",
+          "label": null,
+          "count": 2373,
+          "freq": 0.026530269998322992
+        },
+        {
+          "value": "DAWN",
+          "label": null,
+          "count": 1492,
+          "freq": 0.016680641735144504
+        }
+      ]
+    },
+    {
+      "name": "alignment",
+      "type": "category",
+      "default": "STRAIGHT AND LEVEL",
+      "values": [
+        {
+          "value": "STRAIGHT AND LEVEL",
+          "label": null,
+          "count": 87797,
+          "freq": 0.9815752697188216
+        },
+        {
+          "value": "STRAIGHT ON GRADE",
+          "label": null,
+          "count": 869,
+          "freq": 0.009715467605791268
+        },
+        {
+          "value": "CURVE, LEVEL",
+          "label": null,
+          "count": 526,
+          "freq": 0.005880708815473196
+        },
+        {
+          "value": "STRAIGHT ON HILLCREST",
+          "label": null,
+          "count": 130,
+          "freq": 0.0014534071216948962,
+          "rare": true
+        },
+        {
+          "value": "CURVE ON GRADE",
+          "label": null,
+          "count": 92,
+          "freq": 0.0010285650399686958,
+          "rare": true
+        },
+        {
+          "value": "CURVE ON HILLCREST",
+          "label": null,
+          "count": 31,
+          "freq": 0.00034658169825032143,
+          "rare": true
+        }
+      ],
+      "note": "Modalités sous 0,5 % du train regroupées par le modèle (`rare`)."
+    },
+    {
+      "name": "roadway_surface_cond",
+      "type": "category",
+      "default": "DRY",
+      "values": [
+        {
+          "value": "DRY",
+          "label": null,
+          "count": 65089,
+          "freq": 0.72769858572307
+        },
+        {
+          "value": "UNKNOWN",
+          "label": null,
+          "count": 11734,
+          "freq": 0.1311867628151378
+        },
+        {
+          "value": "WET",
+          "label": null,
+          "count": 10416,
+          "freq": 0.116451450612108
+        },
+        {
+          "value": "SNOW OR SLUSH",
+          "label": null,
+          "count": 1598,
+          "freq": 0.017865727542064957
+        },
+        {
+          "value": "ICE",
+          "label": null,
+          "count": 323,
+          "freq": 0.0036111576946727037,
+          "rare": true
+        },
+        {
+          "value": "OTHER",
+          "label": null,
+          "count": 262,
+          "freq": 0.0029291743529543295,
+          "rare": true
+        },
+        {
+          "value": "SAND, MUD, DIRT",
+          "label": null,
+          "count": 23,
+          "freq": 0.00025714125999217396,
+          "rare": true
+        }
+      ],
+      "note": "Modalités sous 0,5 % du train regroupées par le modèle (`rare`)."
+    },
+    {
+      "name": "road_defect",
+      "type": "category",
+      "default": "NO DEFECTS",
+      "values": [
+        {
+          "value": "NO DEFECTS",
+          "label": null,
+          "count": 64425,
+          "freq": 0.7202750293476438
+        },
+        {
+          "value": "UNKNOWN",
+          "label": null,
+          "count": 23713,
+          "freq": 0.26511263905193133
+        },
+        {
+          "value": "OTHER",
+          "label": null,
+          "count": 453,
+          "freq": 0.0050645648163676
+        },
+        {
+          "value": "WORN SURFACE",
+          "label": null,
+          "count": 403,
+          "freq": 0.004505562077254178,
+          "rare": true
+        },
+        {
+          "value": "RUT, HOLES",
+          "label": null,
+          "count": 320,
+          "freq": 0.0035776175303258986,
+          "rare": true
+        },
+        {
+          "value": "SHOULDER DEFECT",
+          "label": null,
+          "count": 85,
+          "freq": 0.0009503046564928168,
+          "rare": true
+        },
+        {
+          "value": "DEBRIS ON ROADWAY",
+          "label": null,
+          "count": 46,
+          "freq": 0.0005142825199843479,
+          "rare": true
+        }
+      ],
+      "note": "Modalités sous 0,5 % du train regroupées par le modèle (`rare`)."
+    },
+    {
+      "name": "intersection_related_i",
+      "type": "category",
+      "default": "INCONNU",
+      "values": [
+        {
+          "value": "INCONNU",
+          "label": null,
+          "count": 68512,
+          "freq": 0.7659679132427749
+        },
+        {
+          "value": "Y",
+          "label": null,
+          "count": 19859,
+          "freq": 0.22202470792106882
+        },
+        {
+          "value": "N",
+          "label": null,
+          "count": 1074,
+          "freq": 0.012007378836156298
+        }
+      ],
+      "note": "Y = lié à une intersection, N = non, INCONNU = non renseigné."
+    }
+  ],
+  "excluded_features": {
+    "injuries_*, most_severe_injury, crash_type": "définissent ou recopient la cible (fuite)",
+    "damage, report_type, date_police_notified, prim_contributory_cause, sec_contributory_cause, hit_and_run_i, photos_taken_i, statements_taken_i": "connues après l'accident",
+    "crash_record_id, crash_date": "identifiants"
+  },
+  "files": {
+    "model": "model.joblib",
+    "metrics": "metrics.csv",
+    "predictions": "classification_predictions_test.csv",
+    "importance": null,
+    "figures": [
+      "1_eda_cible_et_type_choc.png",
+      "2_logreg_vs_C.png",
+      "3_knn_error_vs_k.png",
+      "4_svm_kernels_roc.png",
+      "5_matrices_confusion_comparees.png",
+      "6_roc_et_precision_recall.png",
+      "7_feature_importance_top15.png"
+    ],
+    "sample": "echantillon_test.json"
+  },
+  "provenance": {
+    "notebook": "classification_chicago.ipynb (version du 25/11/2026, conservée dans scratch/classification_chicago_before_labs.json)",
+    "generated_by": "équipe (modèle, métriques, figures) ; fiche écrite par pipelines/build_registry.py",
+    "sklearn": "1.9.1",
+    "created_utc": "2026-11-25T16:03:50+00:00",
+    "seed": 42,
+    "source_model": "chicago/notebook output/classification/chicago_classification_best_model.joblib",
+    "metrics_row": "5. HistGradientBoosting (balanced)",
+    "split": "train_test_split(test_size=0.20, random_state=42, stratify=y) sur le CSV brut — pas de jeu de validation séparé (validation croisée dans le notebook)"
+  },
+  "adapter": "chicago_classification",
+  "baseline_name": "Prévalence de la classe « avec blessé » dans le test (3689 / 22362) : « baseline aléatoire » de la courbe précision-rappel du notebook (cellule 22), calculée ici sur classification_predictions_test.csv"
+}

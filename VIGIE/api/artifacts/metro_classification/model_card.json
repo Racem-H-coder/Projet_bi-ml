@@ -1,0 +1,462 @@
+{
+  "id": "metro_classification",
+  "dataset": "metro",
+  "task": "classification",
+  "title": "Metro I-94 — Classification de la charge de trafic",
+  "target": {
+    "name": "charge_trafic",
+    "definition": "Charge de trafic horaire : 0 = faible (< 2 213 véh/h), 1 = moyenne, 2 = forte (≥ 4 571 véh/h). Seuils = terciles calculés sur le train par la préparation de l'équipe, figés.",
+    "classes": {
+      "0": "Faible",
+      "1": "Moyenne",
+      "2": "Forte"
+    },
+    "count": false
+  },
+  "champion": "HistGradientBoosting (équilibré)",
+  "selection_metric": "Macro-F1",
+  "decision_threshold": null,
+  "metrics_test": {
+    "Accuracy": 0.9167077378018729,
+    "Balanced accuracy": 0.9164161153595788,
+    "Macro-F1": 0.9166074414507642,
+    "ROC-AUC (OvR)": 0.9834477479874625
+  },
+  "baseline_test": {
+    "Accuracy": 0.3254476753737473,
+    "Balanced accuracy": 0.3333333333333333,
+    "Macro-F1": 0.16369195174351348,
+    "ROC-AUC (OvR)": 0.5,
+    "Temps (s)": 0.16
+  },
+  "sizes": {
+    "train": 28402,
+    "validation": 6086,
+    "test": 6087
+  },
+  "inputs": [
+    {
+      "name": "temp_c",
+      "type": "number",
+      "min": -23.00989999999999,
+      "max": 29.438000000000045,
+      "abs_min": -29.75999999999999,
+      "abs_max": 35.09000000000003,
+      "default": 7.3700000000000045,
+      "integer": false
+    },
+    {
+      "name": "rain_1h",
+      "type": "number",
+      "min": 0.0,
+      "max": 2.16,
+      "abs_min": 0.0,
+      "abs_max": 55.63,
+      "default": 0.0,
+      "integer": false
+    },
+    {
+      "name": "snow_1h",
+      "type": "number",
+      "min": 0.0,
+      "max": 0.0,
+      "abs_min": 0.0,
+      "abs_max": 0.51,
+      "default": 0.0,
+      "integer": false
+    },
+    {
+      "name": "clouds_all",
+      "type": "number",
+      "min": 0.0,
+      "max": 92.0,
+      "abs_min": 0.0,
+      "abs_max": 100.0,
+      "default": 40.0,
+      "integer": false
+    },
+    {
+      "name": "hour",
+      "type": "category",
+      "default": "23",
+      "values": [
+        {
+          "value": "23",
+          "label": null,
+          "count": 1232,
+          "freq": 0.043377226955848176
+        },
+        {
+          "value": "0",
+          "label": null,
+          "count": 1215,
+          "freq": 0.042778677557918456
+        },
+        {
+          "value": "22",
+          "label": null,
+          "count": 1210,
+          "freq": 0.042602633617350893
+        },
+        {
+          "value": "2",
+          "label": null,
+          "count": 1203,
+          "freq": 0.0423561721005563
+        },
+        {
+          "value": "1",
+          "label": null,
+          "count": 1202,
+          "freq": 0.04232096331244278
+        },
+        {
+          "value": "20",
+          "label": null,
+          "count": 1200,
+          "freq": 0.04225054573621576
+        },
+        {
+          "value": "16",
+          "label": null,
+          "count": 1199,
+          "freq": 0.04221533694810225
+        },
+        {
+          "value": "10",
+          "label": null,
+          "count": 1198,
+          "freq": 0.042180128159988735
+        },
+        {
+          "value": "4",
+          "label": null,
+          "count": 1197,
+          "freq": 0.04214491937187522
+        },
+        {
+          "value": "21",
+          "label": null,
+          "count": 1195,
+          "freq": 0.04207450179564819
+        },
+        {
+          "value": "14",
+          "label": null,
+          "count": 1188,
+          "freq": 0.041828040278853604
+        },
+        {
+          "value": "12",
+          "label": null,
+          "count": 1184,
+          "freq": 0.04168720512639955
+        },
+        {
+          "value": "8",
+          "label": null,
+          "count": 1182,
+          "freq": 0.04161678755017252
+        },
+        {
+          "value": "5",
+          "label": null,
+          "count": 1178,
+          "freq": 0.04147595239771847
+        },
+        {
+          "value": "6",
+          "label": null,
+          "count": 1176,
+          "freq": 0.041405534821491445
+        },
+        {
+          "value": "19",
+          "label": null,
+          "count": 1174,
+          "freq": 0.04133511724526442
+        },
+        {
+          "value": "18",
+          "label": null,
+          "count": 1173,
+          "freq": 0.041299908457150904
+        },
+        {
+          "value": "7",
+          "label": null,
+          "count": 1166,
+          "freq": 0.041053446940356314
+        },
+        {
+          "value": "13",
+          "label": null,
+          "count": 1164,
+          "freq": 0.040983029364129286
+        },
+        {
+          "value": "3",
+          "label": null,
+          "count": 1164,
+          "freq": 0.040983029364129286
+        },
+        {
+          "value": "11",
+          "label": null,
+          "count": 1159,
+          "freq": 0.040806985423561724
+        },
+        {
+          "value": "15",
+          "label": null,
+          "count": 1156,
+          "freq": 0.04070135905922118
+        },
+        {
+          "value": "17",
+          "label": null,
+          "count": 1156,
+          "freq": 0.04070135905922118
+        },
+        {
+          "value": "9",
+          "label": null,
+          "count": 1131,
+          "freq": 0.03982113935638335
+        }
+      ]
+    },
+    {
+      "name": "weekday",
+      "type": "category",
+      "default": "4",
+      "values": [
+        {
+          "value": "4",
+          "label": null,
+          "count": 4126,
+          "freq": 0.1452714597563552
+        },
+        {
+          "value": "0",
+          "label": null,
+          "count": 4073,
+          "freq": 0.143405393986339
+        },
+        {
+          "value": "6",
+          "label": null,
+          "count": 4065,
+          "freq": 0.1431237236814309
+        },
+        {
+          "value": "2",
+          "label": null,
+          "count": 4061,
+          "freq": 0.14298288852897684
+        },
+        {
+          "value": "3",
+          "label": null,
+          "count": 4053,
+          "freq": 0.14270121822406873
+        },
+        {
+          "value": "5",
+          "label": null,
+          "count": 4043,
+          "freq": 0.1423491303429336
+        },
+        {
+          "value": "1",
+          "label": null,
+          "count": 3981,
+          "freq": 0.1401661854798958
+        }
+      ]
+    },
+    {
+      "name": "month",
+      "type": "category",
+      "default": "7",
+      "values": [
+        {
+          "value": "7",
+          "label": null,
+          "count": 2798,
+          "freq": 0.09851418914160974
+        },
+        {
+          "value": "4",
+          "label": null,
+          "count": 2697,
+          "freq": 0.09495810154214492
+        },
+        {
+          "value": "12",
+          "label": null,
+          "count": 2597,
+          "freq": 0.0914372227307936
+        },
+        {
+          "value": "3",
+          "label": null,
+          "count": 2556,
+          "freq": 0.08999366241813957
+        },
+        {
+          "value": "1",
+          "label": null,
+          "count": 2513,
+          "freq": 0.0884796845292585
+        },
+        {
+          "value": "2",
+          "label": null,
+          "count": 2432,
+          "freq": 0.08562777269206394
+        },
+        {
+          "value": "11",
+          "label": null,
+          "count": 2386,
+          "freq": 0.08400816843884233
+        },
+        {
+          "value": "5",
+          "label": null,
+          "count": 2342,
+          "freq": 0.08245898176184775
+        },
+        {
+          "value": "10",
+          "label": null,
+          "count": 2238,
+          "freq": 0.07879726779804239
+        },
+        {
+          "value": "8",
+          "label": null,
+          "count": 2222,
+          "freq": 0.07823392718822618
+        },
+        {
+          "value": "6",
+          "label": null,
+          "count": 1826,
+          "freq": 0.06429124709527498
+        },
+        {
+          "value": "9",
+          "label": null,
+          "count": 1795,
+          "freq": 0.06319977466375608
+        }
+      ]
+    },
+    {
+      "name": "weather_main",
+      "type": "category",
+      "default": "Clouds",
+      "values": [
+        {
+          "value": "Clouds",
+          "label": null,
+          "count": 11122,
+          "freq": 0.3915921413984931
+        },
+        {
+          "value": "Clear",
+          "label": null,
+          "count": 9135,
+          "freq": 0.32163227941694245
+        },
+        {
+          "value": "Mist",
+          "label": null,
+          "count": 2444,
+          "freq": 0.08605027814942609
+        },
+        {
+          "value": "Rain",
+          "label": null,
+          "count": 2192,
+          "freq": 0.0771776635448208
+        },
+        {
+          "value": "Drizzle",
+          "label": null,
+          "count": 1134,
+          "freq": 0.03992676572072389
+        },
+        {
+          "value": "Snow",
+          "label": null,
+          "count": 963,
+          "freq": 0.033906062953313144
+        },
+        {
+          "value": "Haze",
+          "label": null,
+          "count": 818,
+          "freq": 0.028800788676853744
+        },
+        {
+          "value": "Fog",
+          "label": null,
+          "count": 487,
+          "freq": 0.017146679811280895
+        },
+        {
+          "value": "Thunderstorm",
+          "label": null,
+          "count": 106,
+          "freq": 0.003732131540032392
+        }
+      ]
+    },
+    {
+      "name": "is_holiday",
+      "type": "category",
+      "default": "0",
+      "values": [
+        {
+          "value": "0",
+          "label": null,
+          "count": 27558,
+          "freq": 0.970283782832195
+        },
+        {
+          "value": "1",
+          "label": null,
+          "count": 844,
+          "freq": 0.029716217167805085
+        }
+      ]
+    }
+  ],
+  "excluded_features": {
+    "target_regression (traffic_volume)": "c'est la réponse : la donner au modèle serait une fuite"
+  },
+  "files": {
+    "model": "model.joblib",
+    "metrics": "metrics.csv",
+    "predictions": "predictions_test.csv",
+    "importance": "feature_importance.csv",
+    "figures": [
+      "1_comparaison_modeles.png",
+      "2_matrice_confusion.png",
+      "4_importance_variables.png"
+    ],
+    "sample": "echantillon_test.json"
+  },
+  "provenance": {
+    "notebook": "classification_metro.ipynb",
+    "generated_by": "build_supervised_notebooks.py (Claude, à la demande de l'équipe)",
+    "sklearn": "1.9.1",
+    "created_utc": "2026-12-21T13:29:43+00:00",
+    "seed": 42
+  },
+  "adapter": null,
+  "baseline_name": "Baseline (classe majoritaire)"
+}

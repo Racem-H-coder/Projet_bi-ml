@@ -1,0 +1,664 @@
+{
+  "_lisezmoi": [
+    "Libellés français des variables d'entrée des 12 modèles, des cibles et des datasets.",
+    "variables : <nom exact de la colonne> -> label (court), aide (une phrase pour un non-spécialiste), unite (ou null), groupe.",
+    "Groupes autorisés : Contexte, Route, Conditions, Véhicule, Conducteur, Victime, Temps, Lieu, Météo.",
+    "Unités autorisées : mph, km/h, ans, cm³, °C, K, mm, %, véh/h, h, ° (ou null). Les limites de vitesse DfT et Chicago sont en mph.",
+    "build_codebook.py échoue si une variable d'entrée d'une fiche modèle n'a pas d'entrée ici.",
+    "Écrire avec des espaces ordinaires : build_codebook.py pose les espaces insécables."
+  ],
+  "variables": {
+    "speed_limit": {
+      "label": "Limitation de vitesse",
+      "aide": "Vitesse maximale autorisée sur la route, en miles par heure (30 mph correspondent à environ 48 km/h).",
+      "unite": "mph",
+      "groupe": "Route"
+    },
+    "number_of_vehicles": {
+      "label": "Véhicules impliqués",
+      "aide": "Nombre de véhicules impliqués dans la collision.",
+      "unite": null,
+      "groupe": "Contexte"
+    },
+    "hour": {
+      "label": "Heure",
+      "aide": "Heure de la journée, de 0 h (minuit) à 23 h.",
+      "unite": "h",
+      "groupe": "Temps"
+    },
+    "month": {
+      "label": "Mois",
+      "aide": "Mois de l'année.",
+      "unite": null,
+      "groupe": "Temps"
+    },
+    "day_of_week": {
+      "label": "Jour de la semaine",
+      "aide": "Jour de la semaine où la collision s'est produite.",
+      "unite": null,
+      "groupe": "Temps"
+    },
+    "collision_year": {
+      "label": "Année de la collision",
+      "aide": "Année civile au cours de laquelle la collision s'est produite.",
+      "unite": null,
+      "groupe": "Temps"
+    },
+    "first_road_class": {
+      "label": "Classe de la route",
+      "aide": "Catégorie britannique de la route : autoroute, grand axe (A), route secondaire (B), voie locale (C) ou route non classée.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "road_type": {
+      "label": "Type de route",
+      "aide": "Configuration de la route : chaussée unique, chaussées séparées, sens unique, giratoire ou bretelle.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "junction_detail": {
+      "label": "Type d'intersection",
+      "aide": "Forme du carrefour où la collision s'est produite, ou absence d'intersection à moins de 20 m.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "junction_control": {
+      "label": "Régulation de l'intersection",
+      "aide": "Façon dont la priorité est réglée au carrefour : feux, stop, cédez-le-passage ou personne habilitée.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "second_road_class": {
+      "label": "Classe de la route croisée",
+      "aide": "Catégorie de la seconde route à l'intersection, quand la collision a lieu à un carrefour.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "pedestrian_crossing": {
+      "label": "Traversée piétonne à proximité",
+      "aide": "Aménagement ou régulation de traversée pour les piétons à moins de 50 m du lieu de la collision.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "trunk_road_flag": {
+      "label": "Réseau routier national",
+      "aide": "Indique si la route fait partie du réseau stratégique national (trunk roads) géré par Highways England.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "light_conditions": {
+      "label": "Luminosité",
+      "aide": "Conditions de lumière au moment de la collision : plein jour, ou nuit avec ou sans éclairage public.",
+      "unite": null,
+      "groupe": "Conditions"
+    },
+    "weather_conditions": {
+      "label": "Météo",
+      "aide": "Temps qu'il faisait au moment de la collision.",
+      "unite": null,
+      "groupe": "Météo"
+    },
+    "road_surface_conditions": {
+      "label": "État de la chaussée",
+      "aide": "État de la surface de la route : sèche, mouillée, enneigée, verglacée ou inondée.",
+      "unite": null,
+      "groupe": "Conditions"
+    },
+    "special_conditions_at_site": {
+      "label": "Conditions particulières sur place",
+      "aide": "Anomalie présente sur le lieu de la collision : feux hors service, signalisation défectueuse, travaux, chaussée dégradée, huile ou boue.",
+      "unite": null,
+      "groupe": "Conditions"
+    },
+    "carriageway_hazards": {
+      "label": "Danger sur la chaussée",
+      "aide": "Obstacle ou danger présent sur la chaussée : objet, animal, piéton, collision antérieure ou revêtement dégradé.",
+      "unite": null,
+      "groupe": "Conditions"
+    },
+    "urban_or_rural_area": {
+      "label": "Milieu urbain ou rural",
+      "aide": "Indique si la collision s'est produite en zone urbaine ou en zone rurale.",
+      "unite": null,
+      "groupe": "Lieu"
+    },
+
+    "age_of_casualty": {
+      "label": "Âge de la victime",
+      "aide": "Âge de la victime au moment de la collision, en années.",
+      "unite": "ans",
+      "groupe": "Victime"
+    },
+    "casualty_class": {
+      "label": "Catégorie de victime",
+      "aide": "Rôle de la victime dans la collision : conducteur, passager ou piéton.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "sex_of_casualty": {
+      "label": "Sexe de la victime",
+      "aide": "Sexe de la victime tel qu'il a été enregistré par la police.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "pedestrian_location": {
+      "label": "Position du piéton",
+      "aide": "Endroit où se trouvait le piéton au moment du choc ; sans objet si la victime n'est pas un piéton.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "pedestrian_movement": {
+      "label": "Déplacement du piéton",
+      "aide": "Ce que faisait le piéton au moment du choc (traversait, marchait, était immobile) ; sans objet si la victime n'est pas un piéton.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "car_passenger": {
+      "label": "Passager de voiture",
+      "aide": "Place occupée par la victime si elle était passagère d'une voiture : avant ou arrière.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "bus_or_coach_passenger": {
+      "label": "Passager de bus ou de car",
+      "aide": "Situation de la victime si elle était passagère d'un autobus ou d'un autocar : assise, debout, en train de monter ou de descendre.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "casualty_type": {
+      "label": "Mode de déplacement de la victime",
+      "aide": "Type d'usager de la route : piéton, cycliste, motard, occupant de voiture, de bus, de poids lourd, etc.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "casualty_imd_decile": {
+      "label": "Défavorisation du quartier (victime)",
+      "aide": "Niveau de défavorisation du quartier de résidence de la victime selon l'indice britannique IMD, par tranches de 10 %.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+
+    "age_of_driver": {
+      "label": "Âge du conducteur",
+      "aide": "Âge du conducteur au moment de la collision, en années.",
+      "unite": "ans",
+      "groupe": "Conducteur"
+    },
+    "sex_of_driver": {
+      "label": "Sexe du conducteur",
+      "aide": "Sexe du conducteur tel qu'il a été enregistré par la police.",
+      "unite": null,
+      "groupe": "Conducteur"
+    },
+    "journey_purpose_of_driver": {
+      "label": "Motif du déplacement",
+      "aide": "Raison du trajet du conducteur : travail, trajet domicile-travail, école, intervention d'urgence, motif personnel ou loisirs.",
+      "unite": null,
+      "groupe": "Conducteur"
+    },
+    "driver_imd_decile": {
+      "label": "Défavorisation du quartier (conducteur)",
+      "aide": "Niveau de défavorisation du quartier de résidence du conducteur selon l'indice britannique IMD, par tranches de 10 %.",
+      "unite": null,
+      "groupe": "Conducteur"
+    },
+
+    "vehicle_type": {
+      "label": "Type de véhicule",
+      "aide": "Catégorie du véhicule : voiture, moto, vélo, camionnette, poids lourd, bus, etc.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "engine_capacity_cc": {
+      "label": "Cylindrée du moteur",
+      "aide": "Volume total des cylindres du moteur, en centimètres cubes ; plus il est élevé, plus le moteur est gros.",
+      "unite": "cm³",
+      "groupe": "Véhicule"
+    },
+    "age_of_vehicle": {
+      "label": "Âge du véhicule",
+      "aide": "Nombre d'années écoulées depuis la première immatriculation du véhicule.",
+      "unite": "ans",
+      "groupe": "Véhicule"
+    },
+    "propulsion_code": {
+      "label": "Motorisation",
+      "aide": "Énergie utilisée par le véhicule : essence, diesel, électrique, hybride, gaz, etc.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "vehicle_manoeuvre": {
+      "label": "Manœuvre du véhicule",
+      "aide": "Ce que faisait le véhicule juste avant la collision : poursuivait sa route, tournait, dépassait, reculait, était en stationnement, etc.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "towing_and_articulation": {
+      "label": "Remorque ou articulation",
+      "aide": "Indique si le véhicule tractait une remorque ou une caravane, ou s'il s'agissait d'un véhicule articulé.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "vehicle_location_restricted_lane": {
+      "label": "Position sur la voirie",
+      "aide": "Indique si le véhicule se trouvait sur la chaussée principale ou sur une voie réservée : couloir de bus, bande cyclable, voie de tramway, trottoir, bande d'arrêt d'urgence.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "junction_location": {
+      "label": "Position par rapport à l'intersection",
+      "aide": "Situation du véhicule par rapport au carrefour : à l'approche, au milieu, à la sortie, ou hors intersection.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "vehicle_left_hand_drive": {
+      "label": "Volant à gauche",
+      "aide": "Au Royaume-Uni, on roule à gauche et le volant est normalement à droite ; un véhicule à volant à gauche est conçu pour la conduite à droite.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+
+    "posted_speed_limit": {
+      "label": "Limitation de vitesse affichée",
+      "aide": "Vitesse maximale affichée sur la voie, en miles par heure (30 mph correspondent à environ 48 km/h).",
+      "unite": "mph",
+      "groupe": "Route"
+    },
+    "num_units": {
+      "label": "Unités impliquées",
+      "aide": "Nombre d'unités impliquées dans l'accident selon le rapport de police : véhicules, mais aussi piétons et cyclistes.",
+      "unite": null,
+      "groupe": "Contexte"
+    },
+    "latitude": {
+      "label": "Latitude",
+      "aide": "Position nord-sud du lieu de l'accident, en degrés décimaux ; cliquez sur la carte pour la choisir.",
+      "unite": "°",
+      "groupe": "Lieu"
+    },
+    "longitude": {
+      "label": "Longitude",
+      "aide": "Position est-ouest du lieu de l'accident, en degrés décimaux ; cliquez sur la carte pour la choisir.",
+      "unite": "°",
+      "groupe": "Lieu"
+    },
+    "crash_hour": {
+      "label": "Heure de l'accident",
+      "aide": "Heure de la journée à laquelle l'accident s'est produit, de 0 h (minuit) à 23 h.",
+      "unite": "h",
+      "groupe": "Temps"
+    },
+    "crash_day_of_week": {
+      "label": "Jour de la semaine",
+      "aide": "Jour de la semaine où l'accident s'est produit (dans les données de Chicago, 1 correspond au dimanche et 7 au samedi).",
+      "unite": null,
+      "groupe": "Temps"
+    },
+    "crash_month": {
+      "label": "Mois de l'accident",
+      "aide": "Mois de l'année où l'accident s'est produit.",
+      "unite": null,
+      "groupe": "Temps"
+    },
+    "first_crash_type": {
+      "label": "Type de premier choc",
+      "aide": "Nature du premier choc de l'accident : collision arrière, en angle, frontale, avec un piéton, un cycliste, un véhicule en stationnement, etc.",
+      "unite": null,
+      "groupe": "Contexte"
+    },
+    "trafficway_type": {
+      "label": "Type de voie",
+      "aide": "Configuration de la voie ou du carrefour : chaussée séparée ou non, sens unique, intersection, parc de stationnement, ruelle, etc.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "traffic_control_device": {
+      "label": "Signalisation en place",
+      "aide": "Dispositif qui règle la circulation à cet endroit : feux tricolores, panneau stop, cédez-le-passage, ou aucune signalisation.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "weather_condition": {
+      "label": "Météo",
+      "aide": "Temps qu'il faisait au moment de l'accident.",
+      "unite": null,
+      "groupe": "Météo"
+    },
+    "lighting_condition": {
+      "label": "Luminosité",
+      "aide": "Conditions de lumière au moment de l'accident : plein jour, aube, crépuscule, nuit avec ou sans route éclairée.",
+      "unite": null,
+      "groupe": "Conditions"
+    },
+    "alignment": {
+      "label": "Tracé de la route",
+      "aide": "Forme de la route à l'endroit de l'accident : ligne droite ou virage, à plat, en pente ou en sommet de côte.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "roadway_surface_cond": {
+      "label": "État de la chaussée",
+      "aide": "État de la surface de la route : sèche, mouillée, enneigée ou verglacée.",
+      "unite": null,
+      "groupe": "Conditions"
+    },
+    "road_defect": {
+      "label": "Défaut de la route",
+      "aide": "Défaut constaté sur la route : ornières, nids-de-poule, revêtement usé, débris ou accotement dégradé.",
+      "unite": null,
+      "groupe": "Conditions"
+    },
+    "intersection_related_i": {
+      "label": "Lié à une intersection",
+      "aide": "Indique si la police a relié l'accident à une intersection.",
+      "unite": null,
+      "groupe": "Route"
+    },
+
+    "weekday": {
+      "label": "Jour de la semaine",
+      "aide": "Jour de la semaine de la mesure de trafic (dans les données Metro, 0 correspond au lundi et 6 au dimanche).",
+      "unite": null,
+      "groupe": "Temps"
+    },
+    "is_holiday": {
+      "label": "Jour férié",
+      "aide": "Indique si la mesure tombe un jour férié aux États-Unis ou un jour de fête locale.",
+      "unite": null,
+      "groupe": "Temps"
+    },
+    "holiday": {
+      "label": "Jour férié",
+      "aide": "Jour férié américain ou fête locale du jour de la mesure, le cas échéant.",
+      "unite": null,
+      "groupe": "Temps"
+    },
+    "temp_c": {
+      "label": "Température",
+      "aide": "Température de l'air en degrés Celsius.",
+      "unite": "°C",
+      "groupe": "Météo"
+    },
+    "temp": {
+      "label": "Température (kelvins)",
+      "aide": "Température de l'air en kelvins, telle qu'elle figure dans les données brutes (0 °C correspond à 273,15 K).",
+      "unite": "K",
+      "groupe": "Météo"
+    },
+    "rain_1h": {
+      "label": "Pluie sur l'heure",
+      "aide": "Hauteur de pluie tombée pendant l'heure, en millimètres.",
+      "unite": "mm",
+      "groupe": "Météo"
+    },
+    "rain_mm": {
+      "label": "Pluie sur l'heure",
+      "aide": "Hauteur de pluie tombée pendant l'heure, en millimètres.",
+      "unite": "mm",
+      "groupe": "Météo"
+    },
+    "snow_1h": {
+      "label": "Neige sur l'heure",
+      "aide": "Hauteur de neige tombée pendant l'heure, en millimètres.",
+      "unite": "mm",
+      "groupe": "Météo"
+    },
+    "snow_mm": {
+      "label": "Neige sur l'heure",
+      "aide": "Hauteur de neige tombée pendant l'heure, en millimètres.",
+      "unite": "mm",
+      "groupe": "Météo"
+    },
+    "clouds_all": {
+      "label": "Couverture nuageuse",
+      "aide": "Part du ciel couverte par les nuages, de 0 % (ciel dégagé) à 100 % (ciel entièrement couvert).",
+      "unite": "%",
+      "groupe": "Météo"
+    },
+    "weather_main": {
+      "label": "Météo dominante",
+      "aide": "Type de temps principal relevé pendant l'heure : ciel dégagé, nuages, pluie, neige, brume, brouillard, orage, etc.",
+      "unite": null,
+      "groupe": "Météo"
+    },
+
+    "collision_severity": {
+      "label": "Gravité de la collision",
+      "aide": "Gravité de la collision, définie par la victime la plus gravement atteinte : mortelle, grave ou légère.",
+      "unite": null,
+      "groupe": "Contexte"
+    },
+    "enhanced_collision_severity": {
+      "label": "Gravité détaillée de la collision",
+      "aide": "Gravité de la collision sur l'échelle détaillée du DfT, qui distingue plusieurs niveaux de blessures graves.",
+      "unite": null,
+      "groupe": "Contexte"
+    },
+    "collision_injury_based": {
+      "label": "Mode de déclaration de la gravité",
+      "aide": "Indique si la gravité vient de l'appréciation de la police ou de la saisie détaillée des blessures.",
+      "unite": null,
+      "groupe": "Contexte"
+    },
+    "did_police_officer_attend_scene_of_collision": {
+      "label": "Police présente sur les lieux",
+      "aide": "Indique si un agent de police s'est rendu sur le lieu de la collision.",
+      "unite": null,
+      "groupe": "Contexte"
+    },
+    "did_police_officer_attend_scene_of_accident": {
+      "label": "Police présente sur les lieux",
+      "aide": "Indique si un agent de police s'est rendu sur le lieu de l'accident (ancien nom du champ).",
+      "unite": null,
+      "groupe": "Contexte"
+    },
+    "junction_detail_historic": {
+      "label": "Type d'intersection (ancienne codification)",
+      "aide": "Forme du carrefour selon l'ancienne codification du DfT.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "pedestrian_crossing_human_control_historic": {
+      "label": "Traversée piétonne régulée par une personne (ancienne codification)",
+      "aide": "Présence d'une personne qui règle la traversée des piétons à moins de 50 m, selon l'ancienne codification du DfT.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "pedestrian_crossing_physical_facilities_historic": {
+      "label": "Aménagement de traversée piétonne (ancienne codification)",
+      "aide": "Aménagement de traversée pour les piétons à moins de 50 m, selon l'ancienne codification du DfT.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "carriageway_hazards_historic": {
+      "label": "Danger sur la chaussée (ancienne codification)",
+      "aide": "Obstacle ou danger présent sur la chaussée, selon l'ancienne codification du DfT.",
+      "unite": null,
+      "groupe": "Conditions"
+    },
+    "vehicle_manoeuvre_historic": {
+      "label": "Manœuvre du véhicule (ancienne codification)",
+      "aide": "Ce que faisait le véhicule juste avant la collision, selon l'ancienne codification du DfT.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "vehicle_direction_from": {
+      "label": "Provenance du véhicule",
+      "aide": "Point cardinal d'où venait le véhicule.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "vehicle_direction_to": {
+      "label": "Direction du véhicule",
+      "aide": "Point cardinal vers lequel le véhicule se dirigeait.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "vehicle_location_restricted_lane_historic": {
+      "label": "Position sur la voirie (ancienne codification)",
+      "aide": "Position du véhicule sur la chaussée principale ou sur une voie réservée, selon l'ancienne codification du DfT.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "skidding_and_overturning": {
+      "label": "Dérapage et retournement",
+      "aide": "Indique si le véhicule a dérapé, s'est retourné ou s'est mis en portefeuille.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "hit_object_in_carriageway": {
+      "label": "Objet heurté sur la chaussée",
+      "aide": "Premier objet heurté par le véhicule sur la chaussée, le cas échéant.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "vehicle_leaving_carriageway": {
+      "label": "Sortie de chaussée",
+      "aide": "Indique si le véhicule a quitté la chaussée et de quel côté.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "hit_object_off_carriageway": {
+      "label": "Objet heurté hors chaussée",
+      "aide": "Premier objet heurté par le véhicule après avoir quitté la chaussée, le cas échéant.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "first_point_of_impact": {
+      "label": "Premier point d'impact",
+      "aide": "Partie du véhicule touchée en premier lors du choc.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "escooter_flag": {
+      "label": "Trottinette électrique",
+      "aide": "Indique si le véhicule était une trottinette électrique.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "journey_purpose_of_driver_historic": {
+      "label": "Motif du déplacement (ancienne codification)",
+      "aide": "Raison du trajet du conducteur, selon l'ancienne codification du DfT.",
+      "unite": null,
+      "groupe": "Conducteur"
+    },
+    "age_band_of_driver": {
+      "label": "Tranche d'âge du conducteur",
+      "aide": "Tranche d'âge du conducteur au moment de la collision.",
+      "unite": null,
+      "groupe": "Conducteur"
+    },
+    "driver_distance_banding": {
+      "label": "Distance au domicile (conducteur)",
+      "aide": "Distance entre le lieu de la collision et le code postal de résidence du conducteur, par tranches.",
+      "unite": null,
+      "groupe": "Conducteur"
+    },
+    "casualty_severity": {
+      "label": "Gravité pour la victime",
+      "aide": "Gravité des blessures de la victime : tuée, blessée grave ou blessée légère.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "enhanced_casualty_severity": {
+      "label": "Gravité détaillée pour la victime",
+      "aide": "Gravité des blessures de la victime sur l'échelle détaillée du DfT, qui distingue plusieurs niveaux de blessures graves.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "casualty_injury_based": {
+      "label": "Mode de déclaration de la gravité (victime)",
+      "aide": "Indique si la gravité vient de l'appréciation de la police ou de la saisie détaillée des blessures.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "age_band_of_casualty": {
+      "label": "Tranche d'âge de la victime",
+      "aide": "Tranche d'âge de la victime au moment de la collision.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "pedestrian_road_maintenance_worker": {
+      "label": "Agent d'entretien de la route",
+      "aide": "Indique si le piéton blessé était un agent qui travaillait à l'entretien de la route.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "casualty_distance_banding": {
+      "label": "Distance au domicile (victime)",
+      "aide": "Distance entre le lieu de la collision et le code postal de résidence de la victime, par tranches.",
+      "unite": null,
+      "groupe": "Victime"
+    }
+  },
+  "cibles": {
+    "severe_collision": {
+      "label": "Collision grave ou mortelle",
+      "aide": "Probabilité que la collision fasse au moins un tué ou un blessé grave, plutôt que des blessés légers seulement.",
+      "unite": null
+    },
+    "ksi": {
+      "label": "Victime tuée ou grièvement blessée (KSI)",
+      "aide": "Probabilité que la victime soit tuée ou grièvement blessée (KSI, « Killed or Seriously Injured »), plutôt que légèrement blessée.",
+      "unite": null
+    },
+    "is_young_driver": {
+      "label": "Conducteur de moins de 25 ans",
+      "aide": "Probabilité que le conducteur impliqué ait moins de 25 ans.",
+      "unite": null
+    },
+    "is_leaving_carriageway": {
+      "label": "Sortie de chaussée",
+      "aide": "Probabilité que le véhicule quitte la chaussée au cours de la collision.",
+      "unite": null
+    },
+    "accident_avec_blesse": {
+      "label": "Accident avec blessé",
+      "aide": "Probabilité que l'accident fasse au moins un blessé.",
+      "unite": null
+    },
+    "charge_trafic": {
+      "label": "Charge de trafic",
+      "aide": "Niveau de trafic de l'heure, en trois classes : faible, moyenne ou forte.",
+      "unite": null
+    },
+    "number_of_casualties": {
+      "label": "Nombre de victimes",
+      "aide": "Nombre de personnes tuées ou blessées dans la collision.",
+      "unite": "victimes"
+    },
+    "age_of_casualty": {
+      "label": "Âge de la victime",
+      "aide": "Âge estimé de la victime, en années, d'après le contexte de la collision.",
+      "unite": "ans"
+    },
+    "age_of_driver": {
+      "label": "Âge du conducteur",
+      "aide": "Âge estimé du conducteur impliqué, en années.",
+      "unite": "ans"
+    },
+    "age_of_vehicle": {
+      "label": "Âge du véhicule",
+      "aide": "Âge estimé du véhicule impliqué, en années.",
+      "unite": "ans"
+    },
+    "injuries_total": {
+      "label": "Nombre de blessés",
+      "aide": "Nombre total de personnes blessées dans l'accident.",
+      "unite": "blessés"
+    },
+    "traffic_volume": {
+      "label": "Volume de trafic",
+      "aide": "Nombre de véhicules comptés en une heure sur l'autoroute I-94, entre Minneapolis et Saint Paul.",
+      "unite": "véh/h"
+    }
+  },
+  "datasets": {
+    "collision": "Collisions (Royaume-Uni)",
+    "casualty": "Victimes (Royaume-Uni)",
+    "driver": "Conducteurs (Royaume-Uni)",
+    "vehicle": "Véhicules (Royaume-Uni)",
+    "chicago": "Chicago 2024",
+    "metro": "Metro I-94 (Minneapolis–Saint Paul)"
+  }
+}

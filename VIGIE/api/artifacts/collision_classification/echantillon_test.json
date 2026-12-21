@@ -1,0 +1,636 @@
+{
+  "meta": {
+    "genere_le": "2026-12-21T14:17:54+00:00",
+    "source": "ML_NEW/collision/notebook output/classification/predictions_test.csv",
+    "script": "pipelines/build_registry.py"
+  },
+  "id": "collision_classification",
+  "graine": 42,
+  "colonnes_entree": [
+    "speed_limit",
+    "number_of_vehicles",
+    "hour",
+    "month",
+    "day_of_week",
+    "first_road_class",
+    "road_type",
+    "junction_detail",
+    "junction_control",
+    "second_road_class",
+    "pedestrian_crossing",
+    "light_conditions",
+    "weather_conditions",
+    "road_surface_conditions",
+    "special_conditions_at_site",
+    "carriageway_hazards",
+    "urban_or_rural_area",
+    "trunk_road_flag"
+  ],
+  "colonnes_prediction": [
+    "y_pred",
+    "proba_0",
+    "proba_1"
+  ],
+  "lignes": [
+    {
+      "ligne": 3111,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 3,
+        "hour": "15",
+        "month": "9",
+        "day_of_week": "5",
+        "first_road_class": "3",
+        "road_type": "6",
+        "junction_detail": "0",
+        "junction_control": "-1",
+        "second_road_class": "0",
+        "pedestrian_crossing": "0",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.5814501504252327,
+        "proba_1": 0.4185498495747673
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 18679,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "hour": "16",
+        "month": "5",
+        "day_of_week": "4",
+        "first_road_class": "3",
+        "road_type": "6",
+        "junction_detail": "-1",
+        "junction_control": "4",
+        "second_road_class": "3",
+        "pedestrian_crossing": "17",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "-1",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "-1"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.3716580817790953,
+        "proba_1": 0.6283419182209047
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 17472,
+      "inputs": {
+        "speed_limit": 40,
+        "number_of_vehicles": 2,
+        "hour": "12",
+        "month": "8",
+        "day_of_week": "7",
+        "first_road_class": "3",
+        "road_type": "6",
+        "junction_detail": "0",
+        "junction_control": "-1",
+        "second_road_class": "0",
+        "pedestrian_crossing": "0",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "2",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.44170835833535227,
+        "proba_1": 0.5582916416646477
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 21451,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 1,
+        "hour": "14",
+        "month": "8",
+        "day_of_week": "2",
+        "first_road_class": "4",
+        "road_type": "2",
+        "junction_detail": "17",
+        "junction_control": "4",
+        "second_road_class": "5",
+        "pedestrian_crossing": "0",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.4688903603273282,
+        "proba_1": 0.5311096396726718
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 20800,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "hour": "11",
+        "month": "4",
+        "day_of_week": "6",
+        "first_road_class": "6",
+        "road_type": "6",
+        "junction_detail": "0",
+        "junction_control": "-1",
+        "second_road_class": "0",
+        "pedestrian_crossing": "0",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.590649975046549,
+        "proba_1": 0.4093500249534509
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 3703,
+      "inputs": {
+        "speed_limit": 70,
+        "number_of_vehicles": 2,
+        "hour": "17",
+        "month": "12",
+        "day_of_week": "1",
+        "first_road_class": "1",
+        "road_type": "3",
+        "junction_detail": "0",
+        "junction_control": "-1",
+        "second_road_class": "0",
+        "pedestrian_crossing": "0",
+        "light_conditions": "5",
+        "weather_conditions": "2",
+        "road_surface_conditions": "2",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "2",
+        "trunk_road_flag": "1"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.5870918002382948,
+        "proba_1": 0.41290819976170523
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 3616,
+      "inputs": {
+        "speed_limit": 40,
+        "number_of_vehicles": 1,
+        "hour": "3",
+        "month": "12",
+        "day_of_week": "1",
+        "first_road_class": "3",
+        "road_type": "3",
+        "junction_detail": "0",
+        "junction_control": "-1",
+        "second_road_class": "0",
+        "pedestrian_crossing": "0",
+        "light_conditions": "4",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.36962492956509263,
+        "proba_1": 0.6303750704349074
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 3794,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 1,
+        "hour": "16",
+        "month": "12",
+        "day_of_week": "7",
+        "first_road_class": "3",
+        "road_type": "6",
+        "junction_detail": "0",
+        "junction_control": "-1",
+        "second_road_class": "0",
+        "pedestrian_crossing": "17",
+        "light_conditions": "4",
+        "weather_conditions": "2",
+        "road_surface_conditions": "2",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.3407227264572762,
+        "proba_1": 0.6592772735427238
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 12325,
+      "inputs": {
+        "speed_limit": 40,
+        "number_of_vehicles": 2,
+        "hour": "17",
+        "month": "6",
+        "day_of_week": "4",
+        "first_road_class": "3",
+        "road_type": "6",
+        "junction_detail": "0",
+        "junction_control": "4",
+        "second_road_class": "6",
+        "pedestrian_crossing": "0",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.5946754398502911,
+        "proba_1": 0.4053245601497088
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 23413,
+      "inputs": {
+        "speed_limit": 40,
+        "number_of_vehicles": 2,
+        "hour": "19",
+        "month": "4",
+        "day_of_week": "1",
+        "first_road_class": "4",
+        "road_type": "6",
+        "junction_detail": "16",
+        "junction_control": "2",
+        "second_road_class": "3",
+        "pedestrian_crossing": "14",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "-1",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.4806731373523848,
+        "proba_1": 0.5193268626476152
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 1056,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "hour": "19",
+        "month": "9",
+        "day_of_week": "6",
+        "first_road_class": "3",
+        "road_type": "6",
+        "junction_detail": "13",
+        "junction_control": "4",
+        "second_road_class": "6",
+        "pedestrian_crossing": "14",
+        "light_conditions": "4",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.5110775465442017,
+        "proba_1": 0.4889224534557983
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 21595,
+      "inputs": {
+        "speed_limit": 20,
+        "number_of_vehicles": 1,
+        "hour": "8",
+        "month": "1",
+        "day_of_week": "4",
+        "first_road_class": "6",
+        "road_type": "6",
+        "junction_detail": "13",
+        "junction_control": "4",
+        "second_road_class": "6",
+        "pedestrian_crossing": "0",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "-1",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.47871070708132346,
+        "proba_1": 0.5212892929186765
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 20343,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "hour": "0",
+        "month": "11",
+        "day_of_week": "7",
+        "first_road_class": "3",
+        "road_type": "6",
+        "junction_detail": "0",
+        "junction_control": "-1",
+        "second_road_class": "6",
+        "pedestrian_crossing": "0",
+        "light_conditions": "7",
+        "weather_conditions": "2",
+        "road_surface_conditions": "2",
+        "special_conditions_at_site": "-1",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.49103324788083125,
+        "proba_1": 0.5089667521191688
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 9061,
+      "inputs": {
+        "speed_limit": 40,
+        "number_of_vehicles": 2,
+        "hour": "19",
+        "month": "2",
+        "day_of_week": "6",
+        "first_road_class": "3",
+        "road_type": "3",
+        "junction_detail": "0",
+        "junction_control": "-1",
+        "second_road_class": "0",
+        "pedestrian_crossing": "0",
+        "light_conditions": "4",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.5987572763565889,
+        "proba_1": 0.401242723643411
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 10575,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 3,
+        "hour": "0",
+        "month": "3",
+        "day_of_week": "1",
+        "first_road_class": "6",
+        "road_type": "6",
+        "junction_detail": "13",
+        "junction_control": "4",
+        "second_road_class": "6",
+        "pedestrian_crossing": "0",
+        "light_conditions": "4",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.4924093223989293,
+        "proba_1": 0.5075906776010707
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 17759,
+      "inputs": {
+        "speed_limit": 60,
+        "number_of_vehicles": 2,
+        "hour": "15",
+        "month": "11",
+        "day_of_week": "6",
+        "first_road_class": "4",
+        "road_type": "6",
+        "junction_detail": "0",
+        "junction_control": "-1",
+        "second_road_class": "0",
+        "pedestrian_crossing": "0",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "2",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "2",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.3679819628003581,
+        "proba_1": 0.6320180371996419
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 4679,
+      "inputs": {
+        "speed_limit": 60,
+        "number_of_vehicles": 1,
+        "hour": "18",
+        "month": "7",
+        "day_of_week": "6",
+        "first_road_class": "3",
+        "road_type": "6",
+        "junction_detail": "0",
+        "junction_control": "-1",
+        "second_road_class": "0",
+        "pedestrian_crossing": "0",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "2",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.3220497384194081,
+        "proba_1": 0.6779502615805919
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 1510,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "hour": "13",
+        "month": "5",
+        "day_of_week": "6",
+        "first_road_class": "5",
+        "road_type": "6",
+        "junction_detail": "0",
+        "junction_control": "-1",
+        "second_road_class": "0",
+        "pedestrian_crossing": "0",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "2",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.5198377375708747,
+        "proba_1": 0.4801622624291253
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 19803,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "hour": "16",
+        "month": "7",
+        "day_of_week": "5",
+        "first_road_class": "6",
+        "road_type": "6",
+        "junction_detail": "0",
+        "junction_control": "-1",
+        "second_road_class": "0",
+        "pedestrian_crossing": "0",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "4",
+        "carriageway_hazards": "13",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "-1"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.49362170593447563,
+        "proba_1": 0.5063782940655244
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 16110,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 3,
+        "hour": "21",
+        "month": "6",
+        "day_of_week": "3",
+        "first_road_class": "4",
+        "road_type": "6",
+        "junction_detail": "13",
+        "junction_control": "4",
+        "second_road_class": "6",
+        "pedestrian_crossing": "0",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "special_conditions_at_site": "0",
+        "carriageway_hazards": "0",
+        "urban_or_rural_area": "1",
+        "trunk_road_flag": "2"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.5596515414012164,
+        "proba_1": 0.44034845859878363
+      },
+      "reel": 0,
+      "hors_fiche": []
+    }
+  ]
+}

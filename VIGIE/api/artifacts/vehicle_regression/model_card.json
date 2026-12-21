@@ -1,0 +1,732 @@
+{
+  "id": "vehicle_regression",
+  "dataset": "vehicle",
+  "task": "regression",
+  "title": "Vehicle UK — Régression de l'âge du véhicule",
+  "target": {
+    "name": "age_of_vehicle",
+    "definition": "Âge du véhicule impliqué (années) : profil du parc automobile accidenté.",
+    "classes": null,
+    "count": false
+  },
+  "champion": "Random Forest",
+  "selection_metric": "MAE",
+  "decision_threshold": null,
+  "metrics_test": {
+    "MAE": 3.1713516432647637,
+    "RMSE": 4.27051673286896,
+    "R²": 0.447719271453497
+  },
+  "baseline_test": {
+    "MAE": 4.680398055501462,
+    "RMSE": 5.746510869345068,
+    "R²": -1.726568517135263e-05,
+    "Temps (s)": 1.37
+  },
+  "sizes": {
+    "train": 133266,
+    "validation": 28510,
+    "test": 28583
+  },
+  "inputs": [
+    {
+      "name": "collision_year",
+      "type": "number",
+      "min": 2019.0,
+      "max": 2024.0,
+      "abs_min": 2019.0,
+      "abs_max": 2024.0,
+      "default": 2022.0,
+      "integer": true
+    },
+    {
+      "name": "age_of_driver",
+      "type": "number",
+      "min": 17.0,
+      "max": 84.0,
+      "abs_min": 11.0,
+      "abs_max": 101.0,
+      "default": 39.0,
+      "integer": true
+    },
+    {
+      "name": "engine_capacity_cc",
+      "type": "number",
+      "min": 124.0,
+      "max": 11950.0,
+      "abs_min": 2.0,
+      "abs_max": 16400.0,
+      "default": 1590.0,
+      "integer": true
+    },
+    {
+      "name": "speed_limit",
+      "type": "number",
+      "min": 20.0,
+      "max": 70.0,
+      "abs_min": 20.0,
+      "abs_max": 70.0,
+      "default": 30.0,
+      "integer": true
+    },
+    {
+      "name": "vehicle_type",
+      "type": "category",
+      "default": "9",
+      "values": [
+        {
+          "value": "9",
+          "label": "Car",
+          "count": 102346,
+          "freq": 0.7679828313298216
+        },
+        {
+          "value": "19",
+          "label": "Van / Goods 3.5 tonnes mgw or under",
+          "count": 9103,
+          "freq": 0.06830699503249141
+        },
+        {
+          "value": "3",
+          "label": "Motorcycle 125cc and under",
+          "count": 7449,
+          "freq": 0.05589572734230787
+        },
+        {
+          "value": "5",
+          "label": "Motorcycle over 500cc",
+          "count": 3830,
+          "freq": 0.02873951345429442
+        },
+        {
+          "value": "8",
+          "label": "Taxi/Private hire car",
+          "count": 2481,
+          "freq": 0.018616901535275315
+        },
+        {
+          "value": "11",
+          "label": "Bus or coach (17 or more pass seats)",
+          "count": 2389,
+          "freq": 0.017926552909219157
+        },
+        {
+          "value": "21",
+          "label": "Goods 7.5 tonnes mgw and over",
+          "count": 2058,
+          "freq": 0.015442798613299717
+        },
+        {
+          "value": "4",
+          "label": "Motorcycle over 125cc and up to 500cc",
+          "count": 1554,
+          "freq": 0.011660888748818153
+        },
+        {
+          "value": "2",
+          "label": "Motorcycle 50cc and under",
+          "count": 897,
+          "freq": 0.006730899104047544
+        },
+        {
+          "value": "20",
+          "label": "Goods over 3.5t. and under 7.5t",
+          "count": 336,
+          "freq": 0.0025212732429877086
+        },
+        {
+          "value": "90",
+          "label": "Other vehicle",
+          "count": 308,
+          "freq": 0.0023111671394054
+        },
+        {
+          "value": "17",
+          "label": "Agricultural vehicle",
+          "count": 267,
+          "freq": 0.00200351177344559
+        },
+        {
+          "value": "10",
+          "label": "Minibus (8 - 16 passenger seats)",
+          "count": 120,
+          "freq": 0.0009004547296384675
+        },
+        {
+          "value": "98",
+          "label": "Goods vehicle - unknown weight",
+          "count": 70,
+          "freq": 0.0005252652589557726
+        },
+        {
+          "value": "97",
+          "label": "Motorcycle - unknown cc",
+          "count": 32,
+          "freq": 0.00024012126123692466
+        }
+      ]
+    },
+    {
+      "name": "propulsion_code",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Petrol",
+          "count": 71070,
+          "freq": 0.5332943136283823
+        },
+        {
+          "value": "2",
+          "label": "Heavy oil",
+          "count": 53383,
+          "freq": 0.4005747902690859
+        },
+        {
+          "value": "8",
+          "label": "Hybrid electric",
+          "count": 6708,
+          "freq": 0.05033541938679033
+        },
+        {
+          "value": "3",
+          "label": "Electric",
+          "count": 1743,
+          "freq": 0.01307910494799874
+        },
+        {
+          "value": "12",
+          "label": "Electric diesel",
+          "count": 227,
+          "freq": 0.0017033601968994342
+        },
+        {
+          "value": "7",
+          "label": "Gas/Bi-fuel",
+          "count": 81,
+          "freq": 0.0006078069425059655
+        },
+        {
+          "value": "5",
+          "label": "Gas",
+          "count": 34,
+          "freq": 0.00025512884006423245
+        }
+      ]
+    },
+    {
+      "name": "towing_and_articulation",
+      "type": "category",
+      "default": "0",
+      "values": [
+        {
+          "value": "0",
+          "label": "No tow/articulation",
+          "count": 129853,
+          "freq": 0.9743895667311993
+        },
+        {
+          "value": "9",
+          "label": "unknown (self reported)",
+          "count": 1126,
+          "freq": 0.008449266879774287
+        },
+        {
+          "value": "1",
+          "label": "Articulated vehicle",
+          "count": 878,
+          "freq": 0.00658832710518812
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 720,
+          "freq": 0.005402728377830805
+        },
+        {
+          "value": "4",
+          "label": "Single trailer",
+          "count": 388,
+          "freq": 0.002911470292497711
+        },
+        {
+          "value": "5",
+          "label": "Other tow",
+          "count": 186,
+          "freq": 0.0013957048309396246
+        },
+        {
+          "value": "3",
+          "label": "Caravan",
+          "count": 94,
+          "freq": 0.0007053562048834662
+        }
+      ]
+    },
+    {
+      "name": "vehicle_left_hand_drive",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "No",
+          "count": 123455,
+          "freq": 0.9263803220626416
+        },
+        {
+          "value": "9",
+          "label": "Unknown",
+          "count": 8661,
+          "freq": 0.06499032011165638
+        },
+        {
+          "value": "2",
+          "label": "Yes",
+          "count": 1076,
+          "freq": 0.008074077409091591
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 74,
+          "freq": 0.0005552804166103882
+        }
+      ]
+    },
+    {
+      "name": "sex_of_driver",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Male",
+          "count": 82981,
+          "freq": 0.6226719493344138
+        },
+        {
+          "value": "2",
+          "label": "Female",
+          "count": 38794,
+          "freq": 0.2911020065132892
+        },
+        {
+          "value": "3",
+          "label": "Not known",
+          "count": 11012,
+          "freq": 0.0826317290231567
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 479,
+          "freq": 0.0035943151291402157
+        }
+      ]
+    },
+    {
+      "name": "journey_purpose_of_driver",
+      "type": "category",
+      "default": "6",
+      "values": [
+        {
+          "value": "6",
+          "label": "Not known or not requested",
+          "count": 93674,
+          "freq": 0.7029099695346149
+        },
+        {
+          "value": "1",
+          "label": "Journey as part of work",
+          "count": 19287,
+          "freq": 0.14472558642114267
+        },
+        {
+          "value": "2",
+          "label": "Commuting to or from work",
+          "count": 14055,
+          "freq": 0.1054657602089055
+        },
+        {
+          "value": "9",
+          "label": "Personal business or leisure",
+          "count": 4089,
+          "freq": 0.03068299491243078
+        },
+        {
+          "value": "7",
+          "label": "Education and educational escort",
+          "count": 1909,
+          "freq": 0.014324733990665285
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 226,
+          "freq": 0.0016958564074857803
+        }
+      ]
+    },
+    {
+      "name": "driver_imd_decile",
+      "type": "category",
+      "default": "-1",
+      "values": [
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 19623,
+          "freq": 0.1472468596641304
+        },
+        {
+          "value": "2",
+          "label": "More deprived 10-20%",
+          "count": 13481,
+          "freq": 0.10115858508546816
+        },
+        {
+          "value": "3",
+          "label": "More deprived 20-30%",
+          "count": 13224,
+          "freq": 0.09923011120615911
+        },
+        {
+          "value": "4",
+          "label": "More deprived 30-40%",
+          "count": 12996,
+          "freq": 0.09751924721984602
+        },
+        {
+          "value": "1",
+          "label": "Most deprived 10%",
+          "count": 12886,
+          "freq": 0.09669383038434409
+        },
+        {
+          "value": "5",
+          "label": "More deprived 40-50%",
+          "count": 11980,
+          "freq": 0.08989539717557367
+        },
+        {
+          "value": "6",
+          "label": "Less deprived 40-50%",
+          "count": 11442,
+          "freq": 0.08585835847102787
+        },
+        {
+          "value": "7",
+          "label": "Less deprived 30-40%",
+          "count": 10493,
+          "freq": 0.07873726231747032
+        },
+        {
+          "value": "8",
+          "label": "Less deprived 20-30%",
+          "count": 9953,
+          "freq": 0.07468521603409722
+        },
+        {
+          "value": "9",
+          "label": "Less deprived 10-20%",
+          "count": 9236,
+          "freq": 0.06930499902450737
+        },
+        {
+          "value": "10",
+          "label": "Least deprived 10%",
+          "count": 7952,
+          "freq": 0.05967013341737577
+        }
+      ]
+    },
+    {
+      "name": "urban_or_rural_area",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Urban",
+          "count": 86368,
+          "freq": 0.6480872840784596
+        },
+        {
+          "value": "2",
+          "label": "Rural",
+          "count": 46876,
+          "freq": 0.35174763255443997
+        }
+      ]
+    },
+    {
+      "name": "road_type",
+      "type": "category",
+      "default": "6",
+      "values": [
+        {
+          "value": "6",
+          "label": "Single carriageway",
+          "count": 94630,
+          "freq": 0.7100835922140681
+        },
+        {
+          "value": "3",
+          "label": "Dual carriageway",
+          "count": 23151,
+          "freq": 0.17372022871550133
+        },
+        {
+          "value": "1",
+          "label": "Roundabout",
+          "count": 7675,
+          "freq": 0.057591583749793646
+        },
+        {
+          "value": "9",
+          "label": "Unknown",
+          "count": 2800,
+          "freq": 0.021010610358230906
+        },
+        {
+          "value": "7",
+          "label": "Slip road",
+          "count": 2586,
+          "freq": 0.019404799423708975
+        },
+        {
+          "value": "2",
+          "label": "One way street",
+          "count": 2424,
+          "freq": 0.018189185538697042
+        }
+      ]
+    },
+    {
+      "name": "hour",
+      "type": "category",
+      "default": "17",
+      "values": [
+        {
+          "value": "17",
+          "label": null,
+          "count": 12001,
+          "freq": 0.09005297675326039
+        },
+        {
+          "value": "16",
+          "label": null,
+          "count": 11022,
+          "freq": 0.08270676691729323
+        },
+        {
+          "value": "15",
+          "label": null,
+          "count": 10350,
+          "freq": 0.07766422043131782
+        },
+        {
+          "value": "18",
+          "label": null,
+          "count": 9388,
+          "freq": 0.07044557501538277
+        },
+        {
+          "value": "14",
+          "label": null,
+          "count": 8614,
+          "freq": 0.06463764200921465
+        },
+        {
+          "value": "13",
+          "label": null,
+          "count": 8356,
+          "freq": 0.06270166434049194
+        },
+        {
+          "value": "8",
+          "label": null,
+          "count": 8170,
+          "freq": 0.061305959509552324
+        },
+        {
+          "value": "12",
+          "label": null,
+          "count": 8123,
+          "freq": 0.06095328140711059
+        },
+        {
+          "value": "19",
+          "label": null,
+          "count": 7171,
+          "freq": 0.05380967388531208
+        },
+        {
+          "value": "11",
+          "label": null,
+          "count": 7076,
+          "freq": 0.05309681389101496
+        },
+        {
+          "value": "10",
+          "label": null,
+          "count": 5984,
+          "freq": 0.04490267585130491
+        },
+        {
+          "value": "9",
+          "label": null,
+          "count": 5891,
+          "freq": 0.044204823435835094
+        },
+        {
+          "value": "7",
+          "label": null,
+          "count": 5261,
+          "freq": 0.03947743610523314
+        },
+        {
+          "value": "20",
+          "label": null,
+          "count": 5139,
+          "freq": 0.03856197379676737
+        },
+        {
+          "value": "21",
+          "label": null,
+          "count": 4321,
+          "freq": 0.03242387405639848
+        },
+        {
+          "value": "22",
+          "label": null,
+          "count": 3748,
+          "freq": 0.0281242027223748
+        },
+        {
+          "value": "23",
+          "label": null,
+          "count": 2805,
+          "freq": 0.021048129305299177
+        },
+        {
+          "value": "6",
+          "label": null,
+          "count": 2555,
+          "freq": 0.019172181951885702
+        },
+        {
+          "value": "0",
+          "label": null,
+          "count": 2078,
+          "freq": 0.015592874401572794
+        },
+        {
+          "value": "1",
+          "label": null,
+          "count": 1418,
+          "freq": 0.010640373388561223
+        },
+        {
+          "value": "5",
+          "label": null,
+          "count": 1204,
+          "freq": 0.00903456245403929
+        },
+        {
+          "value": "2",
+          "label": null,
+          "count": 977,
+          "freq": 0.007331202257139856
+        },
+        {
+          "value": "3",
+          "label": null,
+          "count": 870,
+          "freq": 0.006528296789878889
+        },
+        {
+          "value": "4",
+          "label": null,
+          "count": 744,
+          "freq": 0.0055828193237584985
+        }
+      ]
+    },
+    {
+      "name": "day_of_week",
+      "type": "category",
+      "default": "6",
+      "values": [
+        {
+          "value": "6",
+          "label": "Friday",
+          "count": 22574,
+          "freq": 0.16939054222382302
+        },
+        {
+          "value": "5",
+          "label": "Thursday",
+          "count": 19926,
+          "freq": 0.1495205078564675
+        },
+        {
+          "value": "4",
+          "label": "Wednesday",
+          "count": 19455,
+          "freq": 0.14598622304263653
+        },
+        {
+          "value": "3",
+          "label": "Tuesday",
+          "count": 19353,
+          "freq": 0.14522083652244383
+        },
+        {
+          "value": "7",
+          "label": "Saturday",
+          "count": 18573,
+          "freq": 0.13936788077979378
+        },
+        {
+          "value": "2",
+          "label": "Monday",
+          "count": 18461,
+          "freq": 0.13852745636546457
+        },
+        {
+          "value": "1",
+          "label": "Sunday",
+          "count": 14924,
+          "freq": 0.11198655320937073
+        }
+      ]
+    }
+  ],
+  "excluded_features": {
+    "generic_make_model": "texte libre (fuite indirecte via le modèle exact)"
+  },
+  "files": {
+    "model": "model.joblib",
+    "metrics": "metrics.csv",
+    "predictions": "predictions_test.csv",
+    "importance": "feature_importance.csv",
+    "figures": [
+      "1_comparaison_modeles.png",
+      "2_reel_vs_predit_residus.png",
+      "4_importance_variables.png"
+    ],
+    "sample": "echantillon_test.json"
+  },
+  "provenance": {
+    "notebook": "regression_vehicle.ipynb",
+    "generated_by": "build_supervised_notebooks.py (Claude, à la demande de l'équipe)",
+    "sklearn": "1.9.1",
+    "created_utc": "2026-12-21T13:38:18+00:00",
+    "seed": 42
+  },
+  "adapter": null,
+  "baseline_name": "Baseline (moyenne)"
+}

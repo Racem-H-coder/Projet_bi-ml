@@ -1,0 +1,51 @@
+{
+  "_lisezmoi": [
+    "Compléments au glossaire DfT (dft_glossaire.json).",
+    "champs_exclus : champs de CODES_DFT.csv qui ne reçoivent pas de traduction (noms propres ou champs numériques), avec la raison.",
+    "champs : traductions propres à un champ et à un code, prioritaires sur le glossaire (accord en genre, contexte, précision utile).",
+    "Écrire avec des espaces ordinaires : build_codebook.py pose les espaces insécables."
+  ],
+  "champs_exclus": {
+    "police_force": "noms propres (forces de police), non traduits",
+    "local_authority_district": "noms propres (collectivités locales), non traduits",
+    "local_authority_ons_district": "noms propres (collectivités locales, codes ONS), non traduits",
+    "local_authority_highway": "noms propres (autorités routières), non traduits",
+    "local_authority_highway_current": "renvoi vers une liste externe (URL), pas un code",
+    "first_road_number": "champ numérique (numéro de route), codes sentinelles seulement",
+    "second_road_number": "champ numérique (numéro de route), codes sentinelles seulement",
+    "speed_limit": "champ numérique (mph), codes sentinelles seulement",
+    "age_of_driver": "champ numérique (années), code sentinelle seulement",
+    "age_of_casualty": "champ numérique (années), code sentinelle seulement",
+    "engine_capacity_cc": "champ numérique (cm³), code sentinelle seulement",
+    "generic_make_model": "texte libre (marque et modèle), code sentinelle seulement"
+  },
+  "champs": {
+    "special_conditions_at_site": {
+      "0": "Aucune"
+    },
+    "road_surface_conditions": {
+      "3": "Enneigée",
+      "7": "Boueuse"
+    },
+    "casualty_severity": {
+      "1": "Tué",
+      "2": "Blessé grave",
+      "3": "Blessé léger"
+    },
+    "enhanced_casualty_severity": {
+      "1": "Tué",
+      "5": "Blessé très grave",
+      "6": "Blessé modérément grave",
+      "7": "Blessé moins grave",
+      "3": "Blessé léger"
+    },
+    "vehicle_leaving_carriageway": {
+      "1": "Sortie par la gauche (côté trottoir)",
+      "7": "Sortie par la droite (côté opposé au trottoir)"
+    },
+    "vehicle_left_hand_drive": {
+      "1": "Non (volant à droite)",
+      "2": "Oui (volant à gauche)"
+    }
+  }
+}

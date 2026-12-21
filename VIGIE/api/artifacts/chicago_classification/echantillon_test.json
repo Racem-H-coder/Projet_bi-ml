@@ -1,0 +1,573 @@
+{
+  "meta": {
+    "genere_le": "2026-12-21T14:17:58+00:00",
+    "source": "ML_NEW/chicago/notebook output/classification/classification_predictions_test.csv (y_pred = y_pred_champion, proba_1 = y_prob_champion)",
+    "script": "pipelines/build_registry.py"
+  },
+  "id": "chicago_classification",
+  "graine": 42,
+  "colonnes_entree": [
+    "posted_speed_limit",
+    "num_units",
+    "latitude",
+    "longitude",
+    "crash_hour",
+    "crash_day_of_week",
+    "crash_month",
+    "first_crash_type",
+    "trafficway_type",
+    "traffic_control_device",
+    "weather_condition",
+    "lighting_condition",
+    "alignment",
+    "roadway_surface_cond",
+    "road_defect",
+    "intersection_related_i"
+  ],
+  "colonnes_prediction": [
+    "y_pred",
+    "proba_1"
+  ],
+  "lignes": [
+    {
+      "ligne": 11734,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 2,
+        "latitude": 41.9108090166,
+        "longitude": -87.6483303252,
+        "crash_hour": "1",
+        "crash_day_of_week": "1",
+        "crash_month": "9",
+        "first_crash_type": "PEDESTRIAN",
+        "trafficway_type": "NOT DIVIDED",
+        "traffic_control_device": "TRAFFIC SIGNAL",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "UNKNOWN",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "DRY",
+        "road_defect": "UNKNOWN",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_1": 0.9650497582453231
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 18112,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 2,
+        "latitude": 41.9432204303,
+        "longitude": -87.7141993583,
+        "crash_hour": "8",
+        "crash_day_of_week": "3",
+        "crash_month": "7",
+        "first_crash_type": "PARKED MOTOR VEHICLE",
+        "trafficway_type": "NOT DIVIDED",
+        "traffic_control_device": "NO CONTROLS",
+        "weather_condition": "UNKNOWN",
+        "lighting_condition": "UNKNOWN",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "UNKNOWN",
+        "road_defect": "UNKNOWN",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_1": 0.018821464115582918
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 6510,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 2,
+        "latitude": 41.8768625296,
+        "longitude": -87.6277969701,
+        "crash_hour": "9",
+        "crash_day_of_week": "3",
+        "crash_month": "3",
+        "first_crash_type": "TURNING",
+        "trafficway_type": "FOUR WAY",
+        "traffic_control_device": "OTHER REG. SIGN",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DAYLIGHT",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "DRY",
+        "road_defect": "NO DEFECTS",
+        "intersection_related_i": "Y"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_1": 0.44665048086244274
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 1527,
+      "inputs": {
+        "posted_speed_limit": 20,
+        "num_units": 2,
+        "latitude": 41.7284112336,
+        "longitude": -87.6626106981,
+        "crash_hour": "18",
+        "crash_day_of_week": "6",
+        "crash_month": "7",
+        "first_crash_type": "REAR TO FRONT",
+        "trafficway_type": "ONE-WAY",
+        "traffic_control_device": "STOP SIGN/FLASHER",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DAYLIGHT",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "UNKNOWN",
+        "road_defect": "UNKNOWN",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_1": 0.18293886413499275
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 20100,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 2,
+        "latitude": 41.9545189639,
+        "longitude": -87.9171631972,
+        "crash_hour": "11",
+        "crash_day_of_week": "4",
+        "crash_month": "3",
+        "first_crash_type": "SIDESWIPE SAME DIRECTION",
+        "trafficway_type": "NOT DIVIDED",
+        "traffic_control_device": "TRAFFIC SIGNAL",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DAYLIGHT",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "DRY",
+        "road_defect": "NO DEFECTS",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_1": 0.18264048435619104
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 21611,
+      "inputs": {
+        "posted_speed_limit": 35,
+        "num_units": 2,
+        "latitude": 41.8665470585,
+        "longitude": -87.6760970274,
+        "crash_hour": "10",
+        "crash_day_of_week": "4",
+        "crash_month": "12",
+        "first_crash_type": "REAR END",
+        "trafficway_type": "DIVIDED - W/MEDIAN (NOT RAISED)",
+        "traffic_control_device": "STOP SIGN/FLASHER",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DAYLIGHT",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "DRY",
+        "road_defect": "NO DEFECTS",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_1": 0.4406974717303431
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 4424,
+      "inputs": {
+        "posted_speed_limit": 35,
+        "num_units": 2,
+        "latitude": 41.750171059,
+        "longitude": -87.6899969904,
+        "crash_hour": "12",
+        "crash_day_of_week": "1",
+        "crash_month": "2",
+        "first_crash_type": "REAR END",
+        "trafficway_type": "DIVIDED - W/MEDIAN BARRIER",
+        "traffic_control_device": "TRAFFIC SIGNAL",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DAYLIGHT",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "DRY",
+        "road_defect": "NO DEFECTS",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_1": 0.6190602098387742
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 259,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 2,
+        "latitude": 41.81298237,
+        "longitude": -87.7040195938,
+        "crash_hour": "1",
+        "crash_day_of_week": "5",
+        "crash_month": "1",
+        "first_crash_type": "PARKED MOTOR VEHICLE",
+        "trafficway_type": "NOT DIVIDED",
+        "traffic_control_device": "NO CONTROLS",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DARKNESS, LIGHTED ROAD",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "WET",
+        "road_defect": "NO DEFECTS",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_1": 0.26690668965773723
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 13595,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 2,
+        "latitude": 41.9519623855,
+        "longitude": -87.7474244354,
+        "crash_hour": "13",
+        "crash_day_of_week": "7",
+        "crash_month": "9",
+        "first_crash_type": "TURNING",
+        "trafficway_type": "DIVIDED - W/MEDIAN (NOT RAISED)",
+        "traffic_control_device": "OTHER",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DAYLIGHT",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "DRY",
+        "road_defect": "NO DEFECTS",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_1": 0.5706139291247638
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 8117,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 1,
+        "latitude": 41.6879353838,
+        "longitude": -87.6808872217,
+        "crash_hour": "23",
+        "crash_day_of_week": "5",
+        "crash_month": "10",
+        "first_crash_type": "FIXED OBJECT",
+        "trafficway_type": "DIVIDED - W/MEDIAN BARRIER",
+        "traffic_control_device": "NO CONTROLS",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DARKNESS, LIGHTED ROAD",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "DRY",
+        "road_defect": "NO DEFECTS",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_1": 0.7431221616948163
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 12908,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 2,
+        "latitude": 41.9316889194,
+        "longitude": -87.7430169468,
+        "crash_hour": "15",
+        "crash_day_of_week": "7",
+        "crash_month": "11",
+        "first_crash_type": "TURNING",
+        "trafficway_type": "DIVIDED - W/MEDIAN (NOT RAISED)",
+        "traffic_control_device": "NO CONTROLS",
+        "weather_condition": "UNKNOWN",
+        "lighting_condition": "DAYLIGHT",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "UNKNOWN",
+        "road_defect": "UNKNOWN",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_1": 0.1708452110122805
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 9831,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 2,
+        "latitude": 41.8913715982,
+        "longitude": -87.6309724492,
+        "crash_hour": "17",
+        "crash_day_of_week": "6",
+        "crash_month": "5",
+        "first_crash_type": "SIDESWIPE SAME DIRECTION",
+        "trafficway_type": "UNKNOWN",
+        "traffic_control_device": "UNKNOWN",
+        "weather_condition": "UNKNOWN",
+        "lighting_condition": "UNKNOWN",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "UNKNOWN",
+        "road_defect": "UNKNOWN",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_1": 0.08660202282151297
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 8151,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 2,
+        "latitude": 41.73097609,
+        "longitude": -87.6145322849,
+        "crash_hour": "15",
+        "crash_day_of_week": "5",
+        "crash_month": "5",
+        "first_crash_type": "ANGLE",
+        "trafficway_type": "FOUR WAY",
+        "traffic_control_device": "STOP SIGN/FLASHER",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DAYLIGHT",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "DRY",
+        "road_defect": "NO DEFECTS",
+        "intersection_related_i": "Y"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_1": 0.7648750882864737
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 12301,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 2,
+        "latitude": 41.7429840898,
+        "longitude": -87.6633965553,
+        "crash_hour": "12",
+        "crash_day_of_week": "4",
+        "crash_month": "9",
+        "first_crash_type": "TURNING",
+        "trafficway_type": "NOT DIVIDED",
+        "traffic_control_device": "TRAFFIC SIGNAL",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DAYLIGHT",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "DRY",
+        "road_defect": "NO DEFECTS",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_1": 0.5113346869824629
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 11524,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 1,
+        "latitude": 41.8861242725,
+        "longitude": -87.7354369456,
+        "crash_hour": "12",
+        "crash_day_of_week": "4",
+        "crash_month": "5",
+        "first_crash_type": "FIXED OBJECT",
+        "trafficway_type": "DIVIDED - W/MEDIAN BARRIER",
+        "traffic_control_device": "TRAFFIC SIGNAL",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DAYLIGHT",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "DRY",
+        "road_defect": "NO DEFECTS",
+        "intersection_related_i": "Y"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_1": 0.6541505906346806
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 14957,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 2,
+        "latitude": 41.9279317269,
+        "longitude": -87.726723166,
+        "crash_hour": "6",
+        "crash_day_of_week": "4",
+        "crash_month": "7",
+        "first_crash_type": "PARKED MOTOR VEHICLE",
+        "trafficway_type": "DIVIDED - W/MEDIAN (NOT RAISED)",
+        "traffic_control_device": "NO CONTROLS",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DAYLIGHT",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "DRY",
+        "road_defect": "UNKNOWN",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_1": 0.176060957054634
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 10497,
+      "inputs": {
+        "posted_speed_limit": 15,
+        "num_units": 1,
+        "latitude": 41.9409233706,
+        "longitude": -87.6384415711,
+        "crash_hour": "7",
+        "crash_day_of_week": "7",
+        "crash_month": "12",
+        "first_crash_type": "FIXED OBJECT",
+        "trafficway_type": "RAMP",
+        "traffic_control_device": "NO CONTROLS",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DAYLIGHT",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "DRY",
+        "road_defect": "NO DEFECTS",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_1": 0.21790625140140954
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 17156,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 2,
+        "latitude": 41.815775517,
+        "longitude": -87.6228626781,
+        "crash_hour": "10",
+        "crash_day_of_week": "6",
+        "crash_month": "12",
+        "first_crash_type": "SIDESWIPE SAME DIRECTION",
+        "trafficway_type": "ONE-WAY",
+        "traffic_control_device": "NO CONTROLS",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DAYLIGHT",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "DRY",
+        "road_defect": "NO DEFECTS",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_1": 0.21012056044665775
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 14694,
+      "inputs": {
+        "posted_speed_limit": 30,
+        "num_units": 2,
+        "latitude": 41.7930647283,
+        "longitude": -87.7267743866,
+        "crash_hour": "15",
+        "crash_day_of_week": "4",
+        "crash_month": "5",
+        "first_crash_type": "ANGLE",
+        "trafficway_type": "NOT DIVIDED",
+        "traffic_control_device": "STOP SIGN/FLASHER",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DAYLIGHT",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "DRY",
+        "road_defect": "NO DEFECTS",
+        "intersection_related_i": "Y"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_1": 0.7422237233871375
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 3334,
+      "inputs": {
+        "posted_speed_limit": 15,
+        "num_units": 2,
+        "latitude": 41.7920875753,
+        "longitude": -87.6872300114,
+        "crash_hour": "2",
+        "crash_day_of_week": "4",
+        "crash_month": "12",
+        "first_crash_type": "PARKED MOTOR VEHICLE",
+        "trafficway_type": "OTHER",
+        "traffic_control_device": "NO CONTROLS",
+        "weather_condition": "CLEAR",
+        "lighting_condition": "DARKNESS",
+        "alignment": "STRAIGHT AND LEVEL",
+        "roadway_surface_cond": "UNKNOWN",
+        "road_defect": "UNKNOWN",
+        "intersection_related_i": "INCONNU"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_1": 0.0979558866859965
+      },
+      "reel": 0,
+      "hors_fiche": []
+    }
+  ]
+}

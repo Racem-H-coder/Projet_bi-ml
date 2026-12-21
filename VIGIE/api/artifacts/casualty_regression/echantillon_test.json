@@ -1,0 +1,573 @@
+{
+  "meta": {
+    "genere_le": "2026-12-21T14:17:55+00:00",
+    "source": "ML_NEW/casualty/notebook output/regression/predictions_test.csv",
+    "script": "pipelines/build_registry.py"
+  },
+  "id": "casualty_regression",
+  "graine": 42,
+  "colonnes_entree": [
+    "speed_limit",
+    "number_of_vehicles",
+    "casualty_class",
+    "sex_of_casualty",
+    "pedestrian_location",
+    "pedestrian_movement",
+    "car_passenger",
+    "bus_or_coach_passenger",
+    "casualty_type",
+    "casualty_imd_decile",
+    "hour",
+    "day_of_week",
+    "road_type",
+    "light_conditions",
+    "weather_conditions",
+    "road_surface_conditions",
+    "urban_or_rural_area"
+  ],
+  "colonnes_prediction": [
+    "y_pred"
+  ],
+  "lignes": [
+    {
+      "ligne": 24356,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 3,
+        "casualty_class": "1",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "1",
+        "casualty_imd_decile": "7",
+        "hour": "1",
+        "day_of_week": "7",
+        "road_type": "6",
+        "light_conditions": "4",
+        "weather_conditions": "1",
+        "road_surface_conditions": "2",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 30.18738729791188
+      },
+      "reel": 17,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 6434,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "casualty_class": "1",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "9",
+        "casualty_imd_decile": "5",
+        "hour": "1",
+        "day_of_week": "1",
+        "road_type": "1",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 38.79378776631116
+      },
+      "reel": 26,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 22277,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 3,
+        "casualty_class": "1",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "9",
+        "casualty_imd_decile": "9",
+        "hour": "22",
+        "day_of_week": "4",
+        "road_type": "6",
+        "light_conditions": "4",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 39.446106766518064
+      },
+      "reel": 29,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 12387,
+      "inputs": {
+        "speed_limit": 60,
+        "number_of_vehicles": 2,
+        "casualty_class": "2",
+        "sex_of_casualty": "2",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "1",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "9",
+        "casualty_imd_decile": "8",
+        "hour": "9",
+        "day_of_week": "2",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "2",
+        "road_surface_conditions": "2",
+        "urban_or_rural_area": "2"
+      },
+      "attendu": {
+        "y_pred": 47.54881817028055
+      },
+      "reel": 42,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 1815,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "casualty_class": "1",
+        "sex_of_casualty": "2",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "1",
+        "casualty_imd_decile": "4",
+        "hour": "8",
+        "day_of_week": "4",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 33.18059007406539
+      },
+      "reel": 60,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 6657,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 1,
+        "casualty_class": "3",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "1",
+        "pedestrian_movement": "3",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "0",
+        "casualty_imd_decile": "5",
+        "hour": "10",
+        "day_of_week": "7",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "2",
+        "urban_or_rural_area": "2"
+      },
+      "attendu": {
+        "y_pred": 42.61429865630208
+      },
+      "reel": 78,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 6528,
+      "inputs": {
+        "speed_limit": 20,
+        "number_of_vehicles": 2,
+        "casualty_class": "1",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "3",
+        "casualty_imd_decile": "-1",
+        "hour": "14",
+        "day_of_week": "7",
+        "road_type": "3",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 30.516824133129024
+      },
+      "reel": 27,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 13912,
+      "inputs": {
+        "speed_limit": 60,
+        "number_of_vehicles": 2,
+        "casualty_class": "1",
+        "sex_of_casualty": "2",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "9",
+        "casualty_imd_decile": "8",
+        "hour": "12",
+        "day_of_week": "5",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "2"
+      },
+      "attendu": {
+        "y_pred": 49.79475182256946
+      },
+      "reel": 36,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 23257,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "casualty_class": "1",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "9",
+        "casualty_imd_decile": "2",
+        "hour": "12",
+        "day_of_week": "5",
+        "road_type": "3",
+        "light_conditions": "1",
+        "weather_conditions": "2",
+        "road_surface_conditions": "3",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 40.88811811046973
+      },
+      "reel": 53,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 21666,
+      "inputs": {
+        "speed_limit": 60,
+        "number_of_vehicles": 2,
+        "casualty_class": "1",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "9",
+        "casualty_imd_decile": "5",
+        "hour": "17",
+        "day_of_week": "1",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "2"
+      },
+      "attendu": {
+        "y_pred": 41.44663112034603
+      },
+      "reel": 73,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 18001,
+      "inputs": {
+        "speed_limit": 20,
+        "number_of_vehicles": 2,
+        "casualty_class": "1",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "19",
+        "casualty_imd_decile": "6",
+        "hour": "7",
+        "day_of_week": "5",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "2"
+      },
+      "attendu": {
+        "y_pred": 42.570524020612226
+      },
+      "reel": 30,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 26972,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "casualty_class": "1",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "9",
+        "casualty_imd_decile": "3",
+        "hour": "16",
+        "day_of_week": "3",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 42.670261832778465
+      },
+      "reel": 18,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 19012,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "casualty_class": "1",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "1",
+        "casualty_imd_decile": "2",
+        "hour": "18",
+        "day_of_week": "5",
+        "road_type": "6",
+        "light_conditions": "4",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 32.6378251757596
+      },
+      "reel": 50,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 10244,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 3,
+        "casualty_class": "1",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "9",
+        "casualty_imd_decile": "1",
+        "hour": "16",
+        "day_of_week": "1",
+        "road_type": "3",
+        "light_conditions": "1",
+        "weather_conditions": "2",
+        "road_surface_conditions": "2",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 38.245126067952526
+      },
+      "reel": 19,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 26913,
+      "inputs": {
+        "speed_limit": 50,
+        "number_of_vehicles": 1,
+        "casualty_class": "1",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "9",
+        "casualty_imd_decile": "-1",
+        "hour": "5",
+        "day_of_week": "5",
+        "road_type": "3",
+        "light_conditions": "4",
+        "weather_conditions": "2",
+        "road_surface_conditions": "2",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 36.02650620879555
+      },
+      "reel": 50,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 24552,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "casualty_class": "1",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "9",
+        "casualty_imd_decile": "9",
+        "hour": "14",
+        "day_of_week": "6",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 48.735818901859965
+      },
+      "reel": 50,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 12146,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 1,
+        "casualty_class": "1",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "9",
+        "casualty_imd_decile": "2",
+        "hour": "13",
+        "day_of_week": "1",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "2",
+        "road_surface_conditions": "2",
+        "urban_or_rural_area": "2"
+      },
+      "attendu": {
+        "y_pred": 40.628693058338605
+      },
+      "reel": 55,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 28660,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "casualty_class": "1",
+        "sex_of_casualty": "2",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "1",
+        "casualty_imd_decile": "6",
+        "hour": "6",
+        "day_of_week": "4",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 39.321852822008516
+      },
+      "reel": 41,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 22256,
+      "inputs": {
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "casualty_class": "1",
+        "sex_of_casualty": "1",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "1",
+        "casualty_imd_decile": "5",
+        "hour": "14",
+        "day_of_week": "7",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 35.95239794786031
+      },
+      "reel": 24,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 24593,
+      "inputs": {
+        "speed_limit": 70,
+        "number_of_vehicles": 5,
+        "casualty_class": "1",
+        "sex_of_casualty": "2",
+        "pedestrian_location": "0",
+        "pedestrian_movement": "0",
+        "car_passenger": "0",
+        "bus_or_coach_passenger": "0",
+        "casualty_type": "9",
+        "casualty_imd_decile": "6",
+        "hour": "15",
+        "day_of_week": "5",
+        "road_type": "3",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "2",
+        "urban_or_rural_area": "2"
+      },
+      "attendu": {
+        "y_pred": 43.42849499805564
+      },
+      "reel": 56,
+      "hors_fiche": []
+    }
+  ]
+}

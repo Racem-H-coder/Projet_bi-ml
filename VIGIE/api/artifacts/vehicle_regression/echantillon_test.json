@@ -1,0 +1,531 @@
+{
+  "meta": {
+    "genere_le": "2026-12-21T14:17:57+00:00",
+    "source": "ML_NEW/vehicle/notebook output/regression/predictions_test.csv",
+    "script": "pipelines/build_registry.py"
+  },
+  "id": "vehicle_regression",
+  "graine": 42,
+  "colonnes_entree": [
+    "collision_year",
+    "age_of_driver",
+    "engine_capacity_cc",
+    "speed_limit",
+    "vehicle_type",
+    "propulsion_code",
+    "towing_and_articulation",
+    "vehicle_left_hand_drive",
+    "sex_of_driver",
+    "journey_purpose_of_driver",
+    "driver_imd_decile",
+    "urban_or_rural_area",
+    "road_type",
+    "hour",
+    "day_of_week"
+  ],
+  "colonnes_prediction": [
+    "y_pred"
+  ],
+  "lignes": [
+    {
+      "ligne": 13972,
+      "inputs": {
+        "collision_year": 2020,
+        "age_of_driver": 37,
+        "engine_capacity_cc": 1591,
+        "speed_limit": 30,
+        "vehicle_type": "9",
+        "propulsion_code": "1",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "driver_imd_decile": "1",
+        "urban_or_rural_area": "1",
+        "road_type": "6",
+        "hour": "15",
+        "day_of_week": "3"
+      },
+      "attendu": {
+        "y_pred": 4.572100573627962
+      },
+      "reel": 12,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 3410,
+      "inputs": {
+        "collision_year": 2019,
+        "age_of_driver": 40,
+        "engine_capacity_cc": 2496,
+        "speed_limit": 50,
+        "vehicle_type": "9",
+        "propulsion_code": "1",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "driver_imd_decile": "4",
+        "urban_or_rural_area": "1",
+        "road_type": "3",
+        "hour": "16",
+        "day_of_week": "1"
+      },
+      "attendu": {
+        "y_pred": 14.267963409539004
+      },
+      "reel": 15,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 9535,
+      "inputs": {
+        "collision_year": 2024,
+        "age_of_driver": 44,
+        "engine_capacity_cc": 2996,
+        "speed_limit": 40,
+        "vehicle_type": "9",
+        "propulsion_code": "1",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "driver_imd_decile": "8",
+        "urban_or_rural_area": "2",
+        "road_type": "3",
+        "hour": "17",
+        "day_of_week": "1"
+      },
+      "attendu": {
+        "y_pred": 9.170118594601245
+      },
+      "reel": 6,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 24701,
+      "inputs": {
+        "collision_year": 2023,
+        "age_of_driver": 39,
+        "engine_capacity_cc": 1388,
+        "speed_limit": 20,
+        "vehicle_type": "9",
+        "propulsion_code": "1",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "2",
+        "journey_purpose_of_driver": "6",
+        "driver_imd_decile": "3",
+        "urban_or_rural_area": "1",
+        "road_type": "6",
+        "hour": "16",
+        "day_of_week": "5"
+      },
+      "attendu": {
+        "y_pred": 14.769379339642004
+      },
+      "reel": 11,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 23442,
+      "inputs": {
+        "collision_year": 2023,
+        "age_of_driver": 35,
+        "engine_capacity_cc": 1242,
+        "speed_limit": 30,
+        "vehicle_type": "9",
+        "propulsion_code": "1",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "2",
+        "journey_purpose_of_driver": "6",
+        "driver_imd_decile": "6",
+        "urban_or_rural_area": "1",
+        "road_type": "6",
+        "hour": "2",
+        "day_of_week": "7"
+      },
+      "attendu": {
+        "y_pred": 10.814351671641845
+      },
+      "reel": 11,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 14447,
+      "inputs": {
+        "collision_year": 2019,
+        "age_of_driver": 60,
+        "engine_capacity_cc": 2500,
+        "speed_limit": 30,
+        "vehicle_type": "9",
+        "propulsion_code": "1",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "driver_imd_decile": "10",
+        "urban_or_rural_area": "1",
+        "road_type": "6",
+        "hour": "11",
+        "day_of_week": "6"
+      },
+      "attendu": {
+        "y_pred": 13.9288463625518
+      },
+      "reel": 21,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 22902,
+      "inputs": {
+        "collision_year": 2020,
+        "age_of_driver": 27,
+        "engine_capacity_cc": 1461,
+        "speed_limit": 40,
+        "vehicle_type": "9",
+        "propulsion_code": "2",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "2",
+        "journey_purpose_of_driver": "6",
+        "driver_imd_decile": "1",
+        "urban_or_rural_area": "2",
+        "road_type": "6",
+        "hour": "16",
+        "day_of_week": "2"
+      },
+      "attendu": {
+        "y_pred": 6.211254783168387
+      },
+      "reel": 5,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 18993,
+      "inputs": {
+        "collision_year": 2023,
+        "age_of_driver": 38,
+        "engine_capacity_cc": 1199,
+        "speed_limit": 30,
+        "vehicle_type": "9",
+        "propulsion_code": "1",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "2",
+        "journey_purpose_of_driver": "6",
+        "driver_imd_decile": "2",
+        "urban_or_rural_area": "1",
+        "road_type": "6",
+        "hour": "15",
+        "day_of_week": "2"
+      },
+      "attendu": {
+        "y_pred": 2.870079555807456
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 27899,
+      "inputs": {
+        "collision_year": 2024,
+        "age_of_driver": 20,
+        "engine_capacity_cc": 1248,
+        "speed_limit": 70,
+        "vehicle_type": "9",
+        "propulsion_code": "2",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "2",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "2",
+        "driver_imd_decile": "4",
+        "urban_or_rural_area": "2",
+        "road_type": "3",
+        "hour": "18",
+        "day_of_week": "3"
+      },
+      "attendu": {
+        "y_pred": 12.706686893122171
+      },
+      "reel": 7,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 20758,
+      "inputs": {
+        "collision_year": 2021,
+        "age_of_driver": 53,
+        "engine_capacity_cc": 1560,
+        "speed_limit": 60,
+        "vehicle_type": "19",
+        "propulsion_code": "2",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "1",
+        "driver_imd_decile": "1",
+        "urban_or_rural_area": "2",
+        "road_type": "6",
+        "hour": "14",
+        "day_of_week": "5"
+      },
+      "attendu": {
+        "y_pred": 4.68865958127875
+      },
+      "reel": 8,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 12434,
+      "inputs": {
+        "collision_year": 2024,
+        "age_of_driver": 32,
+        "engine_capacity_cc": 1499,
+        "speed_limit": 60,
+        "vehicle_type": "19",
+        "propulsion_code": "2",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "9",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "1",
+        "driver_imd_decile": "7",
+        "urban_or_rural_area": "2",
+        "road_type": "6",
+        "hour": "8",
+        "day_of_week": "4"
+      },
+      "attendu": {
+        "y_pred": 3.550695624346326
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 19261,
+      "inputs": {
+        "collision_year": 2022,
+        "age_of_driver": 30,
+        "engine_capacity_cc": 2488,
+        "speed_limit": 20,
+        "vehicle_type": "9",
+        "propulsion_code": "2",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "2",
+        "journey_purpose_of_driver": "6",
+        "driver_imd_decile": "3",
+        "urban_or_rural_area": "1",
+        "road_type": "6",
+        "hour": "15",
+        "day_of_week": "7"
+      },
+      "attendu": {
+        "y_pred": 15.069360150683794
+      },
+      "reel": 15,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 2518,
+      "inputs": {
+        "collision_year": 2024,
+        "age_of_driver": 36,
+        "engine_capacity_cc": 1796,
+        "speed_limit": 30,
+        "vehicle_type": "9",
+        "propulsion_code": "2",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "9",
+        "driver_imd_decile": "1",
+        "urban_or_rural_area": "1",
+        "road_type": "3",
+        "hour": "23",
+        "day_of_week": "1"
+      },
+      "attendu": {
+        "y_pred": 12.715246119967198
+      },
+      "reel": 11,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 17654,
+      "inputs": {
+        "collision_year": 2021,
+        "age_of_driver": 50,
+        "engine_capacity_cc": 2143,
+        "speed_limit": 30,
+        "vehicle_type": "19",
+        "propulsion_code": "2",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "1",
+        "driver_imd_decile": "3",
+        "urban_or_rural_area": "1",
+        "road_type": "6",
+        "hour": "20",
+        "day_of_week": "5"
+      },
+      "attendu": {
+        "y_pred": 4.342511792093256
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 12981,
+      "inputs": {
+        "collision_year": 2022,
+        "age_of_driver": 38,
+        "engine_capacity_cc": 1498,
+        "speed_limit": 60,
+        "vehicle_type": "9",
+        "propulsion_code": "1",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "2",
+        "journey_purpose_of_driver": "6",
+        "driver_imd_decile": "9",
+        "urban_or_rural_area": "2",
+        "road_type": "6",
+        "hour": "13",
+        "day_of_week": "1"
+      },
+      "attendu": {
+        "y_pred": 3.57741113383953
+      },
+      "reel": 2,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 96,
+      "inputs": {
+        "collision_year": 2021,
+        "age_of_driver": 23,
+        "engine_capacity_cc": 1390,
+        "speed_limit": 30,
+        "vehicle_type": "9",
+        "propulsion_code": "1",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "driver_imd_decile": "3",
+        "urban_or_rural_area": "1",
+        "road_type": "6",
+        "hour": "1",
+        "day_of_week": "1"
+      },
+      "attendu": {
+        "y_pred": 12.050469053572664
+      },
+      "reel": 9,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 3077,
+      "inputs": {
+        "collision_year": 2021,
+        "age_of_driver": 43,
+        "engine_capacity_cc": 1968,
+        "speed_limit": 60,
+        "vehicle_type": "9",
+        "propulsion_code": "2",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "1",
+        "driver_imd_decile": "4",
+        "urban_or_rural_area": "1",
+        "road_type": "6",
+        "hour": "14",
+        "day_of_week": "1"
+      },
+      "attendu": {
+        "y_pred": 7.09745589022427
+      },
+      "reel": 14,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 4003,
+      "inputs": {
+        "collision_year": 2023,
+        "age_of_driver": 28,
+        "engine_capacity_cc": 49,
+        "speed_limit": 30,
+        "vehicle_type": "2",
+        "propulsion_code": "1",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "driver_imd_decile": "7",
+        "urban_or_rural_area": "2",
+        "road_type": "6",
+        "hour": "20",
+        "day_of_week": "6"
+      },
+      "attendu": {
+        "y_pred": 9.892379944020316
+      },
+      "reel": 3,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 17121,
+      "inputs": {
+        "collision_year": 2022,
+        "age_of_driver": 40,
+        "engine_capacity_cc": 999,
+        "speed_limit": 30,
+        "vehicle_type": "9",
+        "propulsion_code": "1",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "driver_imd_decile": "1",
+        "urban_or_rural_area": "1",
+        "road_type": "3",
+        "hour": "0",
+        "day_of_week": "1"
+      },
+      "attendu": {
+        "y_pred": 3.667650114600919
+      },
+      "reel": 4,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 1710,
+      "inputs": {
+        "collision_year": 2024,
+        "age_of_driver": 27,
+        "engine_capacity_cc": 1242,
+        "speed_limit": 30,
+        "vehicle_type": "9",
+        "propulsion_code": "1",
+        "towing_and_articulation": "0",
+        "vehicle_left_hand_drive": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "9",
+        "driver_imd_decile": "1",
+        "urban_or_rural_area": "1",
+        "road_type": "6",
+        "hour": "8",
+        "day_of_week": "2"
+      },
+      "attendu": {
+        "y_pred": 12.987935172647179
+      },
+      "reel": 11,
+      "hors_fiche": []
+    }
+  ]
+}

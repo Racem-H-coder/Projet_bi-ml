@@ -1,0 +1,7 @@
+Modèle,Jeu,MAE,RMSE,R²,R² (train)
+1. Régression Linéaire Multiple (Baseline),test,805.98,1024.22,0.7297,0.727
+2. Régression Polynomiale (Degré 2),test,511.73,690.24,0.8772,0.8748
+3. Ridge Regression (alpha=0.01),test,512.05,690.22,0.8773,0.8747
+4. Lasso Regression (alpha=20.0),test,805.05,1023.56,0.7301,0.7256
+"5. ElasticNet (alpha=0.1, l1_ratio=0.9)",test,805.53,1024.14,0.7298,0.7269
+6. HistGradientBoosting (Modèle Champion),test,235.91,390.68,0.9607,0.9692

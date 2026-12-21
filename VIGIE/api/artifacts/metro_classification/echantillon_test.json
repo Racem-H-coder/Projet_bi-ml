@@ -1,0 +1,468 @@
+{
+  "meta": {
+    "genere_le": "2026-12-21T14:17:58+00:00",
+    "source": "ML_NEW/metro/notebook output/classification/predictions_test.csv",
+    "script": "pipelines/build_registry.py"
+  },
+  "id": "metro_classification",
+  "graine": 42,
+  "colonnes_entree": [
+    "temp_c",
+    "rain_1h",
+    "snow_1h",
+    "clouds_all",
+    "hour",
+    "weekday",
+    "month",
+    "weather_main",
+    "is_holiday"
+  ],
+  "colonnes_prediction": [
+    "y_pred",
+    "proba_0",
+    "proba_1",
+    "proba_2"
+  ],
+  "lignes": [
+    {
+      "ligne": 2699,
+      "inputs": {
+        "temp_c": 16.08000000000004,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 1.0,
+        "hour": "15",
+        "weekday": "5",
+        "month": "5",
+        "weather_main": "Rain",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 2,
+        "proba_0": 0.0030767672688822045,
+        "proba_1": 0.3777925847548021,
+        "proba_2": 0.6191306479763157
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 3176,
+      "inputs": {
+        "temp_c": 21.710000000000036,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 40.0,
+        "hour": "12",
+        "weekday": "4",
+        "month": "6",
+        "weather_main": "Clouds",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 2,
+        "proba_0": 0.0014018307729349996,
+        "proba_1": 0.1472733425484022,
+        "proba_2": 0.8513248266786628
+      },
+      "reel": 2,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 5737,
+      "inputs": {
+        "temp_c": 25.180000000000007,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 40.0,
+        "hour": "10",
+        "weekday": "6",
+        "month": "9",
+        "weather_main": "Clouds",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.04211074981407449,
+        "proba_1": 0.9011280299375184,
+        "proba_2": 0.05676122024840716
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 561,
+      "inputs": {
+        "temp_c": -14.46999999999997,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 1.0,
+        "hour": "1",
+        "weekday": "0",
+        "month": "2",
+        "weather_main": "Clear",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.9997906846396912,
+        "proba_1": 4.390262623266195e-05,
+        "proba_2": 0.00016541273407623362
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 3231,
+      "inputs": {
+        "temp_c": 20.400000000000034,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 20.0,
+        "hour": "20",
+        "weekday": "6",
+        "month": "6",
+        "weather_main": "Clouds",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.022419112293402665,
+        "proba_1": 0.977279679991544,
+        "proba_2": 0.000301207715053198
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 2684,
+      "inputs": {
+        "temp_c": 10.0,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 90.0,
+        "hour": "0",
+        "weekday": "5",
+        "month": "5",
+        "weather_main": "Clouds",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.9980824665494875,
+        "proba_1": 0.00186152668906232,
+        "proba_2": 5.600676145022624e-05
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 263,
+      "inputs": {
+        "temp_c": -7.259999999999991,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 1.0,
+        "hour": "14",
+        "weekday": "1",
+        "month": "1",
+        "weather_main": "Clear",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 2,
+        "proba_0": 0.001166483802450757,
+        "proba_1": 0.08917671011764655,
+        "proba_2": 0.9096568060799027
+      },
+      "reel": 2,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 1042,
+      "inputs": {
+        "temp_c": 3.5300000000000296,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 90.0,
+        "hour": "2",
+        "weekday": "6",
+        "month": "3",
+        "weather_main": "Rain",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.9998089454310108,
+        "proba_1": 9.092577472126414e-05,
+        "proba_2": 0.00010012879426799237
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 2275,
+      "inputs": {
+        "temp_c": 8.460000000000036,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 1.0,
+        "hour": "22",
+        "weekday": "1",
+        "month": "4",
+        "weather_main": "Clear",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.6649713108360981,
+        "proba_1": 0.32936559096361495,
+        "proba_2": 0.0056630982002870535
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 4605,
+      "inputs": {
+        "temp_c": 16.129999999999995,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 1.0,
+        "hour": "2",
+        "weekday": "1",
+        "month": "7",
+        "weather_main": "Clear",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.999814530559135,
+        "proba_1": 5.637981897653392e-05,
+        "proba_2": 0.0001290896218882844
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 1533,
+      "inputs": {
+        "temp_c": 0.6500000000000341,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 1.0,
+        "hour": "23",
+        "weekday": "5",
+        "month": "3",
+        "weather_main": "Clear",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.7370708256355136,
+        "proba_1": 0.2622318931628238,
+        "proba_2": 0.0006972812016626616
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 1873,
+      "inputs": {
+        "temp_c": -10.329999999999984,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 1.0,
+        "hour": "4",
+        "weekday": "6",
+        "month": "4",
+        "weather_main": "Clear",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.9998424169316136,
+        "proba_1": 0.00011798359529508142,
+        "proba_2": 3.959947309132436e-05
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 5836,
+      "inputs": {
+        "temp_c": 17.160000000000025,
+        "rain_1h": 0.51,
+        "snow_1h": 0.0,
+        "clouds_all": 90.0,
+        "hour": "13",
+        "weekday": "3",
+        "month": "9",
+        "weather_main": "Rain",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 2,
+        "proba_0": 0.00037475213341052753,
+        "proba_1": 0.13371161189605324,
+        "proba_2": 0.8659136359705362
+      },
+      "reel": 1,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 4761,
+      "inputs": {
+        "temp_c": 25.350000000000023,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 40.0,
+        "hour": "14",
+        "weekday": "0",
+        "month": "8",
+        "weather_main": "Clouds",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 2,
+        "proba_0": 0.00040875706796147715,
+        "proba_1": 0.06368857642771175,
+        "proba_2": 0.9359026665043266
+      },
+      "reel": 2,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 5229,
+      "inputs": {
+        "temp_c": 19.189999999999998,
+        "rain_1h": 1.78,
+        "snow_1h": 0.0,
+        "clouds_all": 75.0,
+        "hour": "6",
+        "weekday": "6",
+        "month": "8",
+        "weather_main": "Mist",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.9938630667564645,
+        "proba_1": 0.004840917883435353,
+        "proba_2": 0.0012960153601002757
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 3825,
+      "inputs": {
+        "temp_c": 28.730000000000018,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 75.0,
+        "hour": "14",
+        "weekday": "3",
+        "month": "6",
+        "weather_main": "Clouds",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 2,
+        "proba_0": 4.867608843197409e-05,
+        "proba_1": 0.023430368576036226,
+        "proba_2": 0.9765209553355318
+      },
+      "reel": 2,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 4271,
+      "inputs": {
+        "temp_c": 18.32000000000005,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 1.0,
+        "hour": "4",
+        "weekday": "1",
+        "month": "7",
+        "weather_main": "Clear",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.9998212794993745,
+        "proba_1": 5.581751753545317e-05,
+        "proba_2": 0.00012290298309024485
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 4651,
+      "inputs": {
+        "temp_c": 15.53000000000003,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 90.0,
+        "hour": "0",
+        "weekday": "3",
+        "month": "8",
+        "weather_main": "Drizzle",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.9816630391615602,
+        "proba_1": 0.01679239414916142,
+        "proba_2": 0.0015445666892784167
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 308,
+      "inputs": {
+        "temp_c": -17.069999999999993,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 1.0,
+        "hour": "12",
+        "weekday": "3",
+        "month": "2",
+        "weather_main": "Clear",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 2,
+        "proba_0": 0.0004761281266789321,
+        "proba_1": 0.14223340528462478,
+        "proba_2": 0.8572904665886962
+      },
+      "reel": 2,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 2780,
+      "inputs": {
+        "temp_c": 12.79000000000002,
+        "rain_1h": 0.0,
+        "snow_1h": 0.0,
+        "clouds_all": 1.0,
+        "hour": "0",
+        "weekday": "2",
+        "month": "5",
+        "weather_main": "Clear",
+        "is_holiday": "0"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.998872120422553,
+        "proba_1": 0.0009092809062547499,
+        "proba_2": 0.00021859867119231922
+      },
+      "reel": 0,
+      "hors_fiche": []
+    }
+  ]
+}

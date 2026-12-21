@@ -1,0 +1,1134 @@
+{
+  "id": "vehicle_classification",
+  "dataset": "vehicle",
+  "task": "classification",
+  "title": "Vehicle UK — Classification sortie de chaussée",
+  "target": {
+    "name": "is_leaving_carriageway",
+    "definition": "1 si le véhicule a quitté la chaussée (`vehicle_leaving_carriageway` > 0, définition du notebook de préparation), 0 sinon. Codes inconnus (-1, 9) exclus.",
+    "classes": {
+      "0": "Reste sur la chaussée",
+      "1": "Sort de la chaussée"
+    },
+    "count": false
+  },
+  "champion": "HistGradientBoosting (équilibré)",
+  "selection_metric": "PR-AUC",
+  "decision_threshold": 0.7,
+  "metrics_test": {
+    "Accuracy": 0.8910797184645335,
+    "Balanced accuracy": 0.6841338696243784,
+    "Macro-F1": 0.6986730192201738,
+    "Precision (classe 1)": 0.5047932073404546,
+    "Recall (classe 1)": 0.4189588542850648,
+    "F1 (classe 1)": 0.457888198757764,
+    "ROC-AUC": 0.8103274318284475,
+    "PR-AUC": 0.4732497764045473
+  },
+  "baseline_test": {
+    "Accuracy": 0.8902061598362702,
+    "Balanced accuracy": 0.5,
+    "Macro-F1": 0.4709571785087082,
+    "Precision (classe 1)": 0.0,
+    "Recall (classe 1)": 0.0,
+    "F1 (classe 1)": 0.0,
+    "ROC-AUC": 0.5,
+    "PR-AUC": 0.10979384016372984,
+    "Temps (s)": 3.86
+  },
+  "sizes": {
+    "train": 186954,
+    "validation": 39963,
+    "test": 40066
+  },
+  "inputs": [
+    {
+      "name": "age_of_driver",
+      "type": "number",
+      "min": 14.0,
+      "max": 84.0,
+      "abs_min": 1.0,
+      "abs_max": 101.0,
+      "default": 39.0,
+      "integer": true
+    },
+    {
+      "name": "engine_capacity_cc",
+      "type": "number",
+      "min": 124.0,
+      "max": 12419.0,
+      "abs_min": 48.0,
+      "abs_max": 16400.0,
+      "default": 1587.0,
+      "integer": true
+    },
+    {
+      "name": "age_of_vehicle",
+      "type": "number",
+      "min": 0.0,
+      "max": 23.0,
+      "abs_min": 0.0,
+      "abs_max": 92.0,
+      "default": 8.0,
+      "integer": true
+    },
+    {
+      "name": "speed_limit",
+      "type": "number",
+      "min": 20.0,
+      "max": 70.0,
+      "abs_min": 20.0,
+      "abs_max": 70.0,
+      "default": 30.0,
+      "integer": true
+    },
+    {
+      "name": "number_of_vehicles",
+      "type": "number",
+      "min": 1.0,
+      "max": 5.0,
+      "abs_min": 1.0,
+      "abs_max": 17.0,
+      "default": 2.0,
+      "integer": true
+    },
+    {
+      "name": "vehicle_type",
+      "type": "category",
+      "default": "9",
+      "values": [
+        {
+          "value": "9",
+          "label": "Car",
+          "count": 130035,
+          "freq": 0.6955454282871723
+        },
+        {
+          "value": "1",
+          "label": "Pedal cycle",
+          "count": 15018,
+          "freq": 0.08032992072916333
+        },
+        {
+          "value": "19",
+          "label": "Van / Goods 3.5 tonnes mgw or under",
+          "count": 11893,
+          "freq": 0.06361457898734448
+        },
+        {
+          "value": "3",
+          "label": "Motorcycle 125cc and under",
+          "count": 7210,
+          "freq": 0.03856563646672444
+        },
+        {
+          "value": "5",
+          "label": "Motorcycle over 500cc",
+          "count": 4810,
+          "freq": 0.025728254009007565
+        },
+        {
+          "value": "11",
+          "label": "Bus or coach (17 or more pass seats)",
+          "count": 3084,
+          "freq": 0.01649603645816618
+        },
+        {
+          "value": "21",
+          "label": "Goods 7.5 tonnes mgw and over",
+          "count": 2983,
+          "freq": 0.015955796613070596
+        },
+        {
+          "value": "8",
+          "label": "Taxi/Private hire car",
+          "count": 2914,
+          "freq": 0.015586721867411234
+        },
+        {
+          "value": "4",
+          "label": "Motorcycle over 125cc and up to 500cc",
+          "count": 1965,
+          "freq": 0.010510606887255688
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 1207,
+          "freq": 0.00645613359436011
+        },
+        {
+          "value": "2",
+          "label": "Motorcycle 50cc and under",
+          "count": 1184,
+          "freq": 0.0063331086791403235
+        },
+        {
+          "value": "90",
+          "label": "Other vehicle",
+          "count": 1045,
+          "freq": 0.005589610278464221
+        },
+        {
+          "value": "98",
+          "label": "Goods vehicle - unknown weight",
+          "count": 810,
+          "freq": 0.0043326165794794445
+        },
+        {
+          "value": "20",
+          "label": "Goods over 3.5t. and under 7.5t",
+          "count": 808,
+          "freq": 0.00432191876076468
+        },
+        {
+          "value": "97",
+          "label": "Motorcycle - unknown cc",
+          "count": 503,
+          "freq": 0.002690501406763161
+        },
+        {
+          "value": "17",
+          "label": "Agricultural vehicle",
+          "count": 442,
+          "freq": 0.002364217935962857
+        },
+        {
+          "value": "10",
+          "label": "Minibus (8 - 16 passenger seats)",
+          "count": 308,
+          "freq": 0.001647464082073665
+        },
+        {
+          "value": "22",
+          "label": "Mobility scooter",
+          "count": 289,
+          "freq": 0.0015458348042834066
+        },
+        {
+          "value": "23",
+          "label": "Electric motorcycle",
+          "count": 256,
+          "freq": 0.0013693207954897997
+        },
+        {
+          "value": "16",
+          "label": "Ridden horse",
+          "count": 84,
+          "freq": 0.0004493083860200905
+        },
+        {
+          "value": "99",
+          "label": "Unknown vehicle type (self rep only)",
+          "count": 77,
+          "freq": 0.0004118660205184163
+        }
+      ]
+    },
+    {
+      "name": "towing_and_articulation",
+      "type": "category",
+      "default": "0",
+      "values": [
+        {
+          "value": "0",
+          "label": "No tow/articulation",
+          "count": 183287,
+          "freq": 0.9803855493864801
+        },
+        {
+          "value": "1",
+          "label": "Articulated vehicle",
+          "count": 1504,
+          "freq": 0.008044759673502573
+        },
+        {
+          "value": "4",
+          "label": "Single trailer",
+          "count": 662,
+          "freq": 0.0035409779945869036
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 604,
+          "freq": 0.003230741251858746
+        },
+        {
+          "value": "9",
+          "label": "unknown (self reported)",
+          "count": 448,
+          "freq": 0.002396311392107149
+        },
+        {
+          "value": "5",
+          "label": "Other tow",
+          "count": 292,
+          "freq": 0.0015618815323555526
+        },
+        {
+          "value": "3",
+          "label": "Caravan",
+          "count": 132,
+          "freq": 0.000706056035174428
+        }
+      ]
+    },
+    {
+      "name": "vehicle_manoeuvre",
+      "type": "category",
+      "default": "19",
+      "values": [
+        {
+          "value": "19",
+          "label": "Going ahead",
+          "count": 105112,
+          "freq": 0.5622345603731399
+        },
+        {
+          "value": "9",
+          "label": "Turning right",
+          "count": 17586,
+          "freq": 0.09406591995892037
+        },
+        {
+          "value": "4",
+          "label": "Slowing or stopping",
+          "count": 11530,
+          "freq": 0.0616729248906148
+        },
+        {
+          "value": "5",
+          "label": "Moving off",
+          "count": 9336,
+          "freq": 0.04993741776051863
+        },
+        {
+          "value": "2",
+          "label": "Parked",
+          "count": 9076,
+          "freq": 0.0485467013275993
+        },
+        {
+          "value": "3",
+          "label": "Waiting to go ahead",
+          "count": 8502,
+          "freq": 0.04547642735646202
+        },
+        {
+          "value": "7",
+          "label": "Turning left",
+          "count": 6519,
+          "freq": 0.03486954010077345
+        },
+        {
+          "value": "13",
+          "label": "Over taking moving vehicle on its offside",
+          "count": 3641,
+          "freq": 0.01947537897022797
+        },
+        {
+          "value": "10",
+          "label": "Waiting to turn right",
+          "count": 2562,
+          "freq": 0.01370390577361276
+        },
+        {
+          "value": "1",
+          "label": "Reversing",
+          "count": 2540,
+          "freq": 0.013586229767750356
+        },
+        {
+          "value": "14",
+          "label": "Overtaking stationary vehicle on its offside",
+          "count": 1805,
+          "freq": 0.009654781390074564
+        },
+        {
+          "value": "12",
+          "label": "Changing lane to right",
+          "count": 1740,
+          "freq": 0.009307102281844733
+        },
+        {
+          "value": "11",
+          "label": "Changing lane to left",
+          "count": 1557,
+          "freq": 0.00832825186944382
+        },
+        {
+          "value": "15",
+          "label": "Overtaking on nearside (passengers side nearest kerb)",
+          "count": 1418,
+          "freq": 0.007584753468767718
+        },
+        {
+          "value": "6",
+          "label": "U-turn",
+          "count": 1378,
+          "freq": 0.007370797094472437
+        },
+        {
+          "value": "8",
+          "label": "Waiting to turn left",
+          "count": 932,
+          "freq": 0.004985183521080052
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 850,
+          "freq": 0.0045465729537747255
+        },
+        {
+          "value": "99",
+          "label": "unknown (self reported)",
+          "count": 776,
+          "freq": 0.004150753661328455
+        },
+        {
+          "value": "20",
+          "label": "Parking",
+          "count": 94,
+          "freq": 0.0005027974795939108
+        }
+      ]
+    },
+    {
+      "name": "vehicle_location_restricted_lane",
+      "type": "category",
+      "default": "0",
+      "values": [
+        {
+          "value": "0",
+          "label": "On main carriageway (not in restricted lane)",
+          "count": 179533,
+          "freq": 0.960305743658868
+        },
+        {
+          "value": "9",
+          "label": "Footway (pavement)",
+          "count": 3363,
+          "freq": 0.017988382168875765
+        },
+        {
+          "value": "6",
+          "label": "Lay-by or hard shoulder",
+          "count": 1046,
+          "freq": 0.005594959187821603
+        },
+        {
+          "value": "2",
+          "label": "Bus lane or Busway",
+          "count": 953,
+          "freq": 0.005097510617585075
+        },
+        {
+          "value": "4",
+          "label": "Cycle lane (on main carriageway)",
+          "count": 940,
+          "freq": 0.005027974795939108
+        },
+        {
+          "value": "5",
+          "label": "Cycleway or shared use footway (not part of main carriageway)",
+          "count": 459,
+          "freq": 0.0024551493950383516
+        },
+        {
+          "value": "99",
+          "label": "unknown (self reported)",
+          "count": 349,
+          "freq": 0.0018667693657263285
+        },
+        {
+          "value": "1",
+          "label": "Tram or Light rail track",
+          "count": 196,
+          "freq": 0.001048386234046878
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 115,
+          "freq": 0.0006151245760989334
+        }
+      ]
+    },
+    {
+      "name": "junction_location",
+      "type": "category",
+      "default": "0",
+      "values": [
+        {
+          "value": "0",
+          "label": "Not at or within 20 metres of junction",
+          "count": 79903,
+          "freq": 0.4273939043828963
+        },
+        {
+          "value": "1",
+          "label": "Approaching junction or waiting/parked at junction approach",
+          "count": 43359,
+          "freq": 0.23192336082672743
+        },
+        {
+          "value": "8",
+          "label": "Mid Junction - on roundabout or on main road",
+          "count": 29703,
+          "freq": 0.15887865464231843
+        },
+        {
+          "value": "2",
+          "label": "Cleared junction or waiting/parked at junction exit",
+          "count": 10829,
+          "freq": 0.05792333943109
+        },
+        {
+          "value": "6",
+          "label": "Entering main road",
+          "count": 8389,
+          "freq": 0.044872000599077845
+        },
+        {
+          "value": "4",
+          "label": "Entering roundabout",
+          "count": 5697,
+          "freq": 0.030472736609005423
+        },
+        {
+          "value": "5",
+          "label": "Leaving main road",
+          "count": 4722,
+          "freq": 0.025257549985557945
+        },
+        {
+          "value": "3",
+          "label": "Leaving roundabout",
+          "count": 3284,
+          "freq": 0.017565818329642584
+        },
+        {
+          "value": "7",
+          "label": "Entering from slip road",
+          "count": 581,
+          "freq": 0.0031077163366389593
+        },
+        {
+          "value": "9",
+          "label": "unknown (self reported)",
+          "count": 420,
+          "freq": 0.0022465419301004527
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 67,
+          "freq": 0.000358376926944596
+        }
+      ]
+    },
+    {
+      "name": "vehicle_left_hand_drive",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "No",
+          "count": 180596,
+          "freq": 0.9659916343057651
+        },
+        {
+          "value": "9",
+          "label": "Unknown",
+          "count": 4306,
+          "freq": 0.023032403692887022
+        },
+        {
+          "value": "2",
+          "label": "Yes",
+          "count": 1889,
+          "freq": 0.010104089776094654
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 163,
+          "freq": 0.0008718722252532709
+        }
+      ]
+    },
+    {
+      "name": "propulsion_code",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Petrol",
+          "count": 75801,
+          "freq": 0.40545267819891523
+        },
+        {
+          "value": "2",
+          "label": "Heavy oil",
+          "count": 58475,
+          "freq": 0.31277747467291417
+        },
+        {
+          "value": "-1",
+          "label": "Undefined",
+          "count": 42350,
+          "freq": 0.22652631128512896
+        },
+        {
+          "value": "8",
+          "label": "Hybrid electric",
+          "count": 7590,
+          "freq": 0.040598222022529606
+        },
+        {
+          "value": "3",
+          "label": "Electric",
+          "count": 2310,
+          "freq": 0.012355980615552488
+        },
+        {
+          "value": "12",
+          "label": "Electric diesel",
+          "count": 284,
+          "freq": 0.0015190902574964964
+        },
+        {
+          "value": "7",
+          "label": "Gas/Bi-fuel",
+          "count": 86,
+          "freq": 0.00046000620473485456
+        },
+        {
+          "value": "5",
+          "label": "Gas",
+          "count": 45,
+          "freq": 0.00024070092108219134
+        }
+      ]
+    },
+    {
+      "name": "sex_of_driver",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Male",
+          "count": 119198,
+          "freq": 0.6375792975812232
+        },
+        {
+          "value": "2",
+          "label": "Female",
+          "count": 50011,
+          "freq": 0.26750430587203267
+        },
+        {
+          "value": "3",
+          "label": "Not known",
+          "count": 16460,
+          "freq": 0.08804304802250822
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 1285,
+          "freq": 0.006873348524235909
+        }
+      ]
+    },
+    {
+      "name": "journey_purpose_of_driver",
+      "type": "category",
+      "default": "6",
+      "values": [
+        {
+          "value": "6",
+          "label": "Not known or not requested",
+          "count": 125732,
+          "freq": 0.6725290713223574
+        },
+        {
+          "value": "1",
+          "label": "Journey as part of work",
+          "count": 26481,
+          "freq": 0.14164446869283354
+        },
+        {
+          "value": "2",
+          "label": "Commuting to or from work",
+          "count": 19616,
+          "freq": 0.1049242059544059
+        },
+        {
+          "value": "9",
+          "label": "Personal business or leisure",
+          "count": 11307,
+          "freq": 0.06048011810391861
+        },
+        {
+          "value": "7",
+          "label": "Education and educational escort",
+          "count": 2844,
+          "freq": 0.015212298212394493
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 857,
+          "freq": 0.0045840153192764
+        },
+        {
+          "value": "8",
+          "label": "Emergency vehicle (blue light) on response",
+          "count": 117,
+          "freq": 0.0006258223948136975
+        }
+      ]
+    },
+    {
+      "name": "hour",
+      "type": "category",
+      "default": "17",
+      "values": [
+        {
+          "value": "17",
+          "label": null,
+          "count": 16919,
+          "freq": 0.09049819741754656
+        },
+        {
+          "value": "16",
+          "label": null,
+          "count": 15466,
+          "freq": 0.08272623212127048
+        },
+        {
+          "value": "15",
+          "label": null,
+          "count": 15086,
+          "freq": 0.08069364656546531
+        },
+        {
+          "value": "18",
+          "label": null,
+          "count": 13051,
+          "freq": 0.06980861602319287
+        },
+        {
+          "value": "14",
+          "label": null,
+          "count": 12063,
+          "freq": 0.06452389357809943
+        },
+        {
+          "value": "8",
+          "label": null,
+          "count": 11744,
+          "freq": 0.06281759149309456
+        },
+        {
+          "value": "13",
+          "label": null,
+          "count": 11438,
+          "freq": 0.061180825229735655
+        },
+        {
+          "value": "12",
+          "label": null,
+          "count": 11290,
+          "freq": 0.060389186644843114
+        },
+        {
+          "value": "11",
+          "label": null,
+          "count": 10121,
+          "freq": 0.054136311606063525
+        },
+        {
+          "value": "19",
+          "label": null,
+          "count": 9614,
+          "freq": 0.051424414561870836
+        },
+        {
+          "value": "10",
+          "label": null,
+          "count": 8465,
+          "freq": 0.04527851771023888
+        },
+        {
+          "value": "9",
+          "label": null,
+          "count": 8232,
+          "freq": 0.04403222182996887
+        },
+        {
+          "value": "7",
+          "label": null,
+          "count": 8041,
+          "freq": 0.0430105801427089
+        },
+        {
+          "value": "20",
+          "label": null,
+          "count": 7242,
+          "freq": 0.03873680156616066
+        },
+        {
+          "value": "21",
+          "label": null,
+          "count": 5876,
+          "freq": 0.031430191383976805
+        },
+        {
+          "value": "22",
+          "label": null,
+          "count": 5026,
+          "freq": 0.02688361843020208
+        },
+        {
+          "value": "23",
+          "label": null,
+          "count": 3811,
+          "freq": 0.020384693560982915
+        },
+        {
+          "value": "6",
+          "label": null,
+          "count": 3699,
+          "freq": 0.019785615712956128
+        },
+        {
+          "value": "0",
+          "label": null,
+          "count": 2824,
+          "freq": 0.015105320025246852
+        },
+        {
+          "value": "1",
+          "label": null,
+          "count": 1807,
+          "freq": 0.009665479208789327
+        },
+        {
+          "value": "5",
+          "label": null,
+          "count": 1758,
+          "freq": 0.009403382650277608
+        },
+        {
+          "value": "2",
+          "label": null,
+          "count": 1287,
+          "freq": 0.006884046342950673
+        },
+        {
+          "value": "3",
+          "label": null,
+          "count": 1116,
+          "freq": 0.005969382842838346
+        },
+        {
+          "value": "4",
+          "label": null,
+          "count": 978,
+          "freq": 0.005231233351519625
+        }
+      ]
+    },
+    {
+      "name": "day_of_week",
+      "type": "category",
+      "default": "6",
+      "values": [
+        {
+          "value": "6",
+          "label": "Friday",
+          "count": 30992,
+          "freq": 0.16577339880398387
+        },
+        {
+          "value": "5",
+          "label": "Thursday",
+          "count": 28297,
+          "freq": 0.1513580880858393
+        },
+        {
+          "value": "4",
+          "label": "Wednesday",
+          "count": 27954,
+          "freq": 0.14952341217625725
+        },
+        {
+          "value": "3",
+          "label": "Tuesday",
+          "count": 27503,
+          "freq": 0.14711105405607797
+        },
+        {
+          "value": "2",
+          "label": "Monday",
+          "count": 25902,
+          "freq": 0.13854745017490933
+        },
+        {
+          "value": "7",
+          "label": "Saturday",
+          "count": 25370,
+          "freq": 0.1357018303967821
+        },
+        {
+          "value": "1",
+          "label": "Sunday",
+          "count": 20936,
+          "freq": 0.11198476630615017
+        }
+      ]
+    },
+    {
+      "name": "road_type",
+      "type": "category",
+      "default": "6",
+      "values": [
+        {
+          "value": "6",
+          "label": "Single carriageway",
+          "count": 136618,
+          "freq": 0.7307572985868181
+        },
+        {
+          "value": "3",
+          "label": "Dual carriageway",
+          "count": 31652,
+          "freq": 0.16930367897985601
+        },
+        {
+          "value": "1",
+          "label": "Roundabout",
+          "count": 11457,
+          "freq": 0.06128245450752592
+        },
+        {
+          "value": "7",
+          "label": "Slip road",
+          "count": 3130,
+          "freq": 0.016742086288605754
+        },
+        {
+          "value": "2",
+          "label": "One way street",
+          "count": 2947,
+          "freq": 0.015763235876204842
+        },
+        {
+          "value": "9",
+          "label": "Unknown",
+          "count": 1150,
+          "freq": 0.0061512457609893345
+        }
+      ]
+    },
+    {
+      "name": "light_conditions",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Daylight",
+          "count": 135480,
+          "freq": 0.7246702397381174
+        },
+        {
+          "value": "4",
+          "label": "Darkness - lights lit",
+          "count": 37837,
+          "freq": 0.20238668335526386
+        },
+        {
+          "value": "6",
+          "label": "Darkness - no lighting",
+          "count": 9549,
+          "freq": 0.051076735453641005
+        },
+        {
+          "value": "7",
+          "label": "Darkness - lighting unknown",
+          "count": 2755,
+          "freq": 0.014736245279587492
+        },
+        {
+          "value": "5",
+          "label": "Darkness - lights unlit",
+          "count": 1323,
+          "freq": 0.0070766070798164256
+        }
+      ]
+    },
+    {
+      "name": "weather_conditions",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Fine no high winds",
+          "count": 152391,
+          "freq": 0.8151256458808049
+        },
+        {
+          "value": "2",
+          "label": "Raining no high winds",
+          "count": 21253,
+          "freq": 0.11368037057244028
+        },
+        {
+          "value": "8",
+          "label": "Other",
+          "count": 4479,
+          "freq": 0.02395776501171411
+        },
+        {
+          "value": "9",
+          "label": "Unknown",
+          "count": 3577,
+          "freq": 0.01913304877135552
+        },
+        {
+          "value": "5",
+          "label": "Raining + high winds",
+          "count": 1928,
+          "freq": 0.010312697241032554
+        },
+        {
+          "value": "4",
+          "label": "Fine + high winds",
+          "count": 1920,
+          "freq": 0.010269905966173496
+        },
+        {
+          "value": "7",
+          "label": "Fog or mist",
+          "count": 722,
+          "freq": 0.0038619125560298254
+        },
+        {
+          "value": "3",
+          "label": "Snowing no high winds",
+          "count": 597,
+          "freq": 0.0031932988863570717
+        },
+        {
+          "value": "6",
+          "label": "Snowing + high winds",
+          "count": 84,
+          "freq": 0.0004493083860200905
+        }
+      ]
+    },
+    {
+      "name": "road_surface_conditions",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Dry",
+          "count": 136156,
+          "freq": 0.7282861024637076
+        },
+        {
+          "value": "2",
+          "label": "Wet or damp",
+          "count": 46805,
+          "freq": 0.2503557024722659
+        },
+        {
+          "value": "4",
+          "label": "Frost or ice",
+          "count": 2201,
+          "freq": 0.011772949495597847
+        },
+        {
+          "value": "-1",
+          "label": "Data missing or out of range",
+          "count": 711,
+          "freq": 0.0038030745530986234
+        },
+        {
+          "value": "9",
+          "label": "unknown (self reported)",
+          "count": 445,
+          "freq": 0.002380264664035003
+        },
+        {
+          "value": "3",
+          "label": "Snow",
+          "count": 387,
+          "freq": 0.0020700279213068454
+        },
+        {
+          "value": "5",
+          "label": "Flood over 3cm. deep",
+          "count": 249,
+          "freq": 0.0013318784299881255
+        }
+      ]
+    },
+    {
+      "name": "urban_or_rural_area",
+      "type": "category",
+      "default": "1",
+      "values": [
+        {
+          "value": "1",
+          "label": "Urban",
+          "count": 119399,
+          "freq": 0.638654428362057
+        },
+        {
+          "value": "2",
+          "label": "Rural",
+          "count": 67529,
+          "freq": 0.3612064999946511
+        }
+      ]
+    }
+  ],
+  "excluded_features": {
+    "vehicle_leaving_carriageway": "définit la cible",
+    "skidding_and_overturning, hit_object_in_carriageway, hit_object_off_carriageway, first_point_of_impact": "conséquences de l'accident (fuite de cible)"
+  },
+  "files": {
+    "model": "model.joblib",
+    "metrics": "metrics.csv",
+    "predictions": "predictions_test.csv",
+    "importance": "feature_importance.csv",
+    "figures": [
+      "1_comparaison_modeles.png",
+      "2_matrice_confusion.png",
+      "3_roc_precision_rappel.png",
+      "4_importance_variables.png"
+    ],
+    "sample": "echantillon_test.json"
+  },
+  "provenance": {
+    "notebook": "classification_vehicle.ipynb",
+    "generated_by": "build_supervised_notebooks.py (Claude, à la demande de l'équipe)",
+    "sklearn": "1.9.1",
+    "created_utc": "2026-12-21T13:37:19+00:00",
+    "seed": 42
+  },
+  "adapter": null,
+  "baseline_name": "Baseline (classe majoritaire)"
+}

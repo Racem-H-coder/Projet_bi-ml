@@ -1,0 +1,727 @@
+{
+  "meta": {
+    "genere_le": "2026-12-21T14:17:57+00:00",
+    "source": "ML_NEW/vehicle/notebook output/classification/predictions_test.csv",
+    "script": "pipelines/build_registry.py"
+  },
+  "id": "vehicle_classification",
+  "graine": 42,
+  "colonnes_entree": [
+    "age_of_driver",
+    "engine_capacity_cc",
+    "age_of_vehicle",
+    "speed_limit",
+    "number_of_vehicles",
+    "vehicle_type",
+    "towing_and_articulation",
+    "vehicle_manoeuvre",
+    "vehicle_location_restricted_lane",
+    "junction_location",
+    "vehicle_left_hand_drive",
+    "propulsion_code",
+    "sex_of_driver",
+    "journey_purpose_of_driver",
+    "hour",
+    "day_of_week",
+    "road_type",
+    "light_conditions",
+    "weather_conditions",
+    "road_surface_conditions",
+    "urban_or_rural_area"
+  ],
+  "colonnes_prediction": [
+    "y_pred",
+    "proba_0",
+    "proba_1"
+  ],
+  "lignes": [
+    {
+      "ligne": 20889,
+      "inputs": {
+        "age_of_driver": 49,
+        "engine_capacity_cc": 1995,
+        "age_of_vehicle": null,
+        "speed_limit": 40,
+        "number_of_vehicles": 1,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "19",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "0",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "hour": "19",
+        "day_of_week": "6",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "2",
+        "road_surface_conditions": "2",
+        "urban_or_rural_area": "2"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.09685567335832967,
+        "proba_1": 0.9031443266416703
+      },
+      "reel": 1,
+      "hors_fiche": [
+        "age_of_vehicle"
+      ]
+    },
+    {
+      "ligne": 26450,
+      "inputs": {
+        "age_of_driver": 53,
+        "engine_capacity_cc": 1000,
+        "age_of_vehicle": 3,
+        "speed_limit": 60,
+        "number_of_vehicles": 2,
+        "vehicle_type": "5",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "19",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "0",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "hour": "19",
+        "day_of_week": "5",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "2"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.29844840774198533,
+        "proba_1": 0.7015515922580147
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 24651,
+      "inputs": {
+        "age_of_driver": 38,
+        "engine_capacity_cc": 1997,
+        "age_of_vehicle": 18,
+        "speed_limit": 40,
+        "number_of_vehicles": 1,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "19",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "0",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "2",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "hour": "16",
+        "day_of_week": "5",
+        "road_type": "3",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 1,
+        "proba_0": 0.2522346915794854,
+        "proba_1": 0.7477653084205146
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 34252,
+      "inputs": {
+        "age_of_driver": null,
+        "engine_capacity_cc": null,
+        "age_of_vehicle": null,
+        "speed_limit": 30,
+        "number_of_vehicles": 1,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "19",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "1",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "-1",
+        "sex_of_driver": "3",
+        "journey_purpose_of_driver": "6",
+        "hour": "22",
+        "day_of_week": "7",
+        "road_type": "2",
+        "light_conditions": "4",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.8067439821041856,
+        "proba_1": 0.19325601789581437
+      },
+      "reel": 0,
+      "hors_fiche": [
+        "age_of_driver",
+        "engine_capacity_cc",
+        "age_of_vehicle"
+      ]
+    },
+    {
+      "ligne": 15727,
+      "inputs": {
+        "age_of_driver": 56,
+        "engine_capacity_cc": 1598,
+        "age_of_vehicle": 10,
+        "speed_limit": 40,
+        "number_of_vehicles": 2,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "4",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "0",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "2",
+        "sex_of_driver": "2",
+        "journey_purpose_of_driver": "2",
+        "hour": "19",
+        "day_of_week": "2",
+        "road_type": "6",
+        "light_conditions": "6",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "2"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.6675880930059108,
+        "proba_1": 0.33241190699408923
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 729,
+      "inputs": {
+        "age_of_driver": null,
+        "engine_capacity_cc": 1339,
+        "age_of_vehicle": null,
+        "speed_limit": 70,
+        "number_of_vehicles": 2,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "19",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "0",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "1",
+        "sex_of_driver": "2",
+        "journey_purpose_of_driver": "6",
+        "hour": "12",
+        "day_of_week": "6",
+        "road_type": "3",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "2"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.4109736954907399,
+        "proba_1": 0.5890263045092601
+      },
+      "reel": 0,
+      "hors_fiche": [
+        "age_of_driver",
+        "age_of_vehicle"
+      ]
+    },
+    {
+      "ligne": 7743,
+      "inputs": {
+        "age_of_driver": 22,
+        "engine_capacity_cc": 1995,
+        "age_of_vehicle": 5,
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "9",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "1",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "2",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "hour": "17",
+        "day_of_week": "5",
+        "road_type": "6",
+        "light_conditions": "4",
+        "weather_conditions": "1",
+        "road_surface_conditions": "2",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.7134885840062661,
+        "proba_1": 0.2865114159937339
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 1278,
+      "inputs": {
+        "age_of_driver": 34,
+        "engine_capacity_cc": 4500,
+        "age_of_vehicle": 6,
+        "speed_limit": 20,
+        "number_of_vehicles": 1,
+        "vehicle_type": "11",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "7",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "6",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "2",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "1",
+        "hour": "1",
+        "day_of_week": "1",
+        "road_type": "6",
+        "light_conditions": "4",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.7184692331526313,
+        "proba_1": 0.28153076684736866
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 3861,
+      "inputs": {
+        "age_of_driver": null,
+        "engine_capacity_cc": 1956,
+        "age_of_vehicle": 8,
+        "speed_limit": 20,
+        "number_of_vehicles": 2,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "19",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "1",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "2",
+        "sex_of_driver": "3",
+        "journey_purpose_of_driver": "6",
+        "hour": "18",
+        "day_of_week": "4",
+        "road_type": "6",
+        "light_conditions": "4",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.7413725456139079,
+        "proba_1": 0.25862745438609214
+      },
+      "reel": 0,
+      "hors_fiche": [
+        "age_of_driver"
+      ]
+    },
+    {
+      "ligne": 23102,
+      "inputs": {
+        "age_of_driver": null,
+        "engine_capacity_cc": null,
+        "age_of_vehicle": null,
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "vehicle_type": "19",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "11",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "4",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "-1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "hour": "21",
+        "day_of_week": "7",
+        "road_type": "1",
+        "light_conditions": "4",
+        "weather_conditions": "2",
+        "road_surface_conditions": "2",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.767906023503783,
+        "proba_1": 0.232093976496217
+      },
+      "reel": 0,
+      "hors_fiche": [
+        "age_of_driver",
+        "engine_capacity_cc",
+        "age_of_vehicle"
+      ]
+    },
+    {
+      "ligne": 37012,
+      "inputs": {
+        "age_of_driver": 56,
+        "engine_capacity_cc": null,
+        "age_of_vehicle": null,
+        "speed_limit": 40,
+        "number_of_vehicles": 2,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "9",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "5",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "-1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "hour": "21",
+        "day_of_week": "1",
+        "road_type": "6",
+        "light_conditions": "4",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.7388667633754189,
+        "proba_1": 0.26113323662458116
+      },
+      "reel": 0,
+      "hors_fiche": [
+        "engine_capacity_cc",
+        "age_of_vehicle"
+      ]
+    },
+    {
+      "ligne": 37608,
+      "inputs": {
+        "age_of_driver": 8,
+        "engine_capacity_cc": null,
+        "age_of_vehicle": null,
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "vehicle_type": "1",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "19",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "8",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "-1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "9",
+        "hour": "18",
+        "day_of_week": "1",
+        "road_type": "6",
+        "light_conditions": "4",
+        "weather_conditions": "2",
+        "road_surface_conditions": "2",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.9614812417670261,
+        "proba_1": 0.03851875823297388
+      },
+      "reel": 0,
+      "hors_fiche": [
+        "engine_capacity_cc",
+        "age_of_vehicle"
+      ]
+    },
+    {
+      "ligne": 34343,
+      "inputs": {
+        "age_of_driver": 66,
+        "engine_capacity_cc": 1596,
+        "age_of_vehicle": 8,
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "9",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "8",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "hour": "15",
+        "day_of_week": "1",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.6949669652079193,
+        "proba_1": 0.30503303479208066
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 32379,
+      "inputs": {
+        "age_of_driver": 29,
+        "engine_capacity_cc": 2179,
+        "age_of_vehicle": 14,
+        "speed_limit": 40,
+        "number_of_vehicles": 2,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "7",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "2",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "2",
+        "sex_of_driver": "2",
+        "journey_purpose_of_driver": "6",
+        "hour": "16",
+        "day_of_week": "6",
+        "road_type": "3",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.5489342536550297,
+        "proba_1": 0.4510657463449703
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 9097,
+      "inputs": {
+        "age_of_driver": 36,
+        "engine_capacity_cc": null,
+        "age_of_vehicle": null,
+        "speed_limit": 20,
+        "number_of_vehicles": 1,
+        "vehicle_type": "1",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "4",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "0",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "-1",
+        "sex_of_driver": "2",
+        "journey_purpose_of_driver": "6",
+        "hour": "10",
+        "day_of_week": "7",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "2",
+        "urban_or_rural_area": "2"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.46547127765395824,
+        "proba_1": 0.5345287223460418
+      },
+      "reel": 0,
+      "hors_fiche": [
+        "engine_capacity_cc",
+        "age_of_vehicle"
+      ]
+    },
+    {
+      "ligne": 23945,
+      "inputs": {
+        "age_of_driver": 35,
+        "engine_capacity_cc": 1339,
+        "age_of_vehicle": 7,
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "1",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "0",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "1",
+        "sex_of_driver": "2",
+        "journey_purpose_of_driver": "6",
+        "hour": "12",
+        "day_of_week": "5",
+        "road_type": "3",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.8813399351982316,
+        "proba_1": 0.1186600648017684
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 20033,
+      "inputs": {
+        "age_of_driver": 53,
+        "engine_capacity_cc": 1395,
+        "age_of_vehicle": 2,
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "19",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "0",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "hour": "9",
+        "day_of_week": "3",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "2",
+        "road_surface_conditions": "2",
+        "urban_or_rural_area": "2"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.5086557842319199,
+        "proba_1": 0.49134421576808
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 20945,
+      "inputs": {
+        "age_of_driver": 18,
+        "engine_capacity_cc": 999,
+        "age_of_vehicle": 10,
+        "speed_limit": 70,
+        "number_of_vehicles": 4,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "19",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "8",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "hour": "9",
+        "day_of_week": "2",
+        "road_type": "3",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "2"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.4536902641420766,
+        "proba_1": 0.5463097358579234
+      },
+      "reel": 0,
+      "hors_fiche": []
+    },
+    {
+      "ligne": 36254,
+      "inputs": {
+        "age_of_driver": null,
+        "engine_capacity_cc": null,
+        "age_of_vehicle": null,
+        "speed_limit": 30,
+        "number_of_vehicles": 1,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "19",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "0",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "-1",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "hour": "17",
+        "day_of_week": "2",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "1",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.757292496747784,
+        "proba_1": 0.24270750325221602
+      },
+      "reel": 0,
+      "hors_fiche": [
+        "age_of_driver",
+        "engine_capacity_cc",
+        "age_of_vehicle"
+      ]
+    },
+    {
+      "ligne": 35749,
+      "inputs": {
+        "age_of_driver": 59,
+        "engine_capacity_cc": 1997,
+        "age_of_vehicle": 16,
+        "speed_limit": 30,
+        "number_of_vehicles": 2,
+        "vehicle_type": "9",
+        "towing_and_articulation": "0",
+        "vehicle_manoeuvre": "9",
+        "vehicle_location_restricted_lane": "0",
+        "junction_location": "5",
+        "vehicle_left_hand_drive": "1",
+        "propulsion_code": "2",
+        "sex_of_driver": "1",
+        "journey_purpose_of_driver": "6",
+        "hour": "7",
+        "day_of_week": "2",
+        "road_type": "6",
+        "light_conditions": "1",
+        "weather_conditions": "1",
+        "road_surface_conditions": "2",
+        "urban_or_rural_area": "1"
+      },
+      "attendu": {
+        "y_pred": 0,
+        "proba_0": 0.7490500095520154,
+        "proba_1": 0.25094999044798455
+      },
+      "reel": 0,
+      "hors_fiche": []
+    }
+  ]
+}

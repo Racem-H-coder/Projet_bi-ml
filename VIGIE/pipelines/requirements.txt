@@ -1,0 +1,15 @@
+# Environnement commun pipelines + API + tests (un seul .venv à la racine)
+-r ../api/requirements.txt
+duckdb
+pbixray
+pyarrow
+matplotlib==3.11.2
+seaborn==0.13.2
+kneed==0.9.0
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0
+lightgbm
+xgboost
+pytest
+ruff

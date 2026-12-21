@@ -1,0 +1,26 @@
+# Chemins des sources (LECTURE SEULE) et des sorties du projet.
+# Chaque valeur peut être surchargée par une variable d'environnement du même nom en majuscules
+# (ex. DATA_DW, ML_ALL, ML_NEW, PBIX).
+sources:
+  data_dw: 'D:\ESPRIT\Projet Data werehouse\Data'
+  ml_all: 'D:\ESPRIT\Projet Data werehouse- ML\All'
+  ml_new: 'D:\ESPRIT\Projet Data werehouse- ML\new data'
+  pbix: 'C:\Users\medra\Desktop\TP_RappRoadSafety - Copie.pbix'
+
+# Sorties, relatives à la racine du projet
+outputs:
+  web_data: web/public/data
+  web_figures: web/public/figures
+  api_artifacts: api/artifacts
+  api_registry: api/registry
+  runs: pipelines/_runs
+  docs: docs
+
+# Paramètres des agrégations
+uk:
+  annee_min: 2019          # collisions >= cette année pour la carte 3D et les KPI
+  taille_cellule_km: 2     # augmentée automatiquement si uk_cells.json dépasse la limite
+  taille_max_mo: 8
+clusters:
+  points_max: 5000         # points PCA exportés par dataset et par algorithme
+  graine: 42
