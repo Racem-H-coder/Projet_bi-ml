@@ -80,6 +80,10 @@ scratch/
 # 7. ML et VIGIE (notebooks, site, API)
 # ------------------------------------------------------------------------------
 *.md
+# Documentation Markdown explicitement versionnee
+!README.md
+!PROJECT_HISTORY.md
+!ML/Supervised/README.md
 /VIGIE/docs/
 /ML/**/*.csv
 /ML/**/*.xlsx
