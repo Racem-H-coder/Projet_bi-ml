@@ -7,7 +7,7 @@ import { heure, nombre } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { groupeChamp, nomChamp, traduction, variables } from "./libelles";
 
-const HEURES = ["hour", "crash_hour"];
+const HEURES = ["hour", "crash_hour", "heure"];
 
 function egal(a: ValeurEntree, b: ValeurEntree) {
   return a === b || (typeof a === "number" && typeof b === "number" && Math.abs(a - b) < 1e-9);

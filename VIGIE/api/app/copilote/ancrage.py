@@ -44,7 +44,7 @@ def preuves(*sources: Any) -> set[float]:
             for v in x.values():
                 parcourir(v)
         elif isinstance(x, (list, tuple)):
-            valeurs.add(float(len(x)))  # « 4 groupes », « 12 modèles »
+            valeurs.add(float(len(x)))  # « 4 groupes », « 13 modèles »
             for v in x:
                 parcourir(v)
 

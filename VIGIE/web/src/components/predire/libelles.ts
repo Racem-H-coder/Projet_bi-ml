@@ -24,10 +24,15 @@ export function uniteCible(m: Pick<FicheModele, "target" | "dataset">): string |
   return m.target.unit ?? cibleFr(m)?.unite ?? null;
 }
 
-/** Décimales d'affichage d'une valeur de régression : comptages au centième, âges au dixième, trafic à l'unité. */
+/** Unité écrite en toutes lettres pour les phrases. */
+export function uniteLisible(m: Pick<FicheModele, "target" | "dataset">): string {
+  const u = uniteCible(m);
+  return u === "collisions/h" ? "collisions" : u === "véh/h" ? "véhicules" : (u ?? "");
+}
+
+/** Décimales d'affichage d'une valeur de régression : blessés au centième, le reste à l'unité. */
 export function decimalesCible(m: Pick<FicheModele, "target" | "dataset">): number {
-  if (m.target.count) return 2;
-  return uniteCible(m) === "véh/h" ? 0 : 1;
+  return m.target.count && uniteCible(m) !== "collisions/h" ? 2 : 0;
 }
 
 const PICTO_GROUPE: Record<GroupeVariable, NomPicto> = {
@@ -44,10 +49,10 @@ const PICTO_GROUPE: Record<GroupeVariable, NomPicto> = {
 
 /** Pictogramme du voyant d'une variable. */
 export function pictoChamp(champ: string): NomPicto {
-  if (/speed/.test(champ)) return "vitesse";
-  if (/light/.test(champ)) return "lumiere";
+  if (/speed|^vma$/.test(champ)) return "vitesse";
+  if (/light|^lum$/.test(champ)) return "lumiere";
   if (/junction|intersection|crossing|control/.test(champ)) return "jonction";
-  if (["number_of_vehicles", "num_units"].includes(champ)) return "vehicule";
+  if (["number_of_vehicles", "num_units", "nb_vehicules"].includes(champ)) return "vehicule";
   return PICTO_GROUPE[groupeChamp(champ)];
 }
 

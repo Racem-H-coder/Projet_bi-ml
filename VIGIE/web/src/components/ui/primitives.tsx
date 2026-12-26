@@ -199,7 +199,7 @@ export function PanneauOnglet({ className, ...props }: ComponentProps<typeof Tab
 type TeinteEtiquette = "neutre" | "ambre" | "cyan" | "rouge" | "vert" | "bleu";
 const etiquettes: Record<TeinteEtiquette, string> = {
   neutre: "border-bordure-forte text-texte-doux",
-  ambre: "border-accent/45 text-accent bg-accent/8",
+  ambre: "border-accent/45 text-accent-texte bg-accent/8",
   cyan: "border-ia/45 text-ia bg-ia/8",
   rouge: "border-danger/50 text-danger-texte bg-danger/8",
   vert: "border-positif/45 text-positif bg-positif/8",

@@ -54,7 +54,7 @@ export interface MetaLibelles extends MetaI18n {
   traductions: string;
   nb_variables: number;
   nb_valeurs: number;
-  /** Variables catégorielles réellement utilisées par les formulaires des 12 modèles. */
+  /** Variables catégorielles réellement utilisées par les formulaires des modèles. */
   variables_formulaires: string[];
   /** Variables catégorielles par identifiant de modèle (`collision_classification`…). */
   variables_par_modele: Record<string, string[]>;
@@ -83,7 +83,7 @@ export type GroupeVariable = (typeof GROUPES_VARIABLES)[number];
 export type UniteVariable = "mph" | "km/h" | "ans" | "cm³" | "°C" | "K" | "mm" | "%" | "véh/h" | "h" | "°";
 
 /** Unités des cibles de régression (comptages compris). */
-export type UniteCible = UniteVariable | "victimes" | "blessés";
+export type UniteCible = UniteVariable | "victimes" | "blessés" | "collisions/h";
 
 export interface VariableFr {
   /** Libellé court du champ de formulaire. */
@@ -101,7 +101,7 @@ export interface CibleFr {
   unite: UniteCible | null;
 }
 
-export type IdDataset = "collision" | "casualty" | "driver" | "vehicle" | "chicago" | "metro";
+export type IdDataset = "collision" | "casualty" | "driver" | "vehicle" | "chicago" | "metro" | "france";
 
 export type NomCible =
   | "severe_collision"
@@ -110,7 +110,8 @@ export type NomCible =
   | "is_leaving_carriageway"
   | "accident_avec_blesse"
   | "charge_trafic"
-  | "number_of_casualties"
+  | "collisions_par_heure"
+  | "usager_blesse"
   | "age_of_casualty"
   | "age_of_driver"
   | "age_of_vehicle"

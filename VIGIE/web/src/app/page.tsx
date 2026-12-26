@@ -2,22 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { Conversation, type EchangeEnregistre } from "@/components/accueil/Conversation";
 import { CourbeCollisions } from "@/components/accueil/CourbeCollisions";
-import { Equipe } from "@/components/accueil/Equipe";
-import { PortiqueChapitre } from "@/components/accueil/PortiqueChapitre";
-import { TableauModeles } from "@/components/accueil/TableauModeles";
 import { Trafic } from "@/components/accueil/Trafic";
 import { Section } from "@/components/layout/EnTetePage";
 import { ChevronButton } from "@/components/signaletique/ChevronButton";
+import { QuestionRapide } from "@/components/predire/QuestionRapide";
 import { KpiOdometer } from "@/components/ui/KpiOdometer";
-import { pagesPowerBi } from "@/config/powerbi";
-import { lireIndexClusters, lireKpis, lireModeles } from "@/lib/donnees";
+import { QUESTIONS, cheminModele } from "@/config/questions";
+import { lireKpis, lireModeles } from "@/lib/donnees";
 import { nombre, variation } from "@/lib/format";
 import echangeBrut from "../../public/data/copilote/echange_enregistre.json";
 
-const ALGOS = { kmeans: "K-Means", dbscan: "DBSCAN", gmm: "GMM" } as const;
+/** Trois autres questions fiables, sous l’essai rapide. */
+const vitrine = ["france_classification", "metro_regression", "chicago_classification"] as const;
 
 export default async function Accueil() {
-  const [k, m, c] = await Promise.all([lireKpis(), lireModeles(), lireIndexClusters()]);
+  const [k, m] = await Promise.all([lireKpis(), lireModeles()]);
   const an = k.derniere_annee;
   const precedente = k.annees[k.annees.findIndex((a) => a.annee === an.annee) - 1]?.annee;
   const mesures = [
@@ -35,7 +34,6 @@ export default async function Accueil() {
       donnees: e.donnees?.type === "prediction" ? { type: "prediction", probabilites: e.donnees.probabilites, seuil: e.donnees.seuil } : null,
     })),
   };
-  const details = { explorer: "Power BI · 3D · clusters", predire: `${nombre(m.modeles.length)} modèles`, copilote: "Agent · outils réels" };
 
   return (
     <>
@@ -56,18 +54,36 @@ export default async function Accueil() {
             </span>
           </h1>
           <p className="route-chapo">
-            Explorez les collisions déclarées au Royaume-Uni, à Chicago et sur l’I-94, puis mesurez comment leur contexte change les prédictions des modèles.
+            Quand et où les accidents arrivent, qui ils touchent, et combien en attendre à une heure donnée : posez la question, VIGIE répond à partir de
+            données publiques.
           </p>
           <div className="route-actions">
-            <ChevronButton href="/explorer">Explorer</ChevronButton>
-            <ChevronButton className="route-secondaire" href="/predire" variante="contour">
-              Prédire
+            <ChevronButton href="/predire">Poser une question</ChevronButton>
+            <ChevronButton className="route-secondaire" href="/explorer" variante="contour">
+              Voir les données
             </ChevronButton>
           </div>
         </div>
       </section>
 
-      <Section pk={1} libelle="Le constat" titre={`La route britannique en ${an.annee}`}>
+      <Section pk={1} teinte="cyan" libelle="Essayez" titre="Une question, une réponse">
+        <QuestionRapide />
+        <ul className="mt-6 grid gap-x-10 md:grid-cols-3">
+          {vitrine.map((id) => (
+            <li key={id}>
+              <Link className="sortie" href={cheminModele(id)}>
+                {QUESTIONS[id].question}
+                <span aria-hidden>↗</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link className="mt-6 inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href="/predire">
+          Voir les {nombre(m.modeles.length)} questions
+        </Link>
+      </Section>
+
+      <Section pk={2} libelle="Le constat" titre={`La route britannique en ${an.annee}`}>
         <div className="revele">
           <div className="kpi-bande">
             {mesures.map(([cle, libelle]) => {
@@ -87,61 +103,31 @@ export default async function Accueil() {
         </div>
       </Section>
 
-      <PortiqueChapitre actif="explorer" details={details} />
-
-      <Section pk={2} libelle="Explorer" titre="Un territoire, plusieurs lectures" teinte="bleu">
+      <Section pk={3} libelle="Explorer" titre="Voir où et quand" teinte="bleu">
         <div className="atlas-apercu revele">
           <Link className="atlas-image" href="/explorer/carte-uk">
             <Image src="/atlas-uk.webp" alt="Collisions géolocalisées en Grande-Bretagne, agrégées par cellule" fill sizes="(max-width: 700px) 100vw, 50vw" />
-            <strong>Carte du Royaume-Uni ↗</strong>
+            <strong>Carte du Royaume-Uni</strong>
           </Link>
           <div>
-            <h3>Le rapport Power BI</h3>
-            {pagesPowerBi
-              .filter((p) => p.disponible)
-              .map((p) => (
-                <Link className="sortie" key={p.slug} href={"/explorer/tableaux-de-bord/" + p.slug}>
-                  {p.titre}
-                  <span aria-hidden>↗</span>
-                </Link>
-              ))}
-            <div className="mt-5 flex gap-6">
-              <Link className="underline underline-offset-4" href="/explorer/chicago">
-                Chicago ↗
+            {(
+              [
+                ["/explorer/tableaux-de-bord", "Tableaux de bord Power BI"],
+                ["/explorer/chicago", "Carte de Chicago"],
+                ["/explorer/metro", "Trafic de l’autoroute I-94"],
+                ["/explorer/clusters", "Profils types d’accidents"],
+              ] as const
+            ).map(([href, libelle]) => (
+              <Link className="sortie" key={href} href={href}>
+                {libelle}
+                <span aria-hidden>↗</span>
               </Link>
-              <Link className="underline underline-offset-4" href="/explorer/metro">
-                Metro I-94 ↗
-              </Link>
-            </div>
+            ))}
           </div>
         </div>
       </Section>
 
-      <Section pk={3} libelle="Comprendre" titre="Les profils qui se dessinent" teinte="bleu">
-        <div className="editorial-grid revele">
-          {c.datasets.map((d) => (
-            <Link key={d.dataset} href={`/explorer/clusters/${d.dataset}?algo=${d.algo_retenu}`}>
-              <small>
-                {ALGOS[d.algo_retenu]} · {nombre(d.n_clusters)} groupes
-              </small>
-              <h3>{d.titre} ↗</h3>
-              <p>{d.profil_marquant?.resume_fr}</p>
-            </Link>
-          ))}
-        </div>
-      </Section>
-
-      <PortiqueChapitre actif="predire" details={details} />
-
-      <Section pk={4} teinte="cyan" libelle="Prédire" titre="Le tableau de bord des modèles">
-        <div className="revele">
-          <TableauModeles index={m} />
-        </div>
-      </Section>
-
-      <PortiqueChapitre actif="copilote" details={details} />
-
-      <Section pk={5} teinte="cyan" libelle="Copilote" titre="Interrogez les données">
+      <Section pk={4} teinte="cyan" libelle="Copilote" titre="Ou posez votre question">
         <div className="conversation-apercu revele">
           <Conversation echange={echange} />
           <div className="conversation-actions">
@@ -152,15 +138,6 @@ export default async function Accueil() {
               Ouvrir le copilote
             </ChevronButton>
           </div>
-        </div>
-      </Section>
-
-      <Section pk={6} libelle="L’équipe" titre="Derrière les données">
-        <div className="revele">
-          <Equipe />
-          <Link className="sortie" href="/methodologie">
-            Méthodologie, sources et licences <span aria-hidden>↗</span>
-          </Link>
         </div>
       </Section>
     </>

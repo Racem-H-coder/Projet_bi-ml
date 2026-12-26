@@ -1,4 +1,4 @@
-# Registre des 12 modèles supervisés — généré par pipelines/build_registry.py, ne pas modifier à la main.
+# Registre des modèles supervisés — généré par pipelines/build_registry.py puis pipelines/export_ateliers.py, ne pas modifier à la main.
 # `artifacts` est relatif au dossier api/ ; `adapter` renvoie à ADAPTERS dans api/app/adapters.py.
 models:
 - id: collision_classification
@@ -11,8 +11,8 @@ models:
   dataset: collision
   task: regression
   artifacts: artifacts/collision_regression
-  adapter: null
-  origin: nouvelle_generation
+  adapter: collision_regression
+  origin: atelier
 - id: casualty_classification
   dataset: casualty
   task: classification
@@ -73,3 +73,9 @@ models:
   artifacts: artifacts/metro_regression
   adapter: metro_regression
   origin: equipe
+- id: france_classification
+  dataset: france
+  task: classification
+  artifacts: artifacts/france_classification
+  adapter: france_classification
+  origin: atelier

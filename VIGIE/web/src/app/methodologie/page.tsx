@@ -122,8 +122,8 @@ export default async function Page() {
           <article className="border-t border-bordure pt-6">
             <h3 className="text-titre-3">Corrélation, pas causalité</h3>
             <p className="mt-3 text-texte-doux">
-              Les voyants de Prédire montrent la sensibilité locale d’un modèle à une variable. Ils ne prouvent pas qu’agir sur cette variable changerait le
-              risque réel.
+              Les pages Prédire montrent la sensibilité locale d’un modèle à une variable. Ils ne prouvent pas qu’agir sur cette variable changerait le risque
+              réel.
             </p>
           </article>
           <article className="border-t border-bordure pt-6">
@@ -137,7 +137,7 @@ export default async function Page() {
       </Section>
 
       <Section libelle="Sources" titre="Sources et licences">
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid gap-4 md:grid-cols-2">
           {sources.map((s) => (
             <li key={s.url} className="rounded-(--r-2) border border-bordure bg-fond-eleve p-5">
               <a className="font-titre text-lg underline decoration-bordure-forte underline-offset-4 hover:decoration-accent" href={s.url}>
@@ -148,6 +148,9 @@ export default async function Page() {
             </li>
           ))}
         </ul>
+        <Link className="mt-8 inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href="/equipe">
+          Voir l’équipe du projet
+        </Link>
       </Section>
     </>
   );

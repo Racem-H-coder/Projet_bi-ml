@@ -1,7 +1,7 @@
-"""Adaptateurs des deux modèles d'origine de l'équipe : entrées humaines → features du notebook.
+"""Adaptateurs : entrées humaines → features du notebook.
 
-Les dix modèles « nouvelle génération » prennent directement les colonnes de `model_card.inputs`.
-Les deux modèles ci-dessous ont été entraînés sur des colonnes dérivées (sin/cos, log1p, Min-Max,
+Les neuf modèles « nouvelle génération » prennent directement les colonnes de `model_card.inputs`.
+Les deux modèles d'origine de l'équipe et les deux modèles des ateliers ont été entraînés sur des colonnes dérivées (sin/cos, log1p, Min-Max,
 indicatrices) : l'adaptateur refait exactement le chemin du notebook, dans le même ordre d'opérations.
 
 Module pur : numpy et pandas uniquement, aucune lecture de fichier. Les constantes sont recopiées des
@@ -347,20 +347,146 @@ def adapter_metro_regression(entrees: pd.DataFrame) -> pd.DataFrame:
 
 
 # ======================================================================================================
+# Ateliers — collisions par heure (Royaume-Uni 2024) et blessé / indemne (France, BAAC 2023)
+# Sources : `Lab_regression_collisions.ipynb` et `Lab1_blesse_indemne.ipynb`. Les deux modèles sont exportés
+# par `pipelines/export_ateliers.py`, qui vérifie que les colonnes ci-dessous sont celles de l'entraînement.
+# ======================================================================================================
+
+HORAIRE_ENTREES: tuple[str, ...] = ("hour", "day_of_week", "month", "jour_ferie")
+HORAIRE_FEATURES: tuple[str, ...] = ("hour", "dow_eff", "month")
+
+
+def adapter_collision_regression(entrees: pd.DataFrame) -> pd.DataFrame:
+    """Jour DfT (1 = dimanche … 7 = samedi) → 0 = lundi … 6 = dimanche ; un jour férié compte comme un dimanche."""
+    _exiger_colonnes(entrees, HORAIRE_ENTREES, "collision_regression")
+    jour = (_nombre(entrees["day_of_week"]) - 2) % 7
+    x = pd.DataFrame(index=entrees.index)
+    x["hour"] = _nombre(entrees["hour"])
+    x["dow_eff"] = jour.mask(_nombre(entrees["jour_ferie"]) == 1, 6.0)
+    x["month"] = _nombre(entrees["month"])
+    return x[list(HORAIRE_FEATURES)]
+
+
+FRANCE_NOMBRES: tuple[str, ...] = ("age", "vma", "nb_vehicules")
+FRANCE_MODALITES: dict[str, tuple[str, ...]] = {
+    "equipement": ("Aucun", "Autre / non renseigné", "Casque", "Ceinture", "Dispositif enfant", "Non déterminable"),
+    "vehicule": (
+        "Autre",
+        "Bus / car / tram / train",
+        "Cyclo / scooter ≤ 50",
+        "Moto 50-125",
+        "Moto > 125",
+        "Poids lourd",
+        "Tracteur / engin",
+        "Trottinette (EDP)",
+        "Utilitaire",
+        "Voiture",
+        "Vélo",
+    ),
+    "vehicule_adverse": (
+        "Aucun (seul)",
+        "Autre",
+        "Bus / car / tram / train",
+        "Cyclo / scooter ≤ 50",
+        "Moto 50-125",
+        "Moto > 125",
+        "Poids lourd",
+        "Tracteur / engin",
+        "Trottinette (EDP)",
+        "Utilitaire",
+        "Voiture",
+        "Vélo",
+    ),
+    "catu": ("Conducteur", "Passager", "Piéton"),
+    "sexe": ("Femme", "Homme"),
+    "trajet": ("Autre", "Autre / non renseigné", "Courses", "Domicile-travail", "Domicile-école", "Loisirs", "Professionnel"),
+    "obs": (
+        "Arbre",
+        "Aucun",
+        "Autre / non renseigné",
+        "Autre obstacle",
+        "Fossé / talus",
+        "Glissière",
+        "Mur / pile de pont",
+        "Poteau / support",
+        "Sortie de route sans obstacle",
+        "Véhicule en stationnement",
+        "Îlot / bordure",
+    ),
+    "obsm": ("Animal", "Aucun", "Autre", "Autre / non renseigné", "Piéton", "Train / tram", "Véhicule"),
+    "choc": ("Arrière", "Aucun", "Autre / non renseigné", "Avant", "Chocs multiples (tonneaux)", "Côté"),
+    "catr": ("Autoroute", "Autre / non renseigné", "Communale", "Départementale", "Métropole urbaine", "Nationale"),
+    "agg": ("En agglomération", "Hors agglomération"),
+    "int": ("Autre / non renseigné", "Autre intersection", "Giratoire", "Hors intersection", "Intersection", "Passage à niveau", "Place"),
+    "lum": ("Autre / non renseigné", "Crépuscule / aube", "Nuit sans éclairage", "Nuit éclairée", "Nuit, éclairage éteint", "Plein jour"),
+    "atm": ("Autre / non renseigné", "Brouillard", "Couvert", "Neige / grêle", "Normale", "Pluie", "Vent fort", "Éblouissant"),
+    "col": (
+        "Autre / non renseigné",
+        "Autre collision",
+        "En chaîne (3+)",
+        "Frontale",
+        "Multiple (3+)",
+        "Par l'arrière",
+        "Par le côté",
+        "Sans collision",
+    ),
+    "surf": ("Autre / non renseigné", "Mouillée", "Neige / verglas", "Normale"),
+    "plan": ("Autre / non renseigné", "Rectiligne", "Virage", "Virage en S"),
+    "circ": ("Autre / non renseigné", "Chaussées séparées", "Double sens", "Sens unique", "Voies à affectation variable"),
+    "situ": (
+        "Accotement",
+        "Autre / non renseigné",
+        "Autre voie spéciale",
+        "Bande d'arrêt d'urgence",
+        "Chaussée",
+        "Piste cyclable",
+        "Trottoir",
+    ),
+}
+FRANCE_ENTREES: tuple[str, ...] = (*FRANCE_NOMBRES, "heure", *FRANCE_MODALITES)
+FRANCE_FEATURES: tuple[str, ...] = (
+    *FRANCE_NOMBRES,
+    "heure_sin",
+    "heure_cos",
+    *(f"{variable}_{modalite}" for variable, modalites in FRANCE_MODALITES.items() for modalite in modalites),
+)
+
+
+def adapter_france_classification(entrees: pd.DataFrame) -> pd.DataFrame:
+    """Entrées humaines → 127 colonnes : nombres, heure entière sur un cercle, indicatrices 0/1 par modalité."""
+    _exiger_colonnes(entrees, FRANCE_ENTREES, "france_classification")
+    colonnes: dict[str, pd.Series] = {nom: _nombre(entrees[nom]) for nom in FRANCE_NOMBRES}
+    angle = 2 * np.pi * _nombre(entrees["heure"]) / 24
+    colonnes["heure_sin"] = np.sin(angle)
+    colonnes["heure_cos"] = np.cos(angle)
+    for variable, modalites in FRANCE_MODALITES.items():
+        texte = entrees[variable].astype(str)
+        for modalite in modalites:
+            colonnes[f"{variable}_{modalite}"] = (texte == modalite).astype("int64")
+    return pd.DataFrame(colonnes, index=entrees.index)[list(FRANCE_FEATURES)]
+
+
+# ======================================================================================================
 # Table des adaptateurs (clé = champ `adapter` de model_card.json et de api/registry/models.yaml)
 # ======================================================================================================
 
 ADAPTERS: dict[str, Adaptateur] = {
     "chicago_classification": adapter_chicago_classification,
+    "collision_regression": adapter_collision_regression,
+    "france_classification": adapter_france_classification,
     "metro_regression": adapter_metro_regression,
 }
 
 # Colonnes attendues en entrée et produites en sortie, pour les contrôles de l'API et des tests.
 ENTREES: dict[str, tuple[str, ...]] = {
     "chicago_classification": CHICAGO_ENTREES,
+    "collision_regression": HORAIRE_ENTREES,
+    "france_classification": FRANCE_ENTREES,
     "metro_regression": METRO_ENTREES,
 }
 FEATURES: dict[str, tuple[str, ...]] = {
     "chicago_classification": CHICAGO_FEATURES,
+    "collision_regression": HORAIRE_FEATURES,
+    "france_classification": FRANCE_FEATURES,
     "metro_regression": METRO_FEATURES,
 }

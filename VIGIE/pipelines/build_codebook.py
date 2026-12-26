@@ -34,12 +34,12 @@ SCRIPT = "pipelines/build_codebook.py"
 DOSSIER_TRADUCTIONS = RACINE / "pipelines" / "traductions"
 DOSSIER_I18N = RACINE / "web" / "src" / "i18n"
 
-DATASETS = ("collision", "casualty", "driver", "vehicle", "chicago", "metro")
+DATASETS = ("collision", "casualty", "driver", "vehicle", "chicago", "metro", "france")
 TACHES = ("classification", "regression")
 
 GROUPES = ("Contexte", "Route", "Conditions", "Véhicule", "Conducteur", "Victime", "Temps", "Lieu", "Météo")
 UNITES = ("mph", "km/h", "ans", "cm³", "°C", "K", "mm", "%", "véh/h", "h", "°")
-UNITES_CIBLES = (*UNITES, "victimes", "blessés")
+UNITES_CIBLES = (*UNITES, "victimes", "blessés", "collisions/h")
 
 CIBLES_ATTENDUES = (
     "severe_collision",
@@ -48,7 +48,8 @@ CIBLES_ATTENDUES = (
     "is_leaving_carriageway",
     "accident_avec_blesse",
     "charge_trafic",
-    "number_of_casualties",
+    "collisions_par_heure",
+    "usager_blesse",
     "age_of_casualty",
     "age_of_driver",
     "age_of_vehicle",
@@ -397,7 +398,7 @@ def construire_variables(
         if v.get("groupe") not in GROUPES:
             erreurs.append(f"  - variable « {nom} » : groupe « {v.get('groupe')} » hors de {GROUPES}")
 
-    cibles_attendues = dict.fromkeys(CIBLES_ATTENDUES, "liste des 12 cibles")
+    cibles_attendues = dict.fromkeys(CIBLES_ATTENDUES, "liste des cibles")
     for identifiant, fiche in fiches.items():
         cibles_attendues.setdefault(fiche["target"]["name"], identifiant)
     for nom, origine in cibles_attendues.items():
@@ -509,7 +510,7 @@ def generer() -> dict[str, Any]:
             "script": SCRIPT,
             "description": (
                 "variables : libellé, aide, unité (ou null) et groupe de chaque variable d'entrée ; "
-                "cibles : libellés des 12 cibles ; datasets : noms français des 6 jeux de données."
+                "cibles : libellés des cibles ; datasets : noms français des jeux de données."
             ),
             "groupes": list(GROUPES),
             "unites": list(UNITES_CIBLES),

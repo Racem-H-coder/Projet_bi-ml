@@ -28,6 +28,7 @@ export function EnTetePage({
   chapo,
   pk,
   actions,
+  compact = false,
   className,
 }: {
   espace?: Espace | "neutre";
@@ -37,10 +38,18 @@ export function EnTetePage({
   /** Borne kilométrique facultative (numéro de section dans l'espace). */
   pk?: number | string;
   actions?: ReactNode;
+  /** Titre et marges réduits : la page mène à un outil, qui doit apparaître vite. */
+  compact?: boolean;
   className?: string;
 }) {
   return (
-    <header className={cn("conteneur pt-[calc(var(--hauteur-nav)+clamp(2rem,5vw,4.5rem))] pb-[clamp(2rem,4vw,3.5rem)]", className)}>
+    <header
+      className={cn(
+        "conteneur",
+        compact ? "pt-[calc(var(--hauteur-nav)+1.25rem)] pb-7" : "pt-[calc(var(--hauteur-nav)+clamp(1.5rem,4vw,3.5rem))] pb-[clamp(1.5rem,3vw,2.75rem)]",
+        className,
+      )}
+    >
       <nav aria-label="Fil d'Ariane">
         <ol
           className={cn(
@@ -66,11 +75,11 @@ export function EnTetePage({
         </ol>
       </nav>
 
-      <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <div className={cn("flex flex-col", compact ? "mt-5 gap-4" : "mt-8 gap-8 lg:flex-row lg:items-end lg:justify-between")}>
         <div className="max-w-[60rem]">
           {pk !== undefined ? <KmMarker numero={pk} className="mb-6" /> : null}
-          <h1 className="text-titre-1">{titre}</h1>
-          {chapo ? <p className="mt-6 max-w-[62ch] text-chapo text-texte-doux">{chapo}</p> : null}
+          <h1 className={compact ? "text-titre-2" : "text-titre-1"}>{titre}</h1>
+          {chapo ? <p className={cn("max-w-[62ch] text-texte-doux", compact ? "mt-3 text-[1rem]" : "mt-6 text-chapo")}>{chapo}</p> : null}
         </div>
         {actions ? <div className="flex shrink-0 flex-wrap items-center gap-3">{actions}</div> : null}
       </div>
@@ -99,9 +108,9 @@ export function Section({
   teinte?: "ambre" | "cyan" | "rouge" | "bleu";
 }) {
   return (
-    <section id={id} className={cn("conteneur py-[clamp(3rem,7vw,6.5rem)]", className)}>
+    <section id={id} className={cn("conteneur py-[clamp(2.25rem,5vw,4.75rem)]", className)}>
       {pk !== undefined || titre ? (
-        <div className="mb-[clamp(2rem,4vw,3.5rem)] max-w-[56rem]">
+        <div className="mb-[clamp(1.5rem,3vw,2.5rem)] max-w-[56rem]">
           {pk !== undefined ? <KmMarker numero={pk} libelle={libelle} teinte={teinte} className="mb-6" /> : null}
           {titre ? <h2 className="text-titre-2">{titre}</h2> : null}
           {chapo ? <p className="mt-5 max-w-[62ch] text-chapo text-texte-doux">{chapo}</p> : null}

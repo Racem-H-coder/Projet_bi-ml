@@ -59,7 +59,7 @@ export function CourbeCollisions({ serie }: { serie: { annee: number; collisions
         ))}
       </svg>
       <figcaption>
-        Collisions déclarées au Royaume-Uni, {serie[0].annee}–{serie[iDer].annee} · source DfT (STATS19), <code>kpis_uk.json</code>
+        Collisions déclarées au Royaume-Uni, {serie[0].annee}–{serie[iDer].annee} · source : Department for Transport
       </figcaption>
     </figure>
   );

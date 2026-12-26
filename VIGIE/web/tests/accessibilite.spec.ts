@@ -15,6 +15,8 @@ const PAGES = [
   "/predire",
   "/predire/collision/classification",
   "/predire/metro/regression",
+  "/predire/france/classification",
+  "/predire/collision/regression",
   "/copilote",
   "/methodologie",
   "/equipe",

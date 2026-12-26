@@ -1,4 +1,4 @@
-"""Tests du copilote : outils réels, contrat d'URL, 8 questions démo ancrées, boucle avec faux fournisseur, garde-fous."""
+"""Tests du copilote : outils réels, contrat d'URL, 9 questions démo ancrées, boucle avec faux fournisseur, garde-fous."""
 
 from __future__ import annotations
 
@@ -70,7 +70,7 @@ def test_definitions_completes():
 
 def test_list_models(req):
     r = executer("list_models", {}, req)
-    assert r["type"] == "catalogue" and r["nombre"] == 12 == len(registre.modeles)
+    assert r["type"] == "catalogue" and r["nombre"] == 13 == len(registre.modeles)
     assert {m["id"] for m in r["modeles"]} == set(registre.modeles)
     assert all(m["lien"] == f"/predire/{m['dataset']}/{m['tache']}" for m in r["modeles"])
 
@@ -187,12 +187,12 @@ def test_ancrage_unitaire():
     assert non_ancres("score 0,7", p) == ["0,7"]
 
 
-# ---------------------------------------------------------------- mode démo : 8 questions guidées
+# ---------------------------------------------------------------- mode démo : 9 questions guidées
 
 
 def test_huit_questions(client):
     s = client.get("/copilote/suggestions").json()
-    assert s["mode"] == "demo" and [q["id"] for q in s["questions"]] == list(GUIDES) and len(GUIDES) == 8
+    assert s["mode"] == "demo" and [q["id"] for q in s["questions"]] == list(GUIDES) and len(GUIDES) == 9
 
 
 @pytest.mark.parametrize("guide", list(GUIDES))
@@ -344,3 +344,11 @@ def test_journal_sans_contenu(client, monkeypatch, caplog):
     assert ev[-1][0] == "fin"
     journal = " ".join(r.getMessage() for r in caplog.records if r.name == "vigie.copilote")
     assert "req=" in journal and "Dupont" not in journal and "testclient" not in journal
+
+
+@pytest.mark.parametrize(("guide", "attendu"), [("neige", "relevés de trafic"), ("heure", "relevés de trafic"), ("horaire", "accidents déclarés")])
+def test_rappel_adapte_au_sujet(client, guide, attendu):
+    """Une réponse sur le trafic ne se termine pas par un rappel sur les accidents."""
+    ev = evenements(client.post("/copilote/chat", json={"guide": guide}))
+    texte = "".join(d["texte"] for t, d in ev if t == "texte")
+    assert "Rappel" in texte and attendu in texte.split("Rappel")[-1]

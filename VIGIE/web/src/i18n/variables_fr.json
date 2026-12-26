@@ -40,9 +40,10 @@
       "h",
       "°",
       "victimes",
-      "blessés"
+      "blessés",
+      "collisions/h"
     ],
-    "nb_variables": 96,
+    "nb_variables": 120,
     "entrees_par_modele": {
       "collision_classification": [
         "speed_limit",
@@ -65,24 +66,10 @@
         "trunk_road_flag"
       ],
       "collision_regression": [
-        "speed_limit",
-        "number_of_vehicles",
         "hour",
-        "month",
         "day_of_week",
-        "first_road_class",
-        "road_type",
-        "junction_detail",
-        "junction_control",
-        "second_road_class",
-        "pedestrian_crossing",
-        "light_conditions",
-        "weather_conditions",
-        "road_surface_conditions",
-        "special_conditions_at_site",
-        "carriageway_hazards",
-        "urban_or_rural_area",
-        "trunk_road_flag"
+        "month",
+        "jour_ferie"
       ],
       "casualty_classification": [
         "age_of_casualty",
@@ -263,6 +250,31 @@
         "snow_1h",
         "temp",
         "holiday"
+      ],
+      "france_classification": [
+        "age",
+        "vma",
+        "nb_vehicules",
+        "heure",
+        "equipement",
+        "vehicule",
+        "vehicule_adverse",
+        "catu",
+        "sexe",
+        "trajet",
+        "obs",
+        "obsm",
+        "choc",
+        "catr",
+        "agg",
+        "int",
+        "lum",
+        "atm",
+        "col",
+        "surf",
+        "plan",
+        "circ",
+        "situ"
       ]
     }
   },
@@ -842,6 +854,150 @@
       "aide": "Distance entre le lieu de la collision et le code postal de résidence de la victime, par tranches.",
       "unite": null,
       "groupe": "Victime"
+    },
+    "jour_ferie": {
+      "label": "Jour férié",
+      "aide": "Jour férié au Royaume-Uni (Noël, Pâques, bank holiday...). Le trafic y ressemble à celui d'un dimanche.",
+      "unite": null,
+      "groupe": "Temps"
+    },
+    "age": {
+      "label": "Âge",
+      "aide": "Âge de la personne au moment de l'accident.",
+      "unite": "ans",
+      "groupe": "Victime"
+    },
+    "vma": {
+      "label": "Vitesse maximale autorisée",
+      "aide": "Limitation de vitesse sur la route, en km/h.",
+      "unite": "km/h",
+      "groupe": "Route"
+    },
+    "nb_vehicules": {
+      "label": "Véhicules impliqués",
+      "aide": "Nombre de véhicules impliqués dans l'accident (4 = quatre ou plus).",
+      "unite": null,
+      "groupe": "Contexte"
+    },
+    "heure": {
+      "label": "Heure",
+      "aide": "Heure de l'accident, de 0 h (minuit) à 23 h.",
+      "unite": "h",
+      "groupe": "Temps"
+    },
+    "equipement": {
+      "label": "Équipement de sécurité",
+      "aide": "Équipement que portait la personne : ceinture, casque, siège enfant ou aucun.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "vehicule": {
+      "label": "Véhicule de la personne",
+      "aide": "Véhicule dans lequel ou sur lequel la personne se trouvait. Pour un piéton : le véhicule qui l'a heurté.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "vehicule_adverse": {
+      "label": "Autre véhicule",
+      "aide": "Le plus lourd des autres véhicules impliqués. « Aucun » si un seul véhicule est en cause.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "catu": {
+      "label": "Rôle de la personne",
+      "aide": "La personne conduisait, était passagère ou marchait.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "sexe": {
+      "label": "Sexe",
+      "aide": "Sexe de la personne.",
+      "unite": null,
+      "groupe": "Victime"
+    },
+    "trajet": {
+      "label": "Motif du trajet",
+      "aide": "Raison du déplacement.",
+      "unite": null,
+      "groupe": "Contexte"
+    },
+    "obs": {
+      "label": "Obstacle fixe heurté",
+      "aide": "Obstacle fixe heurté par le véhicule : arbre, glissière, mur...",
+      "unite": null,
+      "groupe": "Contexte"
+    },
+    "obsm": {
+      "label": "Obstacle mobile heurté",
+      "aide": "Ce que le véhicule a heurté en mouvement : véhicule, piéton, animal...",
+      "unite": null,
+      "groupe": "Contexte"
+    },
+    "choc": {
+      "label": "Point de choc",
+      "aide": "Partie du véhicule touchée en premier.",
+      "unite": null,
+      "groupe": "Véhicule"
+    },
+    "catr": {
+      "label": "Type de route",
+      "aide": "Catégorie administrative de la route.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "agg": {
+      "label": "Agglomération",
+      "aide": "L'accident a eu lieu en ville ou hors agglomération.",
+      "unite": null,
+      "groupe": "Lieu"
+    },
+    "int": {
+      "label": "Intersection",
+      "aide": "Présence et type d'intersection.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "lum": {
+      "label": "Luminosité",
+      "aide": "Lumière au moment de l'accident.",
+      "unite": null,
+      "groupe": "Conditions"
+    },
+    "atm": {
+      "label": "Météo",
+      "aide": "Conditions météo au moment de l'accident.",
+      "unite": null,
+      "groupe": "Météo"
+    },
+    "col": {
+      "label": "Type de choc",
+      "aide": "Façon dont les véhicules se sont heurtés.",
+      "unite": null,
+      "groupe": "Contexte"
+    },
+    "surf": {
+      "label": "État de la chaussée",
+      "aide": "Chaussée sèche, mouillée ou glissante.",
+      "unite": null,
+      "groupe": "Conditions"
+    },
+    "plan": {
+      "label": "Tracé de la route",
+      "aide": "Ligne droite ou virage.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "circ": {
+      "label": "Sens de circulation",
+      "aide": "Organisation des voies.",
+      "unite": null,
+      "groupe": "Route"
+    },
+    "situ": {
+      "label": "Endroit exact",
+      "aide": "Endroit de la voie où l'accident s'est produit.",
+      "unite": null,
+      "groupe": "Lieu"
     }
   },
   "cibles": {
@@ -875,11 +1031,6 @@
       "aide": "Niveau de trafic de l'heure, en trois classes : faible, moyenne ou forte.",
       "unite": null
     },
-    "number_of_casualties": {
-      "label": "Nombre de victimes",
-      "aide": "Nombre de personnes tuées ou blessées dans la collision.",
-      "unite": "victimes"
-    },
     "age_of_casualty": {
       "label": "Âge de la victime",
       "aide": "Âge estimé de la victime, en années, d'après le contexte de la collision.",
@@ -904,6 +1055,16 @@
       "label": "Volume de trafic",
       "aide": "Nombre de véhicules comptés en une heure sur l'autoroute I-94, entre Minneapolis et Saint Paul.",
       "unite": "véh/h"
+    },
+    "collisions_par_heure": {
+      "label": "Collisions par heure",
+      "aide": "Nombre de collisions corporelles attendues en une heure dans toute la Grande-Bretagne.",
+      "unite": "collisions/h"
+    },
+    "usager_blesse": {
+      "label": "Personne blessée",
+      "aide": "Probabilité que la personne impliquée soit blessée ou tuée, plutôt qu'indemne, dans un accident corporel.",
+      "unite": null
     }
   },
   "datasets": {
@@ -912,6 +1073,7 @@
     "driver": "Conducteurs (Royaume-Uni)",
     "vehicle": "Véhicules (Royaume-Uni)",
     "chicago": "Chicago 2024",
-    "metro": "Metro I-94 (Minneapolis–Saint Paul)"
+    "metro": "Metro I-94 (Minneapolis–Saint Paul)",
+    "france": "France 2023"
   }
 }

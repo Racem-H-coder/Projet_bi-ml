@@ -35,7 +35,7 @@ export function CopiloteFab() {
     <Dialog.Root open={ouvert} onOpenChange={setOuvert}>
       <Dialog.Trigger
         aria-label="Ouvrir le copilote"
-        className="group/fab fixed right-4 bottom-4 z-40 flex h-12 max-w-12 items-center gap-2.5 overflow-hidden rounded-full border border-ia/45 bg-fond-eleve/90 pr-4 pl-[0.9rem] text-ia shadow-[0_10px_30px_-12px_rgb(0_0_0/0.8)] backdrop-blur-md transition-[max-width,box-shadow] duration-500 ease-(--sortie-douce) hover:max-w-48 hover:shadow-lueur-cyan focus-visible:max-w-48 data-[state=open]:max-w-12 sm:right-6 sm:bottom-6"
+        className="group/fab fixed right-4 bottom-4 z-30 flex h-12 max-w-12 items-center gap-2.5 overflow-hidden rounded-full border border-ia/45 bg-fond-eleve/90 pr-4 pl-[0.9rem] text-ia shadow-[0_10px_30px_-12px_rgb(0_0_0/0.8)] backdrop-blur-md transition-[max-width,box-shadow] duration-500 ease-(--sortie-douce) hover:max-w-48 hover:shadow-lueur-cyan focus-visible:max-w-48 data-[state=open]:max-w-12 sm:right-6 sm:bottom-6"
       >
         <span className="relative grid shrink-0 place-items-center">
           <Antenne />

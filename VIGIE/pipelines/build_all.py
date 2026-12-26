@@ -12,7 +12,8 @@ import time
 ETAPES = [
     ("Audit des sources", "pipelines.audit_sources"),
     ("Dictionnaire DfT et libellés français", "pipelines.build_codebook"),
-    ("Registre des 12 modèles", "pipelines.build_registry"),
+    ("Registre des modèles", "pipelines.build_registry"),
+    ("Modèles des ateliers (variable ATELIERS)", "pipelines.export_ateliers"),
     ("Indicateurs UK", "pipelines.build_kpis"),
     ("Agrégations 3D", "pipelines.build_3d"),
     ("Exports de clustering", "pipelines.export_clusters"),

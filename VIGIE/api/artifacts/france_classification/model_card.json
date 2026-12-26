@@ -1,0 +1,1120 @@
+{
+  "id": "france_classification",
+  "dataset": "france",
+  "task": "classification",
+  "title": "Usager blessé ou indemne · France 2023",
+  "target": {
+    "name": "usager_blesse",
+    "definition": "La personne impliquée est-elle blessée (blessé léger, hospitalisé ou tué) ou indemne ? Le fichier BAAC ne contient que des accidents ayant fait au moins un blessé : la probabilité vaut pour ces accidents, pas pour tout accrochage.",
+    "classes": {
+      "0": "Indemne",
+      "1": "Blessé"
+    },
+    "count": false
+  },
+  "champion": "XGBoost",
+  "selection_metric": "ROC-AUC",
+  "decision_threshold": 0.5,
+  "metrics_test": {
+    "PR-AUC": 0.9356065666335343,
+    "ROC-AUC": 0.9152577201859499,
+    "Accuracy": 0.8326657953539357,
+    "Balanced accuracy": 0.8207883042174368,
+    "Precision (classe 1)": 0.8366326599554084,
+    "Recall (classe 1)": 0.8886895363858188,
+    "F1 (classe 1)": 0.8618757612667479
+  },
+  "baseline_test": {
+    "PR-AUC": 0.58746152873224,
+    "ROC-AUC": 0.5,
+    "Accuracy": 0.58746152873224,
+    "Balanced accuracy": 0.5,
+    "Precision (classe 1)": 0.58746152873224,
+    "Recall (classe 1)": 1.0,
+    "F1 (classe 1)": 0.7401269487159058
+  },
+  "sizes": {
+    "train": 95135,
+    "validation": null,
+    "test": 23719
+  },
+  "inputs": [
+    {
+      "name": "age",
+      "type": "number",
+      "min": 4.0,
+      "max": 86.0,
+      "abs_min": 0.0,
+      "abs_max": 90.0,
+      "default": 35.0,
+      "integer": true,
+      "unit": "ans",
+      "note": "Âge plafonné à 90 ans."
+    },
+    {
+      "name": "vma",
+      "type": "number",
+      "min": 30.0,
+      "max": 130.0,
+      "abs_min": 10.0,
+      "abs_max": 130.0,
+      "default": 50.0,
+      "integer": true,
+      "unit": "km/h"
+    },
+    {
+      "name": "nb_vehicules",
+      "type": "number",
+      "min": 1.0,
+      "max": 4.0,
+      "abs_min": 1.0,
+      "abs_max": 4.0,
+      "default": 2.0,
+      "integer": true,
+      "note": "4 = quatre véhicules ou plus."
+    },
+    {
+      "name": "heure",
+      "type": "category",
+      "default": "17",
+      "values": [
+        {
+          "value": "17",
+          "label": null,
+          "count": 8176,
+          "freq": 0.08594103116623746
+        },
+        {
+          "value": "18",
+          "label": null,
+          "count": 8129,
+          "freq": 0.08544699637357439
+        },
+        {
+          "value": "16",
+          "label": null,
+          "count": 6868,
+          "freq": 0.07219214800021023
+        },
+        {
+          "value": "19",
+          "label": null,
+          "count": 5979,
+          "freq": 0.06284753245388133
+        },
+        {
+          "value": "8",
+          "label": null,
+          "count": 5790,
+          "freq": 0.060860881904661795
+        },
+        {
+          "value": "15",
+          "label": null,
+          "count": 5667,
+          "freq": 0.05956798234088401
+        },
+        {
+          "value": "14",
+          "label": null,
+          "count": 5130,
+          "freq": 0.05392337205024439
+        },
+        {
+          "value": "12",
+          "label": null,
+          "count": 4948,
+          "freq": 0.052010301150995954
+        },
+        {
+          "value": "9",
+          "label": null,
+          "count": 4648,
+          "freq": 0.048856887580806224
+        },
+        {
+          "value": "13",
+          "label": null,
+          "count": 4633,
+          "freq": 0.048699216902296734
+        },
+        {
+          "value": "11",
+          "label": null,
+          "count": 4603,
+          "freq": 0.04838387554527776
+        },
+        {
+          "value": "7",
+          "label": null,
+          "count": 4435,
+          "freq": 0.046617963945971515
+        },
+        {
+          "value": "20",
+          "label": null,
+          "count": 4377,
+          "freq": 0.04600830398906817
+        },
+        {
+          "value": "10",
+          "label": null,
+          "count": 4109,
+          "freq": 0.043191254533032006
+        },
+        {
+          "value": "21",
+          "label": null,
+          "count": 2866,
+          "freq": 0.030125610973879224
+        },
+        {
+          "value": "22",
+          "label": null,
+          "count": 2785,
+          "freq": 0.029274189309927996
+        },
+        {
+          "value": "6",
+          "label": null,
+          "count": 2103,
+          "freq": 0.02210542912703001
+        },
+        {
+          "value": "23",
+          "label": null,
+          "count": 2079,
+          "freq": 0.021853156041414832
+        },
+        {
+          "value": "0",
+          "label": null,
+          "count": 1688,
+          "freq": 0.01774320702160088
+        },
+        {
+          "value": "1",
+          "label": null,
+          "count": 1540,
+          "freq": 0.016187522993640617
+        },
+        {
+          "value": "5",
+          "label": null,
+          "count": 1305,
+          "freq": 0.013717349030325328
+        },
+        {
+          "value": "2",
+          "label": null,
+          "count": 1173,
+          "freq": 0.012329847059441845
+        },
+        {
+          "value": "3",
+          "label": null,
+          "count": 1080,
+          "freq": 0.011352288852683029
+        },
+        {
+          "value": "4",
+          "label": null,
+          "count": 1024,
+          "freq": 0.010763651652914279
+        }
+      ]
+    },
+    {
+      "name": "equipement",
+      "type": "category",
+      "default": "Ceinture",
+      "values": [
+        {
+          "value": "Ceinture",
+          "label": null,
+          "count": 56870,
+          "freq": 0.5977820991222998
+        },
+        {
+          "value": "Casque",
+          "label": null,
+          "count": 17059,
+          "freq": 0.17931360697955537
+        },
+        {
+          "value": "Non déterminable",
+          "label": null,
+          "count": 11523,
+          "freq": 0.12112261523098754
+        },
+        {
+          "value": "Aucun",
+          "label": null,
+          "count": 8848,
+          "freq": 0.09300467756346245
+        },
+        {
+          "value": "Dispositif enfant",
+          "label": null,
+          "count": 528,
+          "freq": 0.005550007883533926
+        },
+        {
+          "value": "Autre / non renseigné",
+          "label": null,
+          "count": 307,
+          "freq": 0.003226993220160824
+        }
+      ]
+    },
+    {
+      "name": "vehicule",
+      "type": "category",
+      "default": "Voiture",
+      "values": [
+        {
+          "value": "Voiture",
+          "label": null,
+          "count": 60431,
+          "freq": 0.635213118200452
+        },
+        {
+          "value": "Moto > 125",
+          "label": null,
+          "count": 8323,
+          "freq": 0.08748620381563042
+        },
+        {
+          "value": "Utilitaire",
+          "label": null,
+          "count": 6735,
+          "freq": 0.07079413465075944
+        },
+        {
+          "value": "Cyclo / scooter ≤ 50",
+          "label": null,
+          "count": 4968,
+          "freq": 0.05222052872234194
+        },
+        {
+          "value": "Vélo",
+          "label": null,
+          "count": 4656,
+          "freq": 0.04894097860934461
+        },
+        {
+          "value": "Moto 50-125",
+          "label": null,
+          "count": 3132,
+          "freq": 0.032921637672780786
+        },
+        {
+          "value": "Trottinette (EDP)",
+          "label": null,
+          "count": 2230,
+          "freq": 0.023440374205076997
+        },
+        {
+          "value": "Poids lourd",
+          "label": null,
+          "count": 2226,
+          "freq": 0.0233983286908078
+        },
+        {
+          "value": "Bus / car / tram / train",
+          "label": null,
+          "count": 1648,
+          "freq": 0.01732275187890892
+        },
+        {
+          "value": "Autre",
+          "label": null,
+          "count": 526,
+          "freq": 0.005528985126399327
+        },
+        {
+          "value": "Tracteur / engin",
+          "label": null,
+          "count": 260,
+          "freq": 0.0027329584274977665
+        }
+      ]
+    },
+    {
+      "name": "vehicule_adverse",
+      "type": "category",
+      "default": "Voiture",
+      "values": [
+        {
+          "value": "Voiture",
+          "label": null,
+          "count": 41335,
+          "freq": 0.4344878330793083
+        },
+        {
+          "value": "Aucun (seul)",
+          "label": null,
+          "count": 26581,
+          "freq": 0.2794029536973774
+        },
+        {
+          "value": "Utilitaire",
+          "label": null,
+          "count": 6555,
+          "freq": 0.06890208650864561
+        },
+        {
+          "value": "Moto > 125",
+          "label": null,
+          "count": 5586,
+          "freq": 0.05871656067693278
+        },
+        {
+          "value": "Vélo",
+          "label": null,
+          "count": 3674,
+          "freq": 0.0386188048562569
+        },
+        {
+          "value": "Cyclo / scooter ≤ 50",
+          "label": null,
+          "count": 3269,
+          "freq": 0.034361696536500765
+        },
+        {
+          "value": "Poids lourd",
+          "label": null,
+          "count": 3017,
+          "freq": 0.031712829137541386
+        },
+        {
+          "value": "Moto 50-125",
+          "label": null,
+          "count": 2158,
+          "freq": 0.02268355494823146
+        },
+        {
+          "value": "Trottinette (EDP)",
+          "label": null,
+          "count": 1535,
+          "freq": 0.01613496610080412
+        },
+        {
+          "value": "Bus / car / tram / train",
+          "label": null,
+          "count": 764,
+          "freq": 0.008030693225416514
+        },
+        {
+          "value": "Autre",
+          "label": null,
+          "count": 416,
+          "freq": 0.0043727334839964264
+        },
+        {
+          "value": "Tracteur / engin",
+          "label": null,
+          "count": 245,
+          "freq": 0.0025752877489882797
+        }
+      ]
+    },
+    {
+      "name": "catu",
+      "type": "category",
+      "default": "Conducteur",
+      "values": [
+        {
+          "value": "Conducteur",
+          "label": null,
+          "count": 70228,
+          "freq": 0.7381930940242812
+        },
+        {
+          "value": "Passager",
+          "label": null,
+          "count": 17842,
+          "freq": 0.18754401639775056
+        },
+        {
+          "value": "Piéton",
+          "label": null,
+          "count": 7065,
+          "freq": 0.07426288957796814
+        }
+      ]
+    },
+    {
+      "name": "sexe",
+      "type": "category",
+      "default": "Homme",
+      "values": [
+        {
+          "value": "Homme",
+          "label": null,
+          "count": 64722,
+          "freq": 0.6803174436327324
+        },
+        {
+          "value": "Femme",
+          "label": null,
+          "count": 30413,
+          "freq": 0.31968255636726756
+        }
+      ]
+    },
+    {
+      "name": "trajet",
+      "type": "category",
+      "default": "Loisirs",
+      "values": [
+        {
+          "value": "Loisirs",
+          "label": null,
+          "count": 35580,
+          "freq": 0.373994849424502
+        },
+        {
+          "value": "Autre / non renseigné",
+          "label": null,
+          "count": 25757,
+          "freq": 0.27074157775792296
+        },
+        {
+          "value": "Domicile-travail",
+          "label": null,
+          "count": 12835,
+          "freq": 0.13491354391128396
+        },
+        {
+          "value": "Professionnel",
+          "label": null,
+          "count": 8498,
+          "freq": 0.08932569506490776
+        },
+        {
+          "value": "Autre",
+          "label": null,
+          "count": 7401,
+          "freq": 0.07779471277658065
+        },
+        {
+          "value": "Courses",
+          "label": null,
+          "count": 2711,
+          "freq": 0.028496347295947865
+        },
+        {
+          "value": "Domicile-école",
+          "label": null,
+          "count": 2353,
+          "freq": 0.024733273768854785
+        }
+      ]
+    },
+    {
+      "name": "obs",
+      "type": "category",
+      "default": "Aucun",
+      "values": [
+        {
+          "value": "Aucun",
+          "label": null,
+          "count": 79184,
+          "freq": 0.8323330004730121
+        },
+        {
+          "value": "Glissière",
+          "label": null,
+          "count": 3283,
+          "freq": 0.03450885583644295
+        },
+        {
+          "value": "Véhicule en stationnement",
+          "label": null,
+          "count": 2207,
+          "freq": 0.023198612498029115
+        },
+        {
+          "value": "Fossé / talus",
+          "label": null,
+          "count": 2169,
+          "freq": 0.02279918011247175
+        },
+        {
+          "value": "Poteau / support",
+          "label": null,
+          "count": 2101,
+          "freq": 0.02208440636989541
+        },
+        {
+          "value": "Arbre",
+          "label": null,
+          "count": 1821,
+          "freq": 0.019141220371051662
+        },
+        {
+          "value": "Mur / pile de pont",
+          "label": null,
+          "count": 1529,
+          "freq": 0.016071897829400324
+        },
+        {
+          "value": "Autre obstacle",
+          "label": null,
+          "count": 1276,
+          "freq": 0.013412519051873652
+        },
+        {
+          "value": "Îlot / bordure",
+          "label": null,
+          "count": 1005,
+          "freq": 0.010563935460135596
+        },
+        {
+          "value": "Sortie de route sans obstacle",
+          "label": null,
+          "count": 513,
+          "freq": 0.005392337205024439
+        },
+        {
+          "value": "Autre / non renseigné",
+          "label": null,
+          "count": 47,
+          "freq": 0.0004940347926630578
+        }
+      ]
+    },
+    {
+      "name": "obsm",
+      "type": "category",
+      "default": "Véhicule",
+      "values": [
+        {
+          "value": "Véhicule",
+          "label": null,
+          "count": 61676,
+          "freq": 0.6482997845167394
+        },
+        {
+          "value": "Aucun",
+          "label": null,
+          "count": 18821,
+          "freq": 0.1978346560151364
+        },
+        {
+          "value": "Piéton",
+          "label": null,
+          "count": 12945,
+          "freq": 0.13606979555368687
+        },
+        {
+          "value": "Autre",
+          "label": null,
+          "count": 1356,
+          "freq": 0.014253429337257581
+        },
+        {
+          "value": "Animal",
+          "label": null,
+          "count": 213,
+          "freq": 0.0022389236348347085
+        },
+        {
+          "value": "Train / tram",
+          "label": null,
+          "count": 88,
+          "freq": 0.0009250013139223209
+        },
+        {
+          "value": "Autre / non renseigné",
+          "label": null,
+          "count": 36,
+          "freq": 0.00037840962842276767
+        }
+      ]
+    },
+    {
+      "name": "choc",
+      "type": "category",
+      "default": "Avant",
+      "values": [
+        {
+          "value": "Avant",
+          "label": null,
+          "count": 61605,
+          "freq": 0.6475534766384612
+        },
+        {
+          "value": "Arrière",
+          "label": null,
+          "count": 15227,
+          "freq": 0.16005676144426342
+        },
+        {
+          "value": "Côté",
+          "label": null,
+          "count": 11640,
+          "freq": 0.12235244652336154
+        },
+        {
+          "value": "Aucun",
+          "label": null,
+          "count": 5096,
+          "freq": 0.05356598517895622
+        },
+        {
+          "value": "Chocs multiples (tonneaux)",
+          "label": null,
+          "count": 1515,
+          "freq": 0.015924738529458138
+        },
+        {
+          "value": "Autre / non renseigné",
+          "label": null,
+          "count": 52,
+          "freq": 0.0005465916854995533
+        }
+      ]
+    },
+    {
+      "name": "catr",
+      "type": "category",
+      "default": "Communale",
+      "values": [
+        {
+          "value": "Communale",
+          "label": null,
+          "count": 37060,
+          "freq": 0.3895516897041047
+        },
+        {
+          "value": "Départementale",
+          "label": null,
+          "count": 36324,
+          "freq": 0.3818153150785726
+        },
+        {
+          "value": "Autoroute",
+          "label": null,
+          "count": 11131,
+          "freq": 0.1170021548326063
+        },
+        {
+          "value": "Nationale",
+          "label": null,
+          "count": 7081,
+          "freq": 0.07443107163504493
+        },
+        {
+          "value": "Métropole urbaine",
+          "label": null,
+          "count": 2668,
+          "freq": 0.028044358017554002
+        },
+        {
+          "value": "Autre / non renseigné",
+          "label": null,
+          "count": 871,
+          "freq": 0.009155410732117517
+        }
+      ]
+    },
+    {
+      "name": "agg",
+      "type": "category",
+      "default": "En agglomération",
+      "values": [
+        {
+          "value": "En agglomération",
+          "label": null,
+          "count": 56523,
+          "freq": 0.594134650759447
+        },
+        {
+          "value": "Hors agglomération",
+          "label": null,
+          "count": 38612,
+          "freq": 0.4058653492405529
+        }
+      ]
+    },
+    {
+      "name": "int",
+      "type": "category",
+      "default": "Hors intersection",
+      "values": [
+        {
+          "value": "Hors intersection",
+          "label": null,
+          "count": 60931,
+          "freq": 0.6404688074841015
+        },
+        {
+          "value": "Intersection",
+          "label": null,
+          "count": 25133,
+          "freq": 0.2641824775319283
+        },
+        {
+          "value": "Autre intersection",
+          "label": null,
+          "count": 4354,
+          "freq": 0.04576654228202029
+        },
+        {
+          "value": "Giratoire",
+          "label": null,
+          "count": 3867,
+          "freq": 0.04064750091974562
+        },
+        {
+          "value": "Place",
+          "label": null,
+          "count": 607,
+          "freq": 0.006380406790350555
+        },
+        {
+          "value": "Passage à niveau",
+          "label": null,
+          "count": 237,
+          "freq": 0.002491196720449887
+        },
+        {
+          "value": "Autre / non renseigné",
+          "label": null,
+          "count": 6,
+          "freq": 6.306827140379461e-05
+        }
+      ]
+    },
+    {
+      "name": "lum",
+      "type": "category",
+      "default": "Plein jour",
+      "values": [
+        {
+          "value": "Plein jour",
+          "label": null,
+          "count": 62867,
+          "freq": 0.6608188363903926
+        },
+        {
+          "value": "Nuit éclairée",
+          "label": null,
+          "count": 14305,
+          "freq": 0.15036527040521364
+        },
+        {
+          "value": "Nuit sans éclairage",
+          "label": null,
+          "count": 10636,
+          "freq": 0.11179902244179324
+        },
+        {
+          "value": "Crépuscule / aube",
+          "label": null,
+          "count": 6264,
+          "freq": 0.06584327534556157
+        },
+        {
+          "value": "Nuit, éclairage éteint",
+          "label": null,
+          "count": 1062,
+          "freq": 0.011163084038471646
+        },
+        {
+          "value": "Autre / non renseigné",
+          "label": null,
+          "count": 1,
+          "freq": 1.05113785672991e-05
+        }
+      ]
+    },
+    {
+      "name": "atm",
+      "type": "category",
+      "default": "Normale",
+      "values": [
+        {
+          "value": "Normale",
+          "label": null,
+          "count": 74295,
+          "freq": 0.7809428706574867
+        },
+        {
+          "value": "Pluie",
+          "label": null,
+          "count": 14033,
+          "freq": 0.1475061754349083
+        },
+        {
+          "value": "Couvert",
+          "label": null,
+          "count": 3825,
+          "freq": 0.04020602301991906
+        },
+        {
+          "value": "Éblouissant",
+          "label": null,
+          "count": 1695,
+          "freq": 0.017816786671571976
+        },
+        {
+          "value": "Brouillard",
+          "label": null,
+          "count": 378,
+          "freq": 0.00397330109843906
+        },
+        {
+          "value": "Autre / non renseigné",
+          "label": null,
+          "count": 346,
+          "freq": 0.003636936984285489
+        },
+        {
+          "value": "Vent fort",
+          "label": null,
+          "count": 308,
+          "freq": 0.003237504598728123
+        },
+        {
+          "value": "Neige / grêle",
+          "label": null,
+          "count": 255,
+          "freq": 0.0026804015346612708
+        }
+      ]
+    },
+    {
+      "name": "col",
+      "type": "category",
+      "default": "Par le côté",
+      "values": [
+        {
+          "value": "Par le côté",
+          "label": null,
+          "count": 29666,
+          "freq": 0.31183055657749514
+        },
+        {
+          "value": "Autre collision",
+          "label": null,
+          "count": 23211,
+          "freq": 0.24397960792557943
+        },
+        {
+          "value": "Par l'arrière",
+          "label": null,
+          "count": 13876,
+          "freq": 0.14585588899984234
+        },
+        {
+          "value": "Frontale",
+          "label": null,
+          "count": 11516,
+          "freq": 0.12104903558101646
+        },
+        {
+          "value": "En chaîne (3+)",
+          "label": null,
+          "count": 6058,
+          "freq": 0.06367793136069795
+        },
+        {
+          "value": "Sans collision",
+          "label": null,
+          "count": 5570,
+          "freq": 0.05854837861985599
+        },
+        {
+          "value": "Multiple (3+)",
+          "label": null,
+          "count": 5213,
+          "freq": 0.054795816471330215
+        },
+        {
+          "value": "Autre / non renseigné",
+          "label": null,
+          "count": 25,
+          "freq": 0.0002627844641824775
+        }
+      ]
+    },
+    {
+      "name": "surf",
+      "type": "category",
+      "default": "Normale",
+      "values": [
+        {
+          "value": "Normale",
+          "label": null,
+          "count": 75264,
+          "freq": 0.7911283964891995
+        },
+        {
+          "value": "Mouillée",
+          "label": null,
+          "count": 19025,
+          "freq": 0.1999789772428654
+        },
+        {
+          "value": "Autre / non renseigné",
+          "label": null,
+          "count": 522,
+          "freq": 0.005486939612130131
+        },
+        {
+          "value": "Neige / verglas",
+          "label": null,
+          "count": 324,
+          "freq": 0.003405686655804909
+        }
+      ]
+    },
+    {
+      "name": "plan",
+      "type": "category",
+      "default": "Rectiligne",
+      "values": [
+        {
+          "value": "Rectiligne",
+          "label": null,
+          "count": 77833,
+          "freq": 0.8181321280285909
+        },
+        {
+          "value": "Virage",
+          "label": null,
+          "count": 16119,
+          "freq": 0.16943291112629422
+        },
+        {
+          "value": "Virage en S",
+          "label": null,
+          "count": 1176,
+          "freq": 0.012361381195143743
+        },
+        {
+          "value": "Autre / non renseigné",
+          "label": null,
+          "count": 7,
+          "freq": 7.35796499710937e-05
+        }
+      ]
+    },
+    {
+      "name": "circ",
+      "type": "category",
+      "default": "Double sens",
+      "values": [
+        {
+          "value": "Double sens",
+          "label": null,
+          "count": 56858,
+          "freq": 0.5976559625794923
+        },
+        {
+          "value": "Sens unique",
+          "label": null,
+          "count": 17283,
+          "freq": 0.18166815577863038
+        },
+        {
+          "value": "Chaussées séparées",
+          "label": null,
+          "count": 14278,
+          "freq": 0.15008146318389656
+        },
+        {
+          "value": "Autre / non renseigné",
+          "label": null,
+          "count": 6203,
+          "freq": 0.06520208125295633
+        },
+        {
+          "value": "Voies à affectation variable",
+          "label": null,
+          "count": 513,
+          "freq": 0.005392337205024439
+        }
+      ]
+    },
+    {
+      "name": "situ",
+      "type": "category",
+      "default": "Chaussée",
+      "values": [
+        {
+          "value": "Chaussée",
+          "label": null,
+          "count": 81723,
+          "freq": 0.8590213906553844
+        },
+        {
+          "value": "Accotement",
+          "label": null,
+          "count": 5117,
+          "freq": 0.0537867241288695
+        },
+        {
+          "value": "Autre / non renseigné",
+          "label": null,
+          "count": 2929,
+          "freq": 0.03078782782361907
+        },
+        {
+          "value": "Piste cyclable",
+          "label": null,
+          "count": 1982,
+          "freq": 0.02083355232038682
+        },
+        {
+          "value": "Trottoir",
+          "label": null,
+          "count": 1730,
+          "freq": 0.018184684921427444
+        },
+        {
+          "value": "Autre voie spéciale",
+          "label": null,
+          "count": 1077,
+          "freq": 0.011320754716981131
+        },
+        {
+          "value": "Bande d'arrêt d'urgence",
+          "label": null,
+          "count": 577,
+          "freq": 0.006065065433331581
+        }
+      ]
+    }
+  ],
+  "excluded_features": {
+    "département": "la qualification « blessé hospitalisé » dépend des pratiques de saisie locales (notice ONISR)",
+    "position du piéton": "le code saisi reflète la façon de remplir la fiche, pas l'accident"
+  },
+  "files": {
+    "model": "model.joblib",
+    "metrics": "metrics.csv",
+    "predictions": "calculées par le script d'export",
+    "importance": "feature_importance.csv",
+    "figures": [
+      "1_comparaison_modeles.png",
+      "2_importance_variables.png",
+      "3_coefficients_regression_logistique.png"
+    ],
+    "sample": "echantillon_test.json"
+  },
+  "provenance": {
+    "notebook": "Lab1_blesse_indemne.ipynb",
+    "generated_by": "pipelines/export_ateliers.py",
+    "sklearn": "1.9.1",
+    "created_utc": "2026-12-26T20:05:42+00:00",
+    "seed": 42,
+    "metrics_row": "XGBoost",
+    "split": "par accident : aucun accident commun aux deux jeux (80 % / 20 %)"
+  },
+  "adapter": "france_classification",
+  "baseline_name": "Toujours « blessé »"
+}

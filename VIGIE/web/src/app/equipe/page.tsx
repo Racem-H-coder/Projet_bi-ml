@@ -6,7 +6,7 @@ export default function Page() {
     <>
       <EnTetePage
         titre="L’équipe VIGIE"
-        miettes={[{ label: "Accueil", href: "/" }, { label: "Équipe" }]}
+        miettes={[{ label: "À propos", href: "/methodologie" }, { label: "Équipe" }]}
         chapo="Les jeux de données et les responsabilités des membres du projet Road Safety à ESPRIT."
       />
       <div className="conteneur pb-24">

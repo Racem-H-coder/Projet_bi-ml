@@ -5,7 +5,7 @@ export const site = {
   baseline: "Intelligence routière",
   titre: "VIGIE · Intelligence routière",
   description:
-    "Explorer les collisions routières, comprendre leurs profils et interroger douze modèles de machine learning : la plateforme du projet ESPRIT « Road Safety — Data Warehouse + Machine Learning ».",
+    "Prévoir le nombre de collisions, estimer la gravité d’un accident et explorer les données routières : la plateforme du projet ESPRIT « Road Safety — Data Warehouse + Machine Learning ».",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   apiUrl: (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, ""),
   ecole: "ESPRIT — École Supérieure Privée d'Ingénierie et de Technologies",
@@ -23,20 +23,23 @@ export interface EntreeNav {
 
 /** Les trois espaces, strictement séparés. */
 export const navigationPrincipale: EntreeNav[] = [
-  { href: "/explorer", label: "Explorer", espace: "explorer", description: "Tableaux de bord, cartes 3D, clustering" },
-  { href: "/predire", label: "Prédire", espace: "predire", description: "12 modèles de classification et de régression" },
-  { href: "/copilote", label: "Copilote", espace: "copilote", description: "L'agent IA qui interroge les outils" },
+  { href: "/explorer", label: "Explorer", espace: "explorer", description: "Tableaux de bord, cartes et profils types" },
+  { href: "/predire", label: "Prédire", espace: "predire", description: "Poser une question, obtenir une estimation" },
+  { href: "/copilote", label: "Copilote", espace: "copilote", description: "Poser une question en langage courant" },
 ];
 
-export const navigationSecondaire: EntreeNav[] = [
+/** Barre du haut : une seule entrée secondaire. */
+export const navigationSecondaire: EntreeNav[] = [{ href: "/methodologie", label: "À propos", description: "Sources, méthode, limites et équipe" }];
+
+/** Pied de page : liens complets. */
+export const navigationPied: EntreeNav[] = [
   { href: "/methodologie", label: "Méthodologie", description: "Entrepôt de données, pipeline ML, limites" },
-  { href: "/equipe", label: "Équipe", description: "Les cinq membres du projet" },
+  { href: "/equipe", label: "Équipe", description: "Les membres du projet" },
 ];
 
+/** Jeux de données des pages de clustering (les modèles sont listés dans `questions.ts`). */
 export const JEUX_DE_DONNEES = ["collision", "casualty", "driver", "vehicle", "chicago", "metro"] as const;
 export type JeuDeDonnees = (typeof JEUX_DE_DONNEES)[number];
-export const TACHES = ["classification", "regression"] as const;
-export type Tache = (typeof TACHES)[number];
 
 export const sources = [
   {
@@ -44,6 +47,12 @@ export const sources = [
     jeu: "Road Safety Data — collisions, véhicules, victimes",
     licence: "Open Government Licence v3.0",
     url: "https://www.data.gov.uk/dataset/cb7ae6f0-4be6-4935-9277-47e5ce24a11f/road-safety-data",
+  },
+  {
+    nom: "ONISR (France)",
+    jeu: "Bases annuelles des accidents corporels, BAAC 2023",
+    licence: "Licence Ouverte 2.0 (Etalab)",
+    url: "https://www.data.gouv.fr/datasets/53698f4ca3a729239d2036df/",
   },
   {
     nom: "City of Chicago",

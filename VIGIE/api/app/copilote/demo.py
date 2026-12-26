@@ -1,4 +1,4 @@
-"""Mode démo (sans clé) : 8 questions guidées qui enchaînent de vrais appels d'outils.
+"""Mode démo (sans clé) : 9 questions guidées qui enchaînent de vrais appels d'outils.
 
 La réponse est une mise en forme déterministe des résultats d'outils (aucun LLM, aucun texte libre inventé) :
 chaque nombre écrit provient d'un résultat. La même mise en forme sert de repli au mode Claude
@@ -13,6 +13,7 @@ from typing import Any
 
 FINE = "\u202f"
 LIMITES = "Rappel : ces données décrivent des accidents déclarés ; une association statistique ne démontre pas une causalité."
+LIMITES_TRAFIC = "Rappel : le modèle a appris sur des relevés de trafic passés ; une association statistique ne démontre pas une causalité."
 
 
 @dataclass(frozen=True)
@@ -26,6 +27,7 @@ def _ouvrir(cible: str, params: dict[str, Any] | None = None) -> tuple[str, dict
     return ("open_page", {"target": cible, "params": params or {}})
 
 
+VENDREDI = {"day_of_week": "6", "hour": "17", "month": "10"}
 NEIGE = {"hour": "8", "weekday": "0", "weather_main": "Snow"}
 NUIT_PLUIE = {"light_conditions": "4", "weather_conditions": "2", "road_surface_conditions": "2", "speed_limit": 60}
 
@@ -36,6 +38,11 @@ GUIDES: dict[str, Guide] = {
             "bilan",
             "Quel est le dernier bilan des collisions au Royaume-Uni ?",
             (("get_kpis", {}), _ouvrir("/explorer/tableaux-de-bord/collision")),
+        ),
+        Guide(
+            "horaire",
+            "Combien de collisions attendre un vendredi d’octobre à 17 h au Royaume-Uni ?",
+            (("predict", {"model_id": "collision_regression", "inputs": VENDREDI}), _ouvrir("/predire/collision/regression", VENDREDI)),
         ),
         Guide(
             "chicago",
@@ -235,8 +242,9 @@ def rediger(resultats: list[dict[str, Any]]) -> str:
     blocs = [REDACTEURS[r["type"]](r) for r in resultats if r.get("type") in REDACTEURS]
     if not blocs:
         return ""
+    trafic = all("metro" in str(r.get("source", "")) for r in resultats if r.get("type") in REDACTEURS)
     paragraphes: list[str] = []
-    for p in "\n\n".join(blocs + [LIMITES]).split("\n\n"):
+    for p in "\n\n".join(blocs + [LIMITES_TRAFIC if trafic else LIMITES]).split("\n\n"):
         if p not in paragraphes:  # prédiction puis comparaison du même modèle : pas de redite des défauts
             paragraphes.append(p)
     return "\n\n".join(paragraphes)

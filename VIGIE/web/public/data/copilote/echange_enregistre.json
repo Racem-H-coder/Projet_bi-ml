@@ -1,175 +1,99 @@
 {
   "meta": {
-    "genere_le": "2026-12-21T19:47:12+00:00",
+    "genere_le": "2026-12-26T19:58:07+00:00",
     "mode": "demo",
-    "source": "POST /copilote/chat {\"guide\": \"nuit\"} — http://localhost:8000",
+    "source": "POST /copilote/chat {\"guide\": \"neige\"} — http://localhost:8010",
     "script": "api/app/copilote/enregistrer.py"
   },
-  "question": "De nuit, sous la pluie, sur une route à 60 mph : quel risque qu’une collision soit grave ? Et de jour, par temps sec ?",
+  "question": "Quel trafic sur l’I-94 lundi à 8 h sous la neige ?",
   "etapes": [
     {
       "outil": "predict",
-      "libelle": "Interroge le modèle Collision UK — Classification de la gravité",
-      "duree_ms": 1592,
-      "resume": "Collision UK — Classification de la gravité · source modèle collision_classification",
+      "libelle": "Interroge le modèle Metro I-94 — Régression du volume de trafic",
+      "duree_ms": 122,
+      "resume": "Metro I-94 — Régression du volume de trafic · source modèle metro_regression",
       "donnees": {
         "type": "prediction",
-        "source": "modèle collision_classification",
-        "model_id": "collision_classification",
-        "titre": "Collision UK — Classification de la gravité",
-        "tache": "classification",
+        "source": "modèle metro_regression",
+        "model_id": "metro_regression",
+        "titre": "Metro I-94 — Régression du volume de trafic",
+        "tache": "regression",
         "cible": {
-          "nom": "severe_collision",
-          "definition": "1 si la collision est grave ou mortelle (`collision_severity` ≤ 2, définition du notebook de préparation), 0 sinon.",
-          "classes": {
-            "0": "Légère",
-            "1": "Grave ou mortelle (KSI)"
-          },
-          "unite": null
+          "nom": "target_regression",
+          "definition": "Volume de trafic horaire sur l'autoroute I-94 (`traffic_volume`), en véhicules par heure.",
+          "classes": null,
+          "unite": "véh/h"
         },
         "entrees_fournies": {
-          "light_conditions": "4",
-          "weather_conditions": "2",
-          "road_surface_conditions": "2",
-          "speed_limit": 60.0
+          "hour": "8",
+          "weekday": "0",
+          "weather_main": "Snow"
         },
         "defauts_utilises": [
-          "number_of_vehicles",
-          "hour",
+          "temp_c",
+          "rain_1h",
+          "snow_1h",
+          "clouds_all",
           "month",
-          "day_of_week",
-          "first_road_class",
-          "road_type",
-          "junction_detail",
-          "junction_control",
-          "second_road_class",
-          "pedestrian_crossing",
-          "special_conditions_at_site",
-          "carriageway_hazards",
-          "urban_or_rural_area",
-          "trunk_road_flag"
+          "is_holiday"
         ],
-        "nb_entrees_fournies": 4,
-        "nb_defauts": 14,
+        "nb_entrees_fournies": 3,
+        "nb_defauts": 6,
         "score": {
-          "valeur": 0.4316936672064874,
-          "nature": "probabilité de la classe « Grave ou mortelle (KSI) »"
+          "valeur": 5523.802585775794,
+          "nature": "valeur prédite de « target_regression »"
         },
-        "seuil": 0.4599999999999999,
-        "lien": "/predire/collision/classification?light_conditions=4&weather_conditions=2&road_surface_conditions=2&speed_limit=60",
-        "classe_predite": 0,
-        "libelle": "Légère",
-        "probabilites": [
-          {
-            "classe": "0",
-            "libelle": "Légère",
-            "valeur": 0.5683063327935126
-          },
-          {
-            "classe": "1",
-            "libelle": "Grave ou mortelle (KSI)",
-            "valeur": 0.4316936672064874
-          }
-        ],
+        "seuil": null,
+        "lien": "/predire/metro/regression?hour=8&weekday=0&weather_main=Snow",
+        "valeur": 5523.802585775794,
+        "unite": "véh/h",
+        "intervalle": {
+          "bas": 5287.892585775794,
+          "haut": 5759.712585775794,
+          "demi_largeur": 235.91,
+          "methode": "± MAE du jeu de test (indicatif, borné à 0) ; ce n'est pas un intervalle de confiance"
+        },
         "facteurs": [
           {
-            "nom": "number_of_vehicles",
-            "valeur": 2.0,
-            "contribution": -0.053378098528318596,
-            "sens": "baisse"
-          },
-          {
-            "nom": "light_conditions",
-            "valeur": "4",
-            "contribution": 0.04815411471921904,
+            "nom": "hour",
+            "valeur": "8",
+            "contribution": 2026.8700030805026,
             "sens": "hausse"
           },
           {
-            "nom": "junction_detail",
+            "nom": "weekday",
             "valeur": "0",
-            "contribution": -0.022612563955615284,
-            "sens": "baisse"
+            "contribution": 946.2698798507627,
+            "sens": "hausse"
           },
           {
-            "nom": "weather_conditions",
-            "valeur": "2",
-            "contribution": -0.016498577473659626,
+            "nom": "temp_c",
+            "valeur": 10.260000000000048,
+            "contribution": 247.7392646165672,
+            "sens": "hausse"
+          },
+          {
+            "nom": "month",
+            "valeur": "7",
+            "contribution": -214.7506609398024,
             "sens": "baisse"
           }
         ]
       }
     },
     {
-      "outil": "compare_scenarios",
-      "libelle": "Compare des scénarios · Collision UK — Classification de la gravité",
-      "duree_ms": 41,
-      "resume": "Collision UK — Classification de la gravité · source modèle collision_classification",
-      "donnees": {
-        "type": "comparaison",
-        "source": "modèle collision_classification",
-        "model_id": "collision_classification",
-        "titre": "Collision UK — Classification de la gravité",
-        "tache": "classification",
-        "nature": "probabilité de la classe « Grave ou mortelle (KSI) »",
-        "unite": null,
-        "seuil": 0.4599999999999999,
-        "reference": {
-          "nom": "Référence",
-          "score": 0.4316936672064874,
-          "libelle": "Légère",
-          "entrees_fournies": {
-            "light_conditions": "4",
-            "weather_conditions": "2",
-            "road_surface_conditions": "2",
-            "speed_limit": 60.0
-          }
-        },
-        "scenarios": [
-          {
-            "nom": "De jour, temps sec",
-            "modifications": {
-              "light_conditions": "1",
-              "weather_conditions": "1",
-              "road_surface_conditions": "1"
-            },
-            "score": 0.44618649456651305,
-            "ecart": 0.014492827360025662,
-            "libelle": "Légère"
-          }
-        ],
-        "defauts_utilises": [
-          "number_of_vehicles",
-          "hour",
-          "month",
-          "day_of_week",
-          "first_road_class",
-          "road_type",
-          "junction_detail",
-          "junction_control",
-          "second_road_class",
-          "pedestrian_crossing",
-          "special_conditions_at_site",
-          "carriageway_hazards",
-          "urban_or_rural_area",
-          "trunk_road_flag"
-        ],
-        "nb_defauts": 14,
-        "lien": "/predire/collision/classification?light_conditions=4&weather_conditions=2&road_surface_conditions=2&speed_limit=60"
-      }
-    },
-    {
       "outil": "open_page",
       "libelle": "Prépare le lien vers la page",
-      "duree_ms": 1,
-      "resume": "Ouvrir dans Prédire (pré-rempli) · /predire/collision/classification?light_conditions=4&weather_conditions=2&road_surface_conditions=2&speed_limit=60",
+      "duree_ms": 0,
+      "resume": "Ouvrir dans Prédire (pré-rempli) · /predire/metro/regression?hour=8&weekday=0&weather_main=Snow",
       "donnees": {
         "type": "lien",
         "source": "contrat d'URL du site",
         "titre": "Ouvrir dans Prédire (pré-rempli)",
-        "lien": "/predire/collision/classification?light_conditions=4&weather_conditions=2&road_surface_conditions=2&speed_limit=60",
+        "lien": "/predire/metro/regression?hour=8&weekday=0&weather_main=Snow",
         "espace": "predire"
       }
     }
   ],
-  "reponse": "Le modèle **Collision UK — Classification de la gravité** estime la probabilité « Grave ou mortelle (KSI) » à **43,2 %** (seuil de décision 46,0 %) : classe prédite « Légère ».\n\nLes 14 autres entrées prennent la valeur par défaut de la fiche (détail dans la carte). Source : modèle `collision_classification`.\n\nComparaison avec **Collision UK — Classification de la gravité** (probabilité de la classe « Grave ou mortelle (KSI) ») :\n- Référence : **43,2 %**\n- De jour, temps sec : **44,6 %** (+1,4 point)\n\nRappel : ces données décrivent des accidents déclarés ; une association statistique ne démontre pas une causalité."
+  "reponse": "Le modèle **Metro I-94 — Régression du volume de trafic** estime **5 524 véh/h**. Plage indicative ± MAE du test : 5 288 à 5 760 véh/h.\n\nLes 6 autres entrées prennent la valeur par défaut de la fiche (détail dans la carte). Source : modèle `metro_regression`.\n\nRappel : le modèle a appris sur des relevés de trafic passés ; une association statistique ne démontre pas une causalité."
 }

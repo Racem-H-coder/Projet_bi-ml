@@ -80,7 +80,7 @@ export default function Lot({ fiche: m }: { fiche: FicheModele }) {
 
   const etape = "grid size-7 shrink-0 place-items-center rounded-full border border-bordure-forte chiffre text-[0.78rem] text-texte";
   return (
-    <section aria-labelledby="titre-lot" className="mt-20 border-t border-bordure pt-12">
+    <section aria-labelledby="titre-lot" className="pt-6 pb-8">
       <p className="signal text-[0.66rem] text-texte-doux">Plusieurs scénarios d’un coup</p>
       <h2 id="titre-lot" className="mt-2 text-titre-2">
         Prédire sur un lot CSV

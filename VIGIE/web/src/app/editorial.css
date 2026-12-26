@@ -150,8 +150,7 @@
   font-size: clamp(1.6rem, 3.5vw, 4rem);
   margin: 0.7rem 0;
 }
-.kpi-bande small,
-.editorial-grid small {
+.kpi-bande small {
   display: block;
   font-family: var(--font-mono);
   color: var(--texte-doux);
@@ -203,61 +202,6 @@
   color: var(--texte-doux);
 }
 
-/* ---------------------------------------------------------------- portiques entre chapitres */
-.portique-passage {
-  position: relative;
-  padding-block: clamp(2.5rem, 6vw, 5rem) 0;
-  overflow: hidden;
-}
-.portique-scene {
-  perspective: 900px;
-  perspective-origin: 50% 120%;
-}
-.portique-cadre {
-  max-width: 64rem;
-  margin-inline: auto;
-  transform-origin: 50% 0%;
-}
-.portique-panneau {
-  min-width: min(15rem, 100%);
-  transition:
-    opacity var(--d-2) var(--sortie-douce),
-    filter var(--d-2) var(--sortie-douce);
-}
-/* Panneau éteint : couleur désaturée et assombrie, sans transparence (le texte garde un contraste AA). */
-.portique-eteint {
-  filter: saturate(0.3) brightness(0.8);
-  box-shadow: none;
-}
-.portique-eteint:hover,
-.portique-eteint:focus-visible {
-  filter: none;
-}
-.portique-actif {
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.18),
-    0 18px 44px -14px rgb(0 0 0 / 0.85),
-    0 0 46px -8px rgb(76 125 255 / 0.45);
-}
-/* Route sous le portique : marquage central en pointillés qui file vers l'horizon */
-.portique-route {
-  height: 4.5rem;
-  margin-inline: auto;
-  width: min(60rem, 92%);
-  background:
-    linear-gradient(
-        90deg,
-        transparent calc(50% - 2px),
-        color-mix(in srgb, var(--texte) 55%, transparent) calc(50% - 2px) calc(50% + 2px),
-        transparent calc(50% + 2px)
-      )
-      center / 100% 22px repeat-y,
-    linear-gradient(180deg, var(--fond-eleve), transparent);
-  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
-  mask-image: linear-gradient(180deg, #000 0 75%, transparent 100%);
-  opacity: 0.8;
-}
-
 /* ---------------------------------------------------------------- PK 02 / PK 03 */
 .atlas-apercu {
   display: grid;
@@ -289,7 +233,6 @@
   padding: 0.5rem 1rem;
 }
 .atlas-apercu h3,
-.editorial-grid h3,
 .registre h3 {
   font-family: var(--police-titre);
   font-size: 1.5rem;
@@ -309,123 +252,7 @@
 .sortie:hover span {
   transform: translate(2px, -2px);
 }
-.editorial-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.3rem 3rem;
-}
-.editorial-grid > a,
-.editorial-grid > article {
-  border-top: 1px solid var(--bordure-forte);
-  padding: 1rem 0;
-}
-.editorial-grid > a:hover h3 {
-  color: var(--donnee-texte);
-}
-.editorial-grid h3 {
-  margin: 0.5rem 0;
-}
-.editorial-grid p,
 .registre p {
-  color: var(--texte-doux);
-}
-
-/* ---------------------------------------------------------------- PK 04 : tableau de bord des modèles */
-.tableau-legende {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  font: 0.78rem var(--font-mono);
-  color: var(--texte-doux);
-  margin-bottom: 1.5rem;
-}
-.tableau-rangees {
-  display: grid;
-  border-top: 1px solid var(--bordure-forte);
-}
-.tableau-rangee {
-  display: grid;
-  grid-template-columns: minmax(10rem, 1fr) minmax(0, 1.4fr) minmax(0, 1.4fr);
-  gap: 0 clamp(1rem, 3vw, 2.5rem);
-  align-items: stretch;
-  border-bottom: 1px solid var(--bordure);
-}
-.tableau-rangee h3 {
-  align-self: center;
-  font-family: var(--police-titre);
-  font-size: 1.15rem;
-  font-weight: 600;
-  line-height: 1.2;
-  padding-block: 1rem;
-}
-.instrument-modele {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas:
-    "tete valeur"
-    "pistes pistes"
-    "pied pied";
-  gap: 0.5rem 1rem;
-  padding: 1rem 1.1rem;
-  margin-block: 0.4rem;
-  border-radius: var(--r-2);
-  border: 1px solid transparent;
-  transition:
-    background-color var(--d-1) var(--sortie-douce),
-    border-color var(--d-1) var(--sortie-douce);
-}
-.instrument-modele:hover,
-.instrument-modele:focus-visible {
-  background: var(--surface);
-  border-color: var(--bordure-forte);
-}
-.instrument-tete {
-  grid-area: tete;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--texte-doux);
-}
-.instrument-valeur {
-  grid-area: valeur;
-  display: flex;
-  align-items: baseline;
-  gap: 0.45rem;
-  font-size: 1.55rem;
-  font-weight: 600;
-  line-height: 1;
-}
-.instrument-valeur small {
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--texte-doux);
-}
-.instrument-pistes {
-  grid-area: pistes;
-  display: grid;
-  gap: 4px;
-}
-.instrument-pistes > span {
-  display: block;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--grille);
-  overflow: hidden;
-}
-.instrument-pistes i {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--ia);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--ia) 70%, transparent);
-}
-.instrument-pistes .instrument-baseline i {
-  background: var(--texte-discret);
-  box-shadow: none;
-}
-.instrument-pied {
-  grid-area: pied;
-  font-size: 0.7rem;
   color: var(--texte-doux);
 }
 
@@ -644,21 +471,6 @@ li[data-etat="courant"] .echange-noeud::after {
     transform: translateY(24px);
   }
 }
-@keyframes portique-passe {
-  0% {
-    transform: translateY(2.5rem) rotateX(44deg) scale(0.82);
-    opacity: 0.15;
-  }
-  45%,
-  60% {
-    transform: none;
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-1.5rem) rotateX(-24deg) scale(1.06);
-    opacity: 0.55;
-  }
-}
 @keyframes route-defile {
   to {
     background-position-y: 22px, 0;
@@ -673,25 +485,10 @@ li[data-etat="courant"] .echange-noeud::after {
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
     }
-    .portique-cadre {
-      animation: portique-passe linear both;
-      animation-timeline: view();
-      animation-range: entry 10% exit 90%;
-    }
-  }
-  .portique-route {
-    animation: route-defile 0.9s linear infinite;
   }
 }
 
 @media (max-width: 960px) {
-  .tableau-rangee {
-    grid-template-columns: 1fr 1fr;
-  }
-  .tableau-rangee h3 {
-    grid-column: 1 / -1;
-    padding-bottom: 0;
-  }
   .echange-corps {
     grid-template-columns: 1fr;
   }
@@ -700,8 +497,7 @@ li[data-etat="courant"] .echange-noeud::after {
   }
 }
 @media (max-width: 720px) {
-  .atlas-apercu,
-  .editorial-grid {
+  .atlas-apercu {
     grid-template-columns: 1fr;
   }
   .kpi-bande {
@@ -717,9 +513,6 @@ li[data-etat="courant"] .echange-noeud::after {
   }
   .kpi-bande article:nth-child(n + 3) {
     border-top: 1px solid var(--bordure);
-  }
-  .tableau-rangee {
-    grid-template-columns: 1fr;
   }
   .registre li {
     grid-template-columns: auto 1fr;
@@ -746,13 +539,6 @@ li[data-etat="courant"] .echange-noeud::after {
     right: 1.5rem;
     left: 1.5rem;
     font-size: 0.64rem;
-  }
-  .portique-panneau {
-    min-width: 0;
-    flex: 1 1 100%;
-  }
-  .portique-eteint {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

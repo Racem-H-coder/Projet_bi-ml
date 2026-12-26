@@ -1,9 +1,10 @@
 /**
- * Types des fichiers du registre des 12 modèles supervisés, générés par `pipelines/build_registry.py` :
+ * Types des fichiers du registre des modèles supervisés, générés par `pipelines/build_registry.py`
+ * et `pipelines/export_ateliers.py` :
  *
  *   - `api/artifacts/<id>/model_card.json`        → `FicheModele` (servie par l'API) ;
  *   - `api/artifacts/<id>/echantillon_test.json`  → `EchantillonTest` (20 lignes du jeu de test, graine 42) ;
- *   - `web/public/data/modeles/index.json`        → `IndexModeles` (résumé des 12 fiches pour le site).
+ *   - `web/public/data/modeles/index.json`        → `IndexModeles` (résumé des fiches pour le site).
  *
  * Provenance, conventions des deux adaptateurs et écarts de reproduction : `pipelines/PROVENANCE_MODELES.md`.
  * Ne pas modifier les JSON à la main : relancer `python -m pipelines.build_registry`.
@@ -18,17 +19,17 @@
  */
 
 /** Identifiant d'un modèle : `<dataset>_<task>`. */
-export type IdModele = `${JeuDeDonnees}_${TacheModele}`;
+export type IdModele = `${Exclude<JeuDeDonnees, "france">}_${TacheModele}` | "france_classification";
 
-export type JeuDeDonnees = "collision" | "casualty" | "driver" | "vehicle" | "chicago" | "metro";
+export type JeuDeDonnees = "collision" | "casualty" | "driver" | "vehicle" | "chicago" | "metro" | "france";
 
 export type TacheModele = "classification" | "regression";
 
-/** `equipe` = modèle d'origine de l'équipe (avec adaptateur) ; `nouvelle_generation` = notebooks régénérés. */
-export type OrigineModele = "equipe" | "nouvelle_generation";
+/** `equipe` = modèle d'origine de l'équipe (avec adaptateur) ; `nouvelle_generation` = notebooks régénérés ; `atelier` = ateliers de cours. */
+export type OrigineModele = "equipe" | "nouvelle_generation" | "atelier";
 
 /** Nom d'un adaptateur de `api/app/adapters.py` (clé de `ADAPTERS`). */
-export type NomAdaptateur = "chicago_classification" | "metro_regression";
+export type NomAdaptateur = "chicago_classification" | "metro_regression" | "collision_regression" | "france_classification";
 
 /** Métriques indexées par leur libellé d'origine. */
 export type Metriques = Record<string, number>;
@@ -205,7 +206,7 @@ export interface ResumeModele {
 /** `web/public/data/modeles/index.json`. */
 export interface IndexModeles {
   meta: MetaModeles;
-  /** Ordre : collision, casualty, driver, vehicle, chicago, metro ; classification puis régression. */
+  /** Ordre : collision, casualty, driver, vehicle, chicago, metro (classification puis régression), puis france. */
   modeles: ResumeModele[];
 }
 

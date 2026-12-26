@@ -1,4 +1,4 @@
-"""Registre des 12 modèles : chargement unique au démarrage, tels quels (`joblib.load`).
+"""Registre des modèles : chargement unique au démarrage, tels quels (`joblib.load`).
 
 Aucun réentraînement ni réajustement : l'API ne fait qu'appeler `predict` / `predict_proba`.
 """

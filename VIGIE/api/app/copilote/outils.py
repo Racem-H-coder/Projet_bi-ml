@@ -356,7 +356,7 @@ OUTILS: dict[str, tuple[type[Arguments], Any, str]] = {
     "list_models": (
         SansArguments,
         lister_modeles,
-        "Liste les 12 modèles supervisés servis par l'API : identifiant, jeu de données, tâche, cible et métrique principale (avec la baseline).",
+        "Liste les modèles supervisés servis par l'API : identifiant, jeu de données, tâche, cible et métrique principale (avec la baseline).",
     ),
     "get_model_card": (
         ArgsModele,

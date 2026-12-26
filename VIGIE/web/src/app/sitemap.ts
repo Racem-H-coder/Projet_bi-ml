@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { site, JEUX_DE_DONNEES, TACHES } from "@/config/site";
+import { site, JEUX_DE_DONNEES } from "@/config/site";
+import { IDS_MODELES, cheminModele } from "@/config/questions";
 import { pagesPowerBi } from "@/config/powerbi";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/explorer/chicago",
     "/explorer/metro",
     ...pagesPowerBi.filter((p) => p.disponible).map((p) => "/explorer/tableaux-de-bord/" + p.slug),
-    ...JEUX_DE_DONNEES.flatMap((d) => ["/explorer/clusters/" + d, ...TACHES.map((t) => "/predire/" + d + "/" + t)]),
+    ...JEUX_DE_DONNEES.map((d) => "/explorer/clusters/" + d),
+    ...IDS_MODELES.map(cheminModele),
   ].map((path) => ({ url: site.url + path }));
 }

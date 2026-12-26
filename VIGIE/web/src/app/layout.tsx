@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   keywords: ["sécurité routière", "data warehouse", "machine learning", "Power BI", "clustering", "ESPRIT", "collisions"],
   openGraph: {
     type: "website",
-    images: [{url:"/partage.jpg",width:1200,height:630,alt:"VIGIE · Intelligence routière"}],
+    images: [{ url: "/partage.jpg", width: 1200, height: 630, alt: "VIGIE · Intelligence routière" }],
     locale: "fr_FR",
     siteName: site.titre,
     title: site.titre,

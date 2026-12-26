@@ -18,7 +18,55 @@ export interface Prereglage {
   valeurs: Record<string, ValeurEntree>;
 }
 
-export const PREREGLAGES: Record<JeuDeDonnees, Prereglage[]> = {
+export const PREREGLAGES: Record<JeuDeDonnees | "collision_regression", Prereglage[]> = {
+  collision_regression: [
+    {
+      id: "vendredi-soir",
+      nom: "Vendredi, sortie du travail",
+      description: "17 h, en octobre",
+      picto: "temps",
+      valeurs: { day_of_week: "6", hour: "17", month: "10" },
+    },
+    { id: "mardi-matin", nom: "Mardi, trajet du matin", description: "8 h, en janvier", picto: "trafic", valeurs: { day_of_week: "3", hour: "8", month: "1" } },
+    { id: "nuit-samedi", nom: "Nuit du samedi", description: "2 h, en juillet", picto: "lumiere", valeurs: { day_of_week: "7", hour: "2", month: "7" } },
+    {
+      id: "noel",
+      nom: "Après-midi de Noël",
+      description: "Mercredi férié, 15 h",
+      picto: "meteo",
+      valeurs: { day_of_week: "4", hour: "15", month: "12", jour_ferie: "1" },
+    },
+  ],
+  france: [
+    {
+      id: "pieton",
+      nom: "Piéton renversé en ville",
+      description: "70 ans, heurté par une voiture",
+      picto: "victime",
+      valeurs: { catu: "Piéton", age: 70, equipement: "Aucun", vehicule_adverse: "Aucun (seul)", nb_vehicules: 1, obsm: "Piéton", col: "Autre collision" },
+    },
+    {
+      id: "conducteur-ceinture",
+      nom: "Conducteur ceinturé",
+      description: "Choc latéral avec une voiture, 50 km/h",
+      picto: "conducteur",
+      valeurs: { catu: "Conducteur", vehicule: "Voiture", equipement: "Ceinture", vehicule_adverse: "Voiture", vma: 50 },
+    },
+    {
+      id: "moto",
+      nom: "Motard contre voiture",
+      description: "Casqué, départementale à 80 km/h",
+      picto: "vitesse",
+      valeurs: { vehicule: "Moto > 125", equipement: "Casque", vma: 80, agg: "Hors agglomération", catr: "Départementale" },
+    },
+    {
+      id: "poids-lourd",
+      nom: "Voiture contre poids lourd",
+      description: "Choc frontal, 80 km/h, hors agglomération",
+      picto: "vehicule",
+      valeurs: { vehicule_adverse: "Poids lourd", vma: 80, agg: "Hors agglomération", catr: "Départementale", col: "Frontale" },
+    },
+  ],
   collision: [
     {
       id: "nuit-pluie",
@@ -305,6 +353,10 @@ export const PREREGLAGES: Record<JeuDeDonnees, Prereglage[]> = {
     },
   ],
 };
+
+/** Exemples du modèle : les siens s’il en a, sinon ceux de son jeu de données. */
+export const prereglagesDe = (m: Pick<FicheModele, "id" | "dataset">): Prereglage[] =>
+  m.id === "collision_regression" ? PREREGLAGES.collision_regression : PREREGLAGES[m.dataset];
 
 /** Valeurs par défaut de la fiche (modalité la plus fréquente, médiane). */
 export function defauts(m: Pick<FicheModele, "inputs">): Record<string, ValeurEntree> {

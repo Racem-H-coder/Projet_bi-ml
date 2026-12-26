@@ -35,16 +35,16 @@ def test_sante(client: TestClient) -> None:
     assert r.status_code == 200
     corps = r.json()
     assert corps["statut"] == "ok"
-    assert corps["modeles_charges"] == 12
+    assert corps["modeles_charges"] == 13
     assert corps["scikit_learn"] == "1.9.1"
 
 
-def test_douze_modeles(client: TestClient) -> None:
+def test_treize_modeles(client: TestClient) -> None:
     modeles = client.get("/models").json()["modeles"]
-    assert len(modeles) == 12
+    assert len(modeles) == 13
     assert {(m["dataset"], m["task"]) for m in modeles} == {
         (d, t) for d in ("collision", "casualty", "driver", "vehicle", "chicago", "metro") for t in ("classification", "regression")
-    }
+    } | {("france", "classification")}
     for m in modeles:
         assert m["metrique_principale"]["valeur"] is not None, m["id"]
 
@@ -130,6 +130,31 @@ def test_reproduit_les_notebooks_hors_fiche(client: TestClient, modele_id: str) 
         else:
             assert r.status_code == 200, r.text
             assert abs(r.json()["score"]["valeur"] - (ligne["attendu"].get("proba_1", ligne["attendu"]["y_pred"]))) < TOLERANCE
+
+
+def _score(client: TestClient, modele_id: str, **entrees: object) -> float:
+    r = client.post(f"/predict/{modele_id}", json={"inputs": entrees, "completer_defauts": True, "avec_facteurs": False})
+    assert r.status_code == 200, r.text
+    return r.json()["score"]["valeur"]
+
+
+def test_collisions_par_heure_coherentes(client: TestClient) -> None:
+    """Pointe du vendredi > nuit ; un jour férié donne la même prévision qu'un dimanche."""
+    pointe = _score(client, "collision_regression", hour="17", day_of_week="6")
+    nuit = _score(client, "collision_regression", hour="3", day_of_week="6")
+    assert pointe > 15 > 5 > nuit >= 0
+    ferie = _score(client, "collision_regression", day_of_week="3", jour_ferie="1")
+    assert ferie == _score(client, "collision_regression", day_of_week="1", jour_ferie="0")
+
+
+def test_blesse_ou_indemne_coherent(client: TestClient) -> None:
+    """Un piéton heurté est presque toujours blessé ; un automobiliste ceinturé l'est moins que sans ceinture."""
+    heurte = {"vehicule_adverse": "Aucun (seul)", "nb_vehicules": 1, "obsm": "Piéton", "col": "Autre collision"}
+    pieton = _score(client, "france_classification", catu="Piéton", equipement="Aucun", **heurte)
+    ceinture = _score(client, "france_classification", equipement="Ceinture")
+    sans = _score(client, "france_classification", equipement="Aucun")
+    assert pieton > 0.9
+    assert ceinture < sans
 
 
 def test_entrees_invalides(client: TestClient) -> None:

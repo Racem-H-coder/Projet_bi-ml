@@ -1,14 +1,16 @@
 "use client";
+import type { ReactNode } from "react";
 import type { ReponsePrediction } from "@/lib/api";
 import type { FicheModele, ValeurEntree } from "@/types/modeles";
 import { Gauge } from "@/components/ui/Gauge";
 import { KpiOdometer } from "@/components/ui/KpiOdometer";
 import { Temoin, WarningLight } from "@/components/ui/WarningLight";
 import { HudPanel } from "@/components/ui/HudPanel";
-import { Etiquette } from "@/components/ui/primitives";
 import { avecUnite, nombre, proportion, variation } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { decimalesCible, nomChamp, pictoChamp, traduction, uniteCible, variables } from "./libelles";
+import { MOYENNE_HORAIRE_2024, QUESTIONS } from "@/config/questions";
+import { decimalesCible, nomChamp, pictoChamp, traduction, uniteCible, uniteLisible, variables } from "./libelles";
+import { phrasePrecision, scoreCalibre } from "./precision";
 
 const ESPACE_FINE = "\u202f";
 
@@ -31,14 +33,45 @@ const mode = (r: ReponsePrediction): Mode => (r.probabilities ? (r.threshold !==
 /** Lecture courte de la prédiction (barre mobile, annonces). */
 export function lectureCourte(r: ReponsePrediction, m: FicheModele): string {
   const md = mode(r);
-  if (md === "binaire") return `${proportion(r.score.valeur)} · ${r.label}`;
-  if (md === "multiclasse") return `${r.label} · ${proportion(r.score.valeur)}`;
-  return avecUnite(Number(r.prediction), uniteCible(m), decimalesCible(m));
+  if (md === "regression") return `Environ ${avecUnite(Number(r.prediction), uniteLisible(m), decimalesCible(m))}`;
+  return `${verdict(r, m)} · ${proportion(r.score.valeur, 0)}`;
 }
+
+/** Réponse en clair d'un modèle de classification. */
+function verdict(r: ReponsePrediction, m: FicheModele): string {
+  if (m.dataset === "metro") return `Trafic ${{ "0": "faible", "1": "moyen", "2": "fort" }[String(r.prediction)] ?? r.label}`;
+  const q = QUESTIONS[m.id];
+  return (String(r.prediction) === "1" ? q.oui : q.non) ?? String(r.label);
+}
+
+/** Une phrase sous la réponse : comment lire le chiffre. */
+function precisionReponse(r: ReponsePrediction, m: FicheModele): string {
+  const md = mode(r);
+  if (md === "regression") {
+    const v = Number(r.prediction);
+    if (m.id === "collision_regression") {
+      const x = v / MOYENNE_HORAIRE_2024;
+      const sens = x >= 1.15 ? `${nombre(x, 1)} fois la moyenne` : x <= 0.85 ? "moins que la moyenne" : "proche de la moyenne";
+      return `En une heure, dans tout le pays : ${sens} (${nombre(MOYENNE_HORAIRE_2024)} collisions).`;
+    }
+    if (m.id === "metro_regression") return "En une heure, sur la section mesurée.";
+    if (m.target.name === "injuries_total" && v > 0 && v < 1) return `En moyenne : environ 1 blessé tous les ${nombre(1 / v)} accidents de ce type.`;
+    const sujet = { injuries_total: "le bilan d’un accident", age_of_vehicle: "l’âge d’un véhicule" }[m.target.name] ?? "l’âge d’une personne";
+    return `C’est une moyenne pour des situations comparables, pas ${sujet} en particulier.`;
+  }
+  if (md === "multiclasse") return `Le modèle donne ${proportion(r.score.valeur, 0)} à cette réponse, le reste aux deux autres.`;
+  const limite = Math.abs(r.score.valeur - (r.threshold ?? 0.5)) < 0.05 ? "C’est un cas limite : un petit changement peut inverser la réponse. " : "";
+  return scoreCalibre(m)
+    ? `${limite}Dans des accidents comparables, environ ${nombre(r.score.valeur * 100)} personnes sur 100 sont blessées.`
+    : `${limite}Score de ${nombre(r.score.valeur * 100)} sur 100 ; la réponse bascule à ${nombre((r.threshold ?? 0.5) * 100)}. Ce score sert à comparer des situations, ce n’est pas un pourcentage de chances.`;
+}
+
+/** Un écart se lit plus finement que la valeur : une décimale, sauf pour le trafic. */
+const decimalesEcart = (m: FicheModele) => (uniteCible(m) === "véh/h" ? 0 : Math.max(1, decimalesCible(m)));
 
 function ecartTexte(r: ReponsePrediction, ref: ReponsePrediction, m: FicheModele): string {
   if (mode(r) === "regression")
-    return variation(Number(r.prediction) - Number(ref.prediction), decimalesCible(m), uniteCible(m) ? `${ESPACE_FINE}${uniteCible(m)}` : "");
+    return variation(Number(r.prediction) - Number(ref.prediction), decimalesEcart(m), uniteLisible(m) ? `${ESPACE_FINE}${uniteLisible(m)}` : "");
   if (mode(r) === "binaire") return variation((r.score.valeur - ref.score.valeur) * 100, 1, `${ESPACE_FINE}pts`);
   const k = String(r.prediction);
   return `${variation(((r.probabilities?.[k] ?? 0) - (ref.probabilities?.[k] ?? 0)) * 100, 1, `${ESPACE_FINE}pts`)} sur « ${r.label} »`;
@@ -55,9 +88,9 @@ function interpretation(r: ReponsePrediction, m: FicheModele): string {
   if (md === "binaire") {
     const positive = r.class_labels?.["1"] ?? "";
     const dessus = r.score.valeur >= (r.threshold ?? 0);
-    phrase = `Pour ce scénario, le modèle estime à ${proportion(r.score.valeur)} la probabilité « ${positive} », ${dessus ? "au-dessus" : "en dessous"} de son seuil de décision (${proportion(r.threshold)}) : il range la situation dans la classe « ${r.label} ».`;
+    phrase = `Pour ce scénario, le modèle donne un score de ${proportion(r.score.valeur)} à « ${positive} », ${dessus ? "au-dessus" : "en dessous"} de son seuil de décision (${proportion(r.threshold)}) : il range la situation dans la classe « ${r.label} ».`;
   } else if (md === "multiclasse") {
-    phrase = `Pour ce scénario, le modèle range l’heure dans la classe « ${r.label} », avec une probabilité de ${proportion(r.score.valeur)}.`;
+    phrase = `Pour ce scénario, le modèle range l’heure dans la classe « ${r.label} », avec un score de ${proportion(r.score.valeur)}.`;
   } else {
     const u = uniteCible(m);
     phrase = `Pour ce scénario, le modèle estime ${avecUnite(Number(r.prediction), u, decimalesCible(m))}.`;
@@ -148,13 +181,13 @@ function CompteurRegression({ r, reference, m }: { r: ReponsePrediction; referen
   const pos = (x: number) => `${((x - lo) / (hi - lo || 1)) * 100}%`;
   return (
     <div>
-      <p className="signal text-[0.64rem] text-texte-doux">Valeur estimée</p>
-      <div className="mt-2 flex items-end gap-2 text-ia [text-shadow:0_0_26px_color-mix(in_srgb,var(--ia)_50%,transparent)]">
+      <p className="text-[1.05rem] text-texte-doux">Environ</p>
+      <div className="mt-1 flex items-end gap-2 text-ia [text-shadow:0_0_26px_color-mix(in_srgb,var(--ia)_50%,transparent)]">
         <KpiOdometer valeur={v} decimales={dec} className="text-[clamp(2.8rem,6vw,4.2rem)] font-semibold" />
-        {u ? <span className="mb-1.5 text-lg text-texte-doux">{u}</span> : null}
+        {u ? <span className="mb-1.5 text-xl font-semibold text-texte">{uniteLisible(m)}</span> : null}
       </div>
       {r.interval ? (
-        <div className="mt-6">
+        <div className="mt-5">
           <div className="relative h-8" aria-hidden>
             {reference?.interval ? (
               <span
@@ -178,11 +211,11 @@ function CompteurRegression({ r, reference, m }: { r: ReponsePrediction; referen
             ) : null}
           </div>
           <div className="mt-1 flex justify-between chiffre text-[0.78rem] text-texte-doux">
-            <span>{avecUnite(r.interval.bas, u, dec)}</span>
-            <span>{avecUnite(r.interval.haut, u, dec)}</span>
+            <span>{avecUnite(r.interval.bas, uniteLisible(m), dec)}</span>
+            <span>{avecUnite(r.interval.haut, uniteLisible(m), dec)}</span>
           </div>
           <p className="mt-2 text-[0.78rem] text-texte-doux">
-            Plage indicative ± MAE du jeu de test ({avecUnite(r.interval.demi_largeur, u, dec)}). Ce n’est pas un intervalle de confiance.
+            Marge d’erreur moyenne : ± {avecUnite(r.interval.demi_largeur, uniteLisible(m), dec)}. La réalité peut sortir de cette plage.
           </p>
         </div>
       ) : null}
@@ -206,24 +239,21 @@ function EtSi({
   effacer: () => void;
 }) {
   const differences = reference ? m.inputs.filter((c) => r.inputs[c.name] !== reference.inputs[c.name]) : [];
-  const bouton = "h-9 rounded-(--r-1) border border-ia/60 px-3 text-[0.8rem] font-semibold text-ia hover:bg-ia/10";
+  const bouton = "min-h-11 rounded-(--r-1) border border-ia/60 px-3.5 text-[0.8rem] font-semibold text-ia hover:bg-ia/10";
   if (!reference)
     return (
-      <div className="rounded-(--r-2) border border-dashed border-bordure-forte p-3.5">
-        <p className="text-[0.8rem] leading-snug text-texte-doux">
-          <span className="font-semibold text-texte">Et si ?</span> Figez ce scénario, puis changez une variable : un repère fantôme garde la position de
-          départ.
-        </p>
-        <button type="button" onClick={figer} className={cn(bouton, "mt-3")}>
-          Et si ? Figer la référence
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <button type="button" onClick={figer} className={bouton}>
+          Et si ? Comparer
         </button>
+        <span className="text-[0.82rem] text-texte-doux">Gardez cette réponse en repère, puis changez un réglage.</span>
       </div>
     );
   return (
     <div className="rounded-(--r-2) border border-ia/40 bg-ia/5 p-3.5">
-      <p className="text-[0.76rem] text-texte-doux">Écart avec la référence</p>
+      <p className="text-[0.76rem] text-texte-doux">Écart avec le repère</p>
       <p className="mt-0.5 chiffre text-[1.15rem] font-semibold text-texte">{ecartTexte(r, reference, m)}</p>
-      <p className="mt-1 text-[0.74rem] text-texte-doux">Référence en pointillés : {lectureCourte(reference, m)}</p>
+      <p className="mt-1 text-[0.74rem] text-texte-doux">Repère en pointillés : {lectureCourte(reference, m)}</p>
       {differences.length ? (
         <ul className="mt-2 space-y-0.5 text-[0.74rem] text-texte-doux">
           {differences.slice(0, 3).map((c) => (
@@ -234,11 +264,11 @@ function EtSi({
           {differences.length > 3 ? <li>et {nombre(differences.length - 3)} autre(s) variable(s)</li> : null}
         </ul>
       ) : (
-        <p className="mt-2 text-[0.74rem] text-texte-doux">Modifiez une variable du scénario pour voir l’écart.</p>
+        <p className="mt-2 text-[0.74rem] text-texte-doux">Changez un réglage pour voir l’écart.</p>
       )}
       <div className="mt-3 flex flex-wrap gap-x-2 gap-y-1">
         <button type="button" onClick={revenir} className={bouton}>
-          Revenir à la référence
+          Revenir au repère
         </button>
         <button type="button" onClick={effacer} className="h-9 px-2 text-[0.78rem] text-texte-doux underline-offset-4 hover:text-texte hover:underline">
           Retirer
@@ -259,22 +289,40 @@ export interface ProprietesInstrument {
   figer: () => void;
   revenir: () => void;
   effacer: () => void;
+  /** Complément affiché sous la réponse (profil de la journée). */
+  enfants?: ReactNode;
 }
 
-export default function Resultat({ fiche: m, resultat: r, reference, enCours, lent = false, erreur, figer, revenir, effacer }: ProprietesInstrument) {
-  const facteurs = (r?.top_factors?.facteurs ?? []).slice(0, 6);
+export default function Resultat({ fiche: m, resultat: r, reference, enCours, lent = false, erreur, figer, revenir, effacer, enfants }: ProprietesInstrument) {
+  const facteurs = (r?.top_factors?.facteurs ?? []).filter((f) => f.sens !== "neutre").slice(0, 6);
   const max = Math.max(...facteurs.map((f) => Math.abs(f.contribution)), 1e-12);
   const md = r ? mode(r) : m.task === "regression" ? "regression" : m.decision_threshold !== null ? "binaire" : "multiclasse";
   const alerte = m.dataset !== "driver";
+  const voyant = (f: (typeof facteurs)[number]) => (
+    <li key={f.name} className="min-w-0">
+      <WarningLight
+        etat={f.sens}
+        picto={pictoChamp(f.name)}
+        intensite={Math.abs(f.contribution) / max}
+        libelle={nomChamp(f.name)}
+        valeur={texteValeur(f.name, f.valeur)}
+        mesure={
+          md === "regression"
+            ? variation(f.contribution, decimalesEcart(m), uniteLisible(m) ? `${ESPACE_FINE}${uniteLisible(m)}` : "")
+            : variation(f.contribution * 100, 0, `${ESPACE_FINE}pts`)
+        }
+      />
+    </li>
+  );
 
   return (
     <HudPanel
       as="div"
-      titre="Instrument de prédiction"
+      titre="Réponse"
       repere={
         <span className="flex items-center gap-2">
           <Temoin etat={erreur ? "alerte" : enCours ? "attention" : "ia"} pulse={enCours} />
-          {erreur ? "Erreur" : enCours ? "Calcul…" : r ? `${nombre(r.duree_ms, 0)}${ESPACE_FINE}ms` : ""}
+          {erreur ? "Erreur" : enCours ? "Calcul…" : "À jour"}
         </span>
       }
       corpsClassName="space-y-6"
@@ -287,9 +335,7 @@ export default function Resultat({ fiche: m, resultat: r, reference, enCours, le
         ) : (
           <div className="grid place-items-center gap-4 py-10 text-center" role="status">
             <span className="squelette size-48 rounded-full" />
-            <p className="text-sm text-texte-doux">
-              {lent ? "L’API est très sollicitée : le calcul continue…" : "Calcul de la prédiction avec les valeurs par défaut…"}
-            </p>
+            <p className="text-sm text-texte-doux">{lent ? "Le service est très sollicité : le calcul continue…" : "Calcul de la réponse…"}</p>
           </div>
         )
       ) : (
@@ -304,38 +350,26 @@ export default function Resultat({ fiche: m, resultat: r, reference, enCours, le
               enCours && "opacity-75",
             )}
           >
+            {md === "regression" ? null : (
+              <p className="font-titre text-[clamp(1.7rem,3.4vw,2.3rem)] leading-tight font-semibold text-texte @md/instrument:col-span-2">{verdict(r, m)}</p>
+            )}
             {md === "binaire" ? (
               <>
                 <Gauge
-                  className="mt-4"
-                  taille={248}
+                  className="mt-3"
+                  taille={210}
                   valeur={r.score.valeur}
                   seuil={r.threshold}
                   reference={reference?.score.valeur}
                   alerteAuDela={alerte}
                   teinte="cyan"
-                  affichage={proportion(r.score.valeur)}
-                  legende="probabilité"
+                  affichage={proportion(r.score.valeur, 0)}
+                  legende={scoreCalibre(m) ? "probabilité" : "score"}
                   etiquettes={[proportion(0, 0), proportion(1, 0)]}
-                  description={`Probabilité « ${r.class_labels?.["1"]} » : ${proportion(r.score.valeur)} ; seuil de décision ${proportion(r.threshold)}${reference ? ` ; référence ${proportion(reference.score.valeur)}` : ""}.`}
+                  description={`${verdict(r, m)} : ${proportion(r.score.valeur)} ; la réponse bascule à ${proportion(r.threshold)}${reference ? ` ; repère ${proportion(reference.score.valeur)}` : ""}.`}
                 />
                 <div className="min-w-0 space-y-4">
-                  <div>
-                    <p className="signal text-[0.6rem] text-texte-doux">Probabilité estimée de</p>
-                    <p className="mt-1 text-[1rem] leading-snug font-semibold text-texte">{r.class_labels?.["1"]}</p>
-                  </div>
-                  <dl className="grid gap-2 text-[0.84rem]">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <dt className="text-texte-doux">Classe prédite</dt>
-                      <dd>
-                        <Etiquette teinte={String(r.prediction) === "1" ? (alerte ? "rouge" : "cyan") : "neutre"}>{r.label}</Etiquette>
-                      </dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-texte-doux">Seuil de décision</dt>
-                      <dd className="chiffre text-texte">{proportion(r.threshold)}</dd>
-                    </div>
-                  </dl>
+                  <p className="text-[0.95rem] leading-relaxed text-texte-doux">{precisionReponse(r, m)}</p>
                   <EtSi r={r} reference={reference} m={m} figer={figer} revenir={revenir} effacer={effacer} />
                 </div>
               </>
@@ -359,70 +393,46 @@ export default function Resultat({ fiche: m, resultat: r, reference, enCours, le
                       </li>
                     ))}
                   </ul>
+                  <p className="text-[0.95rem] leading-relaxed text-texte-doux">{precisionReponse(r, m)}</p>
                   <EtSi r={r} reference={reference} m={m} figer={figer} revenir={revenir} effacer={effacer} />
                 </div>
               </>
             ) : (
               <>
                 <CompteurRegression r={r} reference={reference} m={m} />
+                <p className="text-[0.95rem] leading-relaxed text-texte-doux">{precisionReponse(r, m)}</p>
                 <EtSi r={r} reference={reference} m={m} figer={figer} revenir={revenir} effacer={effacer} />
               </>
             )}
           </div>
 
-          <p aria-live="polite" className="border-l-2 border-ia/60 pl-3 text-[0.88rem] leading-relaxed text-texte">
-            {interpretation(r, m)}
+          {/* Annonce pour les lecteurs d'écran : la réponse seule, sans le détail. */}
+          <p aria-live="polite" className="sr-only">
+            {lectureCourte(r, m)}
           </p>
 
+          {enfants}
+
           {facteurs.length ? (
-            <section aria-labelledby="titre-voyants">
-              <div className="mb-4 flex items-baseline justify-between gap-3">
-                <h3 id="titre-voyants" className="signal text-[0.68rem] text-texte">
-                  Voyants · facteurs de cette prédiction
-                </h3>
-                <span className="text-[0.72rem] text-texte-doux">
-                  {nombre(facteurs.length)} sur {nombre(r.top_factors?.n_variables ?? m.inputs.length)} variables
-                </span>
-              </div>
-              <ul className="grid min-w-0 grid-cols-1 gap-4">
-                {facteurs.map((f) => (
-                  <li key={f.name} className="min-w-0">
-                    <WarningLight
-                      etat={f.sens}
-                      picto={pictoChamp(f.name)}
-                      intensite={Math.abs(f.contribution) / max}
-                      libelle={nomChamp(f.name)}
-                      valeur={texteValeur(f.name, f.valeur)}
-                      mesure={
-                        md === "regression"
-                          ? variation(f.contribution, decimalesCible(m), uniteCible(m) ? `${ESPACE_FINE}${uniteCible(m)}` : "")
-                          : variation(f.contribution * 100, 1, `${ESPACE_FINE}pts`)
-                      }
-                    />
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[0.74rem] text-texte-doux">
-                <span className="flex items-center gap-1.5">
-                  <Temoin etat="hausse" />
-                  {md === "multiclasse"
-                    ? "renforce la classe prédite"
-                    : md === "regression"
-                      ? "pousse la valeur vers le haut"
-                      : "pousse la probabilité vers le haut"}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Temoin etat="baisse" />
-                  {md === "multiclasse" ? "l’affaiblit" : "la tire vers le bas"}
-                </span>
-                <span>éclat ∝ ampleur de l’écart</span>
-              </p>
-              <details className="mt-3 text-[0.78rem] text-texte-doux">
-                <summary className="cursor-pointer text-texte hover:text-ia">Méthode : permutation locale</summary>
-                <p className="mt-2 leading-relaxed">{r.top_factors?.methode}</p>
+            <section aria-labelledby="titre-facteurs">
+              <h3 id="titre-facteurs" className="text-[0.95rem] font-semibold text-texte">
+                Ce qui pèse le plus ici
+              </h3>
+              <ul className="mt-4 grid min-w-0 grid-cols-1 gap-4">{facteurs.slice(0, 3).map(voyant)}</ul>
+              <details className="pli mt-4">
+                <summary>Comprendre ce calcul</summary>
+                <div className="space-y-4 pt-3">
+                  {facteurs.length > 3 ? <ul className="grid min-w-0 grid-cols-1 gap-4">{facteurs.slice(3).map(voyant)}</ul> : null}
+                  <p className="text-[0.88rem] leading-relaxed text-texte-doux">{interpretation(r, m)}</p>
+                  <p className="text-[0.82rem] leading-relaxed text-texte-doux">{r.top_factors?.methode}</p>
+                </div>
               </details>
             </section>
           ) : null}
+          <p className="border-t border-bordure pt-4 text-[0.88rem] leading-relaxed text-texte-doux">
+            <span className="font-semibold text-texte">Peut-on s’y fier ? </span>
+            {phrasePrecision(m)}
+          </p>
           {erreur ? (
             <p role="alert" className="text-[0.85rem] text-danger-texte">
               {erreur}
@@ -453,7 +463,7 @@ export function BarreMobile({
     <a
       href="#instrument"
       inert={!visible}
-      aria-label={`Prédiction : ${lectureCourte(r, m)}. Revenir à l’instrument.`}
+      aria-label={`Prédiction : ${lectureCourte(r, m)}. Revenir à la réponse.`}
       className={cn(
         "fixed inset-x-3 bottom-[4.6rem] z-30 flex items-center gap-3 rounded-full border border-ia/40 px-4 py-2.5 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.8)] verre transition-[transform,opacity] duration-300 lg:hidden",
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
@@ -461,14 +471,20 @@ export function BarreMobile({
     >
       <Temoin etat={enCours ? "attention" : "ia"} pulse={enCours} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate chiffre text-[0.95rem] font-semibold text-texte">{lectureCourte(r, m)}</span>
+        <span className="flex items-baseline justify-between gap-3 text-[0.95rem] font-semibold text-texte">
+          {/* Le chiffre ne se coupe jamais : seul le texte se réduit. */}
+          <span className="truncate">{p === null ? lectureCourte(r, m) : verdict(r, m)}</span>
+          {p === null ? null : <span className="shrink-0 chiffre">{proportion(p, 0)}</span>}
+        </span>
         {p !== null ? (
           <span className="mt-1 block h-1 overflow-hidden rounded-full bg-grille">
             <span className="block h-full rounded-full bg-ia transition-[width] duration-500" style={{ width: `${p * 100}%` }} />
           </span>
         ) : null}
       </span>
-      <span className="signal text-[0.6rem] text-ia">Instrument ↑</span>
+      <span aria-hidden className="shrink-0 text-ia">
+        ↑
+      </span>
     </a>
   );
 }

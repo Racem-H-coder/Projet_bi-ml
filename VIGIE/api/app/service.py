@@ -110,7 +110,8 @@ def scores_bruts(m: ModeleCharge, df: pd.DataFrame) -> np.ndarray:
     """Sortie brute du modèle : matrice de probabilités (classification) ou vecteur de valeurs (régression)."""
     x = _features(m, df)
     if m.tache == "classification":
-        return np.asarray(m.estimateur.predict_proba(x), dtype=float)
+        p = np.asarray(m.estimateur.predict_proba(x), dtype=float)
+        return p / p.sum(axis=1, keepdims=True)  # XGBoost calcule en float32 : la somme s'écarte de 1 vers 1e-8
     return np.asarray(m.estimateur.predict(x), dtype=float)
 
 

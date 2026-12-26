@@ -1,4 +1,4 @@
-"""Non-régression des 12 modèles servis par l'API.
+"""Non-régression des modèles servis par l'API.
 
 Pour chaque modèle : charger `api/artifacts/<id>/model.joblib`, appliquer l'adaptateur s'il y en a un, et
 retrouver à 1e-6 près les prédictions enregistrées par le notebook (`echantillon_test.json`, 20 lignes de test).
@@ -26,9 +26,14 @@ API = RACINE / "api"
 TOLERANCE = 1e-6
 N_LIGNES = 20
 IDS_ATTENDUS = sorted(
-    f"{dataset}_{tache}"
-    for dataset in ("collision", "casualty", "driver", "vehicle", "chicago", "metro")
-    for tache in ("classification", "regression")
+    [
+        "france_classification",
+        *(
+            f"{dataset}_{tache}"
+            for dataset in ("collision", "casualty", "driver", "vehicle", "chicago", "metro")
+            for tache in ("classification", "regression")
+        ),
+    ]
 )
 CLES_FICHE = {
     "id",
@@ -94,14 +99,15 @@ def _entrees(carte: dict[str, Any], echantillon: dict[str, Any]) -> pd.DataFrame
     return df
 
 
-def test_registre_liste_les_12_modeles(registre: list[dict[str, Any]], adaptateurs: ModuleType) -> None:
+def test_registre_liste_tous_les_modeles(registre: list[dict[str, Any]], adaptateurs: ModuleType) -> None:
     assert sorted(m["id"] for m in registre) == IDS_ATTENDUS
     for modele in registre:
         assert modele["id"] == f"{modele['dataset']}_{modele['task']}"
         assert (API / modele["artifacts"] / "model.joblib").is_file()
-        assert modele["origin"] in ("equipe", "nouvelle_generation")
+        assert modele["origin"] in ("equipe", "nouvelle_generation", "atelier")
         assert modele["adapter"] is None or modele["adapter"] in adaptateurs.ADAPTERS
     assert {m["id"] for m in registre if m["origin"] == "equipe"} == {"chicago_classification", "metro_regression"}
+    assert {m["id"] for m in registre if m["origin"] == "atelier"} == {"collision_regression", "france_classification"}
     assert {m["id"] for m in registre if m["adapter"]} == set(adaptateurs.ADAPTERS)
 
 
@@ -284,3 +290,21 @@ def test_index_web_coherent_avec_les_fiches() -> None:
             assert principale["nom"] == "Macro-F1"
         else:
             assert principale["nom"] == "PR-AUC"
+
+
+def test_adaptateur_collisions_par_heure_conventions(adaptateurs: ModuleType) -> None:
+    base = {"hour": "17", "day_of_week": "2", "month": "10", "jour_ferie": "0"}
+    lignes = [base, {**base, "day_of_week": "1"}, {**base, "day_of_week": "7"}, {**base, "jour_ferie": "1"}]
+    x = adaptateurs.ADAPTERS["collision_regression"](pd.DataFrame(lignes))
+    assert list(x.columns) == list(adaptateurs.HORAIRE_FEATURES)
+    # Codes DfT 2 (lundi), 1 (dimanche), 7 (samedi) → 0, 6, 5 ; un lundi férié compte comme un dimanche.
+    assert x["dow_eff"].tolist() == [0.0, 6.0, 5.0, 6.0]
+    assert x["hour"].tolist() == [17.0] * 4 and x["month"].tolist() == [10.0] * 4
+
+
+def test_adaptateur_france_une_seule_modalite_par_variable(adaptateurs: ModuleType) -> None:
+    carte, echantillon, _ = _charger("france_classification")
+    x = adaptateurs.ADAPTERS["france_classification"](_entrees(carte, echantillon))
+    assert list(x.columns) == list(adaptateurs.FRANCE_FEATURES) and len(x.columns) == 127
+    for variable, modalites in adaptateurs.FRANCE_MODALITES.items():
+        assert (x[[f"{variable}_{m}" for m in modalites]].sum(axis=1) == 1).all(), variable

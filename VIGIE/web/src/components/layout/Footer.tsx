@@ -2,15 +2,15 @@ import Link from "next/link";
 import { LaneDivider } from "@/components/signaletique/LaneDivider";
 import { Logo } from "@/components/signaletique/Logo";
 import { equipe, nomAffiche } from "@/config/team";
-import { navigationPrincipale, navigationSecondaire, site, sources } from "@/config/site";
+import { navigationPied, navigationPrincipale, site, sources } from "@/config/site";
 
 /** Pied de page : sources et licences, équipe, rappel du cadre pédagogique. */
 export function Footer() {
   return (
-    <footer className="relative mt-32">
+    <footer className="relative mt-16 lg:mt-24">
       <LaneDivider double />
-      <div className="conteneur grid gap-x-10 gap-y-14 pt-16 pb-12 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+      <div className="conteneur grid grid-cols-2 gap-x-10 gap-y-10 pt-12 pb-10 lg:grid-cols-12">
+        <div className="col-span-2 lg:col-span-4">
           <Logo className="text-[1.6rem]" />
           <p className="mt-5 max-w-[34ch] text-[0.95rem] text-texte-doux">
             Chaque lumière est une collision. La plateforme du projet «&nbsp;{site.projet}&nbsp;».
@@ -21,7 +21,7 @@ export function Footer() {
         <nav aria-label="Plan du site" className="lg:col-span-2">
           <h2 className="signal font-signal text-texte-discret">Directions</h2>
           <ul className="mt-5 flex flex-col gap-2.5 text-[0.95rem]">
-            {[...navigationPrincipale, ...navigationSecondaire].map((e) => (
+            {[...navigationPrincipale, ...navigationPied].map((e) => (
               <li key={e.href}>
                 <Link href={e.href} className="text-texte-doux transition-colors hover:text-accent">
                   {e.label}
@@ -31,7 +31,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div className="lg:col-span-4">
+        <div className="order-last col-span-2 lg:order-none lg:col-span-4">
           <h2 className="signal font-signal text-texte-discret">Sources et licences</h2>
           <ul className="mt-5 flex flex-col gap-4">
             {sources.map((s) => (

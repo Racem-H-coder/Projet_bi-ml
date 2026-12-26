@@ -1,8 +1,8 @@
 {
   "meta": {
-    "genere_le": "2026-12-21T14:17:59+00:00",
+    "genere_le": "2026-12-26T20:05:55+00:00",
     "source": "ML_NEW/<dataset>/notebook output/<tâche>/ (model_card.json, classification_metrics.csv, regression_metrics.csv)",
-    "script": "pipelines/build_registry.py"
+    "script": "pipelines/build_registry.py puis pipelines/export_ateliers.py"
   },
   "modeles": [
     {
@@ -67,46 +67,44 @@
       "id": "collision_regression",
       "dataset": "collision",
       "task": "regression",
-      "title": "Collision UK — Régression du nombre de victimes",
-      "champion": "HistGradientBoosting (Poisson)",
-      "selection_metric": "Déviance de Poisson",
+      "title": "Collisions attendues par heure · Royaume-Uni 2024",
+      "champion": "XGBoost",
+      "selection_metric": "R²",
       "metrique_principale": {
         "nom": "MAE",
-        "valeur": 0.40075953786415325,
-        "baseline": 0.44920081919642857,
-        "baseline_source": "Baseline (moyenne)"
+        "valeur": 2.962136471895753,
+        "baseline": 6.949415597103954,
+        "baseline_source": "Moyenne générale"
       },
       "metrics_test": {
-        "MAE": 0.40075953786415325,
-        "RMSE": 0.6461776875837598,
-        "R²": 0.09056939571657951,
-        "Déviance de Poisson": 0.2287170063587393
+        "MAE": 2.962136471895753,
+        "RMSE": 4.201042017022169,
+        "R²": 0.7640695885959385
       },
       "baseline_test": {
-        "MAE": 0.44920081919642857,
-        "RMSE": 0.6776042437397667,
-        "R²": -4.118011228859686e-05,
-        "Déviance de Poisson": 0.2591960881077949,
-        "Temps (s)": 1.18
+        "MAE": 6.949415597103954,
+        "RMSE": 8.657037790530131,
+        "R²": -0.001863377023292312
       },
-      "n_inputs": 18,
+      "n_inputs": 4,
       "decision_threshold": null,
-      "origin": "nouvelle_generation",
+      "origin": "atelier",
       "target": {
-        "name": "number_of_casualties",
-        "definition": "Nombre de victimes de la collision (variable de comptage, souvent 1).",
+        "name": "collisions_par_heure",
+        "definition": "Nombre de collisions corporelles déclarées en une heure dans toute la Grande-Bretagne, d'après l'année 2024.",
         "classes": null,
-        "count": true
+        "count": true,
+        "unit": "collisions/h"
       },
       "sizes": {
-        "train": 112000,
-        "validation": 24000,
-        "test": 24000
+        "train": 7008,
+        "validation": null,
+        "test": 1776
       },
       "figures": [
         "1_comparaison_modeles.png",
-        "2_reel_vs_predit_residus.png",
-        "4_importance_variables.png"
+        "2_trois_jours_de_test.png",
+        "3_moyenne_par_heure_et_jour.png"
       ]
     },
     {
@@ -606,6 +604,60 @@
         "2_scatter_y_actual_vs_y_pred.png",
         "3_serie_temporelle_168h.png",
         "4_distribution_residus.png"
+      ]
+    },
+    {
+      "id": "france_classification",
+      "dataset": "france",
+      "task": "classification",
+      "title": "Usager blessé ou indemne · France 2023",
+      "champion": "XGBoost",
+      "selection_metric": "ROC-AUC",
+      "metrique_principale": {
+        "nom": "PR-AUC",
+        "valeur": 0.9356065666335343,
+        "baseline": 0.58746152873224,
+        "baseline_source": "Toujours « blessé »"
+      },
+      "metrics_test": {
+        "PR-AUC": 0.9356065666335343,
+        "ROC-AUC": 0.9152577201859499,
+        "Accuracy": 0.8326657953539357,
+        "Balanced accuracy": 0.8207883042174368,
+        "Precision (classe 1)": 0.8366326599554084,
+        "Recall (classe 1)": 0.8886895363858188,
+        "F1 (classe 1)": 0.8618757612667479
+      },
+      "baseline_test": {
+        "PR-AUC": 0.58746152873224,
+        "ROC-AUC": 0.5,
+        "Accuracy": 0.58746152873224,
+        "Balanced accuracy": 0.5,
+        "Precision (classe 1)": 0.58746152873224,
+        "Recall (classe 1)": 1.0,
+        "F1 (classe 1)": 0.7401269487159058
+      },
+      "n_inputs": 23,
+      "decision_threshold": 0.5,
+      "origin": "atelier",
+      "target": {
+        "name": "usager_blesse",
+        "definition": "La personne impliquée est-elle blessée (blessé léger, hospitalisé ou tué) ou indemne ? Le fichier BAAC ne contient que des accidents ayant fait au moins un blessé : la probabilité vaut pour ces accidents, pas pour tout accrochage.",
+        "classes": {
+          "0": "Indemne",
+          "1": "Blessé"
+        },
+        "count": false
+      },
+      "sizes": {
+        "train": 95135,
+        "validation": null,
+        "test": 23719
+      },
+      "figures": [
+        "1_comparaison_modeles.png",
+        "2_importance_variables.png",
+        "3_coefficients_regression_logistique.png"
       ]
     }
   ]

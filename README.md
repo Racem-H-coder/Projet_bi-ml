@@ -73,7 +73,7 @@ flowchart LR
 
     subgraph APP[Application VIGIE]
         PIPE[Pipelines Python<br/>agrégations et registre]
-        API[API FastAPI<br/>12 modèles]
+        API[API FastAPI<br/>13 modèles]
         WEB[Site Next.js<br/>exploration et prédiction]
     end
 
@@ -268,12 +268,13 @@ La conclusion textuelle du notebook multiclasse affiche des valeurs légèrement
 | Couche | Fonctionnement | État |
 |---|---|---|
 | `pipelines/` | Audit des sources, extraction PBIX/DAX, génération des KPI, cartes 3D, clusters, registre et artefacts | Code et sorties présents ; reconstruction dépendante de sources externes |
-| `api/` | API FastAPI qui charge 12 artefacts `joblib`, valide les entrées et sert prédictions, comparaisons, lots, KPI, clusters et copilote | Implémenté localement |
+| `api/` | API FastAPI qui charge 13 artefacts `joblib`, valide les entrées et sert prédictions, comparaisons, lots, KPI, clusters et copilote | Implémenté localement |
 | `web/` | Application Next.js : accueil, exploration UK/Chicago/Metro, prédiction, copilote, méthodologie et équipe | Implémenté localement |
 
 Fonctionnalités constatées :
 
-- registre et fiches de 12 modèles supervisés ;
+- registre et fiches de 13 modèles supervisés, dont deux issus des ateliers (collisions par heure au Royaume-Uni en 2024, usager blessé ou indemne en France en 2023) : `python -m pipelines.export_ateliers --sources <dossier des ateliers>` ;
+- prédiction par questions en langage courant (`web/src/config/questions.ts`) ;
 - formulaires de prédiction unitaire et traitement CSV par lot ;
 - comparaison de scénarios ;
 - visualisations cartographiques/3D et vues de clusters à partir des fichiers statiques ;

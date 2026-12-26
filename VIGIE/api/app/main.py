@@ -23,7 +23,7 @@ journal = logging.getLogger("vigie.api")
 DESCRIPTION = """
 API de la plateforme **VIGIE · Intelligence routière** (projet ESPRIT « Road Safety — Data Warehouse + Machine Learning »).
 
-- **Modèles** : 12 modèles supervisés (6 jeux de données × classification / régression), chargés tels quels depuis les notebooks de l'équipe.
+- **Modèles** : 13 modèles supervisés (Royaume-Uni, France, Chicago, Minneapolis), chargés tels quels depuis les notebooks de l'équipe.
 - **Prédiction** : une observation (`/predict/{id}`) ou un fichier CSV (`/predict/{id}/batch`).
 - **Données** : profils de clustering et indicateurs UK générés par `pipelines/`.
 - **Copilote** : agent conversationnel en flux SSE, qui n'utilise que ces outils.
@@ -49,7 +49,7 @@ app = FastAPI(
     lifespan=cycle_de_vie,
     openapi_tags=[
         {"name": "Santé", "description": "État du service."},
-        {"name": "Modèles", "description": "Catalogue et fiches des 12 modèles."},
+        {"name": "Modèles", "description": "Catalogue et fiches des modèles."},
         {"name": "Prédiction", "description": "Prédiction unitaire, par lot et comparaison de scénarios."},
         {"name": "Données", "description": "Clusters et indicateurs générés par les pipelines."},
         {"name": "Copilote", "description": "Agent conversationnel (SSE)."},

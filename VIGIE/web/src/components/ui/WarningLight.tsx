@@ -91,7 +91,7 @@ export function WarningLight({ libelle, valeur, mesure, intensite = 1, etat = "a
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline justify-between gap-3">
-          <span className="truncate text-[0.95rem] leading-tight font-medium text-texte">{libelle}</span>
+          <span className="text-[0.95rem] leading-tight font-medium text-texte">{libelle}</span>
           {mesure ? <span className={cn("shrink-0 chiffre text-[0.85rem] font-semibold", texte)}>{mesure}</span> : null}
         </span>
         {valeur ? <span className="mt-0.5 block truncate text-[0.82rem] leading-tight text-texte-doux">{valeur}</span> : null}

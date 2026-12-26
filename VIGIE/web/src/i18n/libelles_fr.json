@@ -20,37 +20,52 @@
     "script": "pipelines/build_codebook.py",
     "traductions": "pipelines/traductions/ (dft_glossaire.json, dft_exceptions.json, valeurs_hors_dft.json)",
     "description": "variable -> valeur -> {fr, en}. « en » = libellé d'origine (dictionnaire DfT ou fiche modèle) ; quand la source n'a pas de libellé (heures, mois, catégories de Chicago et de Metro), « en » reprend la valeur brute.",
-    "nb_variables": 78,
-    "nb_valeurs": 769,
+    "nb_variables": 99,
+    "nb_valeurs": 917,
     "variables_formulaires": [
+      "agg",
       "alignment",
+      "atm",
       "bus_or_coach_passenger",
       "car_passenger",
       "carriageway_hazards",
       "casualty_class",
       "casualty_imd_decile",
       "casualty_type",
+      "catr",
+      "catu",
+      "choc",
+      "circ",
+      "col",
       "crash_day_of_week",
       "crash_hour",
       "crash_month",
       "day_of_week",
       "driver_imd_decile",
+      "equipement",
       "first_crash_type",
       "first_road_class",
+      "heure",
       "holiday",
       "hour",
+      "int",
       "intersection_related_i",
       "is_holiday",
+      "jour_ferie",
       "journey_purpose_of_driver",
       "junction_control",
       "junction_detail",
       "junction_location",
       "light_conditions",
       "lighting_condition",
+      "lum",
       "month",
+      "obs",
+      "obsm",
       "pedestrian_crossing",
       "pedestrian_location",
       "pedestrian_movement",
+      "plan",
       "propulsion_code",
       "road_defect",
       "road_surface_conditions",
@@ -59,16 +74,22 @@
       "second_road_class",
       "sex_of_casualty",
       "sex_of_driver",
+      "sexe",
+      "situ",
       "special_conditions_at_site",
+      "surf",
       "towing_and_articulation",
       "traffic_control_device",
       "trafficway_type",
+      "trajet",
       "trunk_road_flag",
       "urban_or_rural_area",
       "vehicle_left_hand_drive",
       "vehicle_location_restricted_lane",
       "vehicle_manoeuvre",
       "vehicle_type",
+      "vehicule",
+      "vehicule_adverse",
       "weather_condition",
       "weather_conditions",
       "weather_main",
@@ -95,21 +116,9 @@
       ],
       "collision_regression": [
         "hour",
-        "month",
         "day_of_week",
-        "first_road_class",
-        "road_type",
-        "junction_detail",
-        "junction_control",
-        "second_road_class",
-        "pedestrian_crossing",
-        "light_conditions",
-        "weather_conditions",
-        "road_surface_conditions",
-        "special_conditions_at_site",
-        "carriageway_hazards",
-        "urban_or_rural_area",
-        "trunk_road_flag"
+        "month",
+        "jour_ferie"
       ],
       "casualty_classification": [
         "casualty_class",
@@ -249,6 +258,28 @@
         "weather_main",
         "is_holiday",
         "holiday"
+      ],
+      "france_classification": [
+        "heure",
+        "equipement",
+        "vehicule",
+        "vehicule_adverse",
+        "catu",
+        "sexe",
+        "trajet",
+        "obs",
+        "obsm",
+        "choc",
+        "catr",
+        "agg",
+        "int",
+        "lum",
+        "atm",
+        "col",
+        "surf",
+        "plan",
+        "circ",
+        "situ"
       ]
     },
     "champs_dft_non_traduits": {
@@ -3501,6 +3532,640 @@
       "12": {
         "fr": "Décembre",
         "en": "12"
+      }
+    },
+    "jour_ferie": {
+      "0": {
+        "fr": "Jour ordinaire",
+        "en": "0"
+      },
+      "1": {
+        "fr": "Jour férié",
+        "en": "1"
+      }
+    },
+    "heure": {
+      "0": {
+        "fr": "0 h",
+        "en": "0"
+      },
+      "1": {
+        "fr": "1 h",
+        "en": "1"
+      },
+      "2": {
+        "fr": "2 h",
+        "en": "2"
+      },
+      "3": {
+        "fr": "3 h",
+        "en": "3"
+      },
+      "4": {
+        "fr": "4 h",
+        "en": "4"
+      },
+      "5": {
+        "fr": "5 h",
+        "en": "5"
+      },
+      "6": {
+        "fr": "6 h",
+        "en": "6"
+      },
+      "7": {
+        "fr": "7 h",
+        "en": "7"
+      },
+      "8": {
+        "fr": "8 h",
+        "en": "8"
+      },
+      "9": {
+        "fr": "9 h",
+        "en": "9"
+      },
+      "10": {
+        "fr": "10 h",
+        "en": "10"
+      },
+      "11": {
+        "fr": "11 h",
+        "en": "11"
+      },
+      "12": {
+        "fr": "12 h",
+        "en": "12"
+      },
+      "13": {
+        "fr": "13 h",
+        "en": "13"
+      },
+      "14": {
+        "fr": "14 h",
+        "en": "14"
+      },
+      "15": {
+        "fr": "15 h",
+        "en": "15"
+      },
+      "16": {
+        "fr": "16 h",
+        "en": "16"
+      },
+      "17": {
+        "fr": "17 h",
+        "en": "17"
+      },
+      "18": {
+        "fr": "18 h",
+        "en": "18"
+      },
+      "19": {
+        "fr": "19 h",
+        "en": "19"
+      },
+      "20": {
+        "fr": "20 h",
+        "en": "20"
+      },
+      "21": {
+        "fr": "21 h",
+        "en": "21"
+      },
+      "22": {
+        "fr": "22 h",
+        "en": "22"
+      },
+      "23": {
+        "fr": "23 h",
+        "en": "23"
+      }
+    },
+    "equipement": {
+      "Aucun": {
+        "fr": "Aucun",
+        "en": "Aucun"
+      },
+      "Autre / non renseigné": {
+        "fr": "Autre ou non renseigné",
+        "en": "Autre / non renseigné"
+      },
+      "Casque": {
+        "fr": "Casque",
+        "en": "Casque"
+      },
+      "Ceinture": {
+        "fr": "Ceinture",
+        "en": "Ceinture"
+      },
+      "Dispositif enfant": {
+        "fr": "Siège enfant",
+        "en": "Dispositif enfant"
+      },
+      "Non déterminable": {
+        "fr": "Non déterminable",
+        "en": "Non déterminable"
+      }
+    },
+    "vehicule": {
+      "Autre": {
+        "fr": "Autre",
+        "en": "Autre"
+      },
+      "Bus / car / tram / train": {
+        "fr": "Bus, car, tram ou train",
+        "en": "Bus / car / tram / train"
+      },
+      "Cyclo / scooter ≤ 50": {
+        "fr": "Scooter ou cyclo (50 cm³ max)",
+        "en": "Cyclo / scooter ≤ 50"
+      },
+      "Moto 50-125": {
+        "fr": "Moto (50 à 125 cm³)",
+        "en": "Moto 50-125"
+      },
+      "Moto > 125": {
+        "fr": "Moto (plus de 125 cm³)",
+        "en": "Moto > 125"
+      },
+      "Poids lourd": {
+        "fr": "Poids lourd",
+        "en": "Poids lourd"
+      },
+      "Tracteur / engin": {
+        "fr": "Tracteur ou engin",
+        "en": "Tracteur / engin"
+      },
+      "Trottinette (EDP)": {
+        "fr": "Trottinette",
+        "en": "Trottinette (EDP)"
+      },
+      "Utilitaire": {
+        "fr": "Utilitaire",
+        "en": "Utilitaire"
+      },
+      "Voiture": {
+        "fr": "Voiture",
+        "en": "Voiture"
+      },
+      "Vélo": {
+        "fr": "Vélo",
+        "en": "Vélo"
+      }
+    },
+    "vehicule_adverse": {
+      "Aucun (seul)": {
+        "fr": "Aucun, véhicule seul",
+        "en": "Aucun (seul)"
+      },
+      "Autre": {
+        "fr": "Autre",
+        "en": "Autre"
+      },
+      "Bus / car / tram / train": {
+        "fr": "Bus, car, tram ou train",
+        "en": "Bus / car / tram / train"
+      },
+      "Cyclo / scooter ≤ 50": {
+        "fr": "Scooter ou cyclo (50 cm³ max)",
+        "en": "Cyclo / scooter ≤ 50"
+      },
+      "Moto 50-125": {
+        "fr": "Moto (50 à 125 cm³)",
+        "en": "Moto 50-125"
+      },
+      "Moto > 125": {
+        "fr": "Moto (plus de 125 cm³)",
+        "en": "Moto > 125"
+      },
+      "Poids lourd": {
+        "fr": "Poids lourd",
+        "en": "Poids lourd"
+      },
+      "Tracteur / engin": {
+        "fr": "Tracteur ou engin",
+        "en": "Tracteur / engin"
+      },
+      "Trottinette (EDP)": {
+        "fr": "Trottinette",
+        "en": "Trottinette (EDP)"
+      },
+      "Utilitaire": {
+        "fr": "Utilitaire",
+        "en": "Utilitaire"
+      },
+      "Voiture": {
+        "fr": "Voiture",
+        "en": "Voiture"
+      },
+      "Vélo": {
+        "fr": "Vélo",
+        "en": "Vélo"
+      }
+    },
+    "catu": {
+      "Conducteur": {
+        "fr": "Conducteur",
+        "en": "Conducteur"
+      },
+      "Passager": {
+        "fr": "Passager",
+        "en": "Passager"
+      },
+      "Piéton": {
+        "fr": "Piéton",
+        "en": "Piéton"
+      }
+    },
+    "sexe": {
+      "Femme": {
+        "fr": "Femme",
+        "en": "Femme"
+      },
+      "Homme": {
+        "fr": "Homme",
+        "en": "Homme"
+      }
+    },
+    "trajet": {
+      "Autre": {
+        "fr": "Autre",
+        "en": "Autre"
+      },
+      "Autre / non renseigné": {
+        "fr": "Autre ou non renseigné",
+        "en": "Autre / non renseigné"
+      },
+      "Courses": {
+        "fr": "Courses",
+        "en": "Courses"
+      },
+      "Domicile-travail": {
+        "fr": "Domicile-travail",
+        "en": "Domicile-travail"
+      },
+      "Domicile-école": {
+        "fr": "Domicile-école",
+        "en": "Domicile-école"
+      },
+      "Loisirs": {
+        "fr": "Loisirs",
+        "en": "Loisirs"
+      },
+      "Professionnel": {
+        "fr": "Professionnel",
+        "en": "Professionnel"
+      }
+    },
+    "obs": {
+      "Arbre": {
+        "fr": "Arbre",
+        "en": "Arbre"
+      },
+      "Aucun": {
+        "fr": "Aucun",
+        "en": "Aucun"
+      },
+      "Autre / non renseigné": {
+        "fr": "Autre ou non renseigné",
+        "en": "Autre / non renseigné"
+      },
+      "Autre obstacle": {
+        "fr": "Autre obstacle",
+        "en": "Autre obstacle"
+      },
+      "Fossé / talus": {
+        "fr": "Fossé ou talus",
+        "en": "Fossé / talus"
+      },
+      "Glissière": {
+        "fr": "Glissière de sécurité",
+        "en": "Glissière"
+      },
+      "Mur / pile de pont": {
+        "fr": "Mur ou pile de pont",
+        "en": "Mur / pile de pont"
+      },
+      "Poteau / support": {
+        "fr": "Poteau",
+        "en": "Poteau / support"
+      },
+      "Sortie de route sans obstacle": {
+        "fr": "Sortie de route sans obstacle",
+        "en": "Sortie de route sans obstacle"
+      },
+      "Véhicule en stationnement": {
+        "fr": "Véhicule en stationnement",
+        "en": "Véhicule en stationnement"
+      },
+      "Îlot / bordure": {
+        "fr": "Îlot ou bordure",
+        "en": "Îlot / bordure"
+      }
+    },
+    "obsm": {
+      "Animal": {
+        "fr": "Animal",
+        "en": "Animal"
+      },
+      "Aucun": {
+        "fr": "Aucun",
+        "en": "Aucun"
+      },
+      "Autre": {
+        "fr": "Autre",
+        "en": "Autre"
+      },
+      "Autre / non renseigné": {
+        "fr": "Autre ou non renseigné",
+        "en": "Autre / non renseigné"
+      },
+      "Piéton": {
+        "fr": "Piéton",
+        "en": "Piéton"
+      },
+      "Train / tram": {
+        "fr": "Train ou tram",
+        "en": "Train / tram"
+      },
+      "Véhicule": {
+        "fr": "Véhicule",
+        "en": "Véhicule"
+      }
+    },
+    "choc": {
+      "Arrière": {
+        "fr": "Arrière",
+        "en": "Arrière"
+      },
+      "Aucun": {
+        "fr": "Aucun",
+        "en": "Aucun"
+      },
+      "Autre / non renseigné": {
+        "fr": "Autre ou non renseigné",
+        "en": "Autre / non renseigné"
+      },
+      "Avant": {
+        "fr": "Avant",
+        "en": "Avant"
+      },
+      "Chocs multiples (tonneaux)": {
+        "fr": "Chocs multiples (tonneaux)",
+        "en": "Chocs multiples (tonneaux)"
+      },
+      "Côté": {
+        "fr": "Côté",
+        "en": "Côté"
+      }
+    },
+    "catr": {
+      "Autoroute": {
+        "fr": "Autoroute",
+        "en": "Autoroute"
+      },
+      "Autre / non renseigné": {
+        "fr": "Autre ou non renseigné",
+        "en": "Autre / non renseigné"
+      },
+      "Communale": {
+        "fr": "Communale",
+        "en": "Communale"
+      },
+      "Départementale": {
+        "fr": "Départementale",
+        "en": "Départementale"
+      },
+      "Métropole urbaine": {
+        "fr": "Métropole urbaine",
+        "en": "Métropole urbaine"
+      },
+      "Nationale": {
+        "fr": "Nationale",
+        "en": "Nationale"
+      }
+    },
+    "agg": {
+      "En agglomération": {
+        "fr": "En agglomération",
+        "en": "En agglomération"
+      },
+      "Hors agglomération": {
+        "fr": "Hors agglomération",
+        "en": "Hors agglomération"
+      }
+    },
+    "int": {
+      "Autre / non renseigné": {
+        "fr": "Autre ou non renseigné",
+        "en": "Autre / non renseigné"
+      },
+      "Autre intersection": {
+        "fr": "Autre intersection",
+        "en": "Autre intersection"
+      },
+      "Giratoire": {
+        "fr": "Giratoire",
+        "en": "Giratoire"
+      },
+      "Hors intersection": {
+        "fr": "Hors intersection",
+        "en": "Hors intersection"
+      },
+      "Intersection": {
+        "fr": "Intersection",
+        "en": "Intersection"
+      },
+      "Passage à niveau": {
+        "fr": "Passage à niveau",
+        "en": "Passage à niveau"
+      },
+      "Place": {
+        "fr": "Place",
+        "en": "Place"
+      }
+    },
+    "lum": {
+      "Autre / non renseigné": {
+        "fr": "Autre ou non renseigné",
+        "en": "Autre / non renseigné"
+      },
+      "Crépuscule / aube": {
+        "fr": "Aube ou crépuscule",
+        "en": "Crépuscule / aube"
+      },
+      "Nuit sans éclairage": {
+        "fr": "Nuit sans éclairage",
+        "en": "Nuit sans éclairage"
+      },
+      "Nuit éclairée": {
+        "fr": "Nuit éclairée",
+        "en": "Nuit éclairée"
+      },
+      "Nuit, éclairage éteint": {
+        "fr": "Nuit, éclairage éteint",
+        "en": "Nuit, éclairage éteint"
+      },
+      "Plein jour": {
+        "fr": "Plein jour",
+        "en": "Plein jour"
+      }
+    },
+    "atm": {
+      "Autre / non renseigné": {
+        "fr": "Autre ou non renseigné",
+        "en": "Autre / non renseigné"
+      },
+      "Brouillard": {
+        "fr": "Brouillard",
+        "en": "Brouillard"
+      },
+      "Couvert": {
+        "fr": "Couvert",
+        "en": "Couvert"
+      },
+      "Neige / grêle": {
+        "fr": "Neige ou grêle",
+        "en": "Neige / grêle"
+      },
+      "Normale": {
+        "fr": "Temps normal",
+        "en": "Normale"
+      },
+      "Pluie": {
+        "fr": "Pluie",
+        "en": "Pluie"
+      },
+      "Vent fort": {
+        "fr": "Vent fort",
+        "en": "Vent fort"
+      },
+      "Éblouissant": {
+        "fr": "Soleil éblouissant",
+        "en": "Éblouissant"
+      }
+    },
+    "col": {
+      "Autre / non renseigné": {
+        "fr": "Autre ou non renseigné",
+        "en": "Autre / non renseigné"
+      },
+      "Autre collision": {
+        "fr": "Autre collision",
+        "en": "Autre collision"
+      },
+      "En chaîne (3+)": {
+        "fr": "En chaîne (3 véhicules ou plus)",
+        "en": "En chaîne (3+)"
+      },
+      "Frontale": {
+        "fr": "Frontale",
+        "en": "Frontale"
+      },
+      "Multiple (3+)": {
+        "fr": "Multiple (3 véhicules ou plus)",
+        "en": "Multiple (3+)"
+      },
+      "Par l'arrière": {
+        "fr": "Par l'arrière",
+        "en": "Par l'arrière"
+      },
+      "Par le côté": {
+        "fr": "Par le côté",
+        "en": "Par le côté"
+      },
+      "Sans collision": {
+        "fr": "Sans collision",
+        "en": "Sans collision"
+      }
+    },
+    "surf": {
+      "Autre / non renseigné": {
+        "fr": "Autre ou non renseigné",
+        "en": "Autre / non renseigné"
+      },
+      "Mouillée": {
+        "fr": "Mouillée",
+        "en": "Mouillée"
+      },
+      "Neige / verglas": {
+        "fr": "Neige ou verglas",
+        "en": "Neige / verglas"
+      },
+      "Normale": {
+        "fr": "Sèche",
+        "en": "Normale"
+      }
+    },
+    "plan": {
+      "Autre / non renseigné": {
+        "fr": "Autre ou non renseigné",
+        "en": "Autre / non renseigné"
+      },
+      "Rectiligne": {
+        "fr": "Rectiligne",
+        "en": "Rectiligne"
+      },
+      "Virage": {
+        "fr": "Virage",
+        "en": "Virage"
+      },
+      "Virage en S": {
+        "fr": "Virage en S",
+        "en": "Virage en S"
+      }
+    },
+    "circ": {
+      "Autre / non renseigné": {
+        "fr": "Autre ou non renseigné",
+        "en": "Autre / non renseigné"
+      },
+      "Chaussées séparées": {
+        "fr": "Chaussées séparées",
+        "en": "Chaussées séparées"
+      },
+      "Double sens": {
+        "fr": "Double sens",
+        "en": "Double sens"
+      },
+      "Sens unique": {
+        "fr": "Sens unique",
+        "en": "Sens unique"
+      },
+      "Voies à affectation variable": {
+        "fr": "Voies à affectation variable",
+        "en": "Voies à affectation variable"
+      }
+    },
+    "situ": {
+      "Accotement": {
+        "fr": "Accotement",
+        "en": "Accotement"
+      },
+      "Autre / non renseigné": {
+        "fr": "Autre ou non renseigné",
+        "en": "Autre / non renseigné"
+      },
+      "Autre voie spéciale": {
+        "fr": "Autre voie spéciale",
+        "en": "Autre voie spéciale"
+      },
+      "Bande d'arrêt d'urgence": {
+        "fr": "Bande d'arrêt d'urgence",
+        "en": "Bande d'arrêt d'urgence"
+      },
+      "Chaussée": {
+        "fr": "Chaussée",
+        "en": "Chaussée"
+      },
+      "Piste cyclable": {
+        "fr": "Piste cyclable",
+        "en": "Piste cyclable"
+      },
+      "Trottoir": {
+        "fr": "Trottoir",
+        "en": "Trottoir"
       }
     }
   }

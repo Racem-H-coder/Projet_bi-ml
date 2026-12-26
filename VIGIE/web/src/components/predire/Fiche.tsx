@@ -167,9 +167,8 @@ export default function Fiche({ fiche }: { fiche: ReponseFiche }) {
   const p = m.provenance;
   const metriques = Object.entries(m.metrics_test);
   return (
-    <section id="fiche" aria-labelledby="titre-fiche" className="mt-20 scroll-mt-24 border-t border-bordure pt-12">
-      <p className="signal text-[0.66rem] text-texte-doux">Transparence</p>
-      <h2 id="titre-fiche" className="mt-2 text-titre-2">
+    <section aria-labelledby="titre-fiche" className="pt-10 pb-8">
+      <h2 id="titre-fiche" className="text-titre-3">
         Fiche du modèle
       </h2>
       <p className="mt-4 max-w-[68ch] text-chapo text-texte-doux">{m.target.definition}</p>

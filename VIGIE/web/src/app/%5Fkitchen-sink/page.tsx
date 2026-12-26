@@ -90,7 +90,7 @@ export default async function KitchenSink() {
           <RoadSign href="/explorer" taille="lg" direction="haut-droite" detail="Tableaux de bord · 3D · clusters">
             Explorer
           </RoadSign>
-          <RoadSign href="/predire" taille="lg" couleur="vert" direction="droite" detail="12 modèles">
+          <RoadSign href="/predire" taille="lg" couleur="vert" direction="droite" detail="13 modèles">
             Prédire
           </RoadSign>
           <RoadSign href="/copilote" taille="lg" direction="droite" cartouche="IA" detail="Agent">

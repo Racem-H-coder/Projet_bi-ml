@@ -2,19 +2,22 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { api, ErreurApi, type Entrees, type ReponseFiche, type ReponsePrediction } from "@/lib/api";
-import type { FicheModele, IdModele } from "@/types/modeles";
+import type { EntreeModele, FicheModele, IdModele } from "@/types/modeles";
 import { GROUPES_VARIABLES } from "@/types/i18n";
-import { Picto, Temoin } from "@/components/ui/WarningLight";
+import { Picto } from "@/components/ui/WarningLight";
 import { EtatErreur, Squelette } from "@/components/ui/etats";
 import { nombre } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Champ, CarteChicago } from "./Champs";
-import Resultat, { BarreMobile } from "./Resultat";
+import Resultat, { BarreMobile, texteValeur } from "./Resultat";
+import { ProfilJournee } from "./ProfilJournee";
 import Fiche from "./Fiche";
 import Lot from "./Lot";
 import { Reglette, fmtMetrique } from "./gain";
-import { groupeChamp, nomChamp, pictoGroupe } from "./libelles";
-import { PREREGLAGES, appliquer, defauts } from "./prereglages";
+import { groupeChamp, nomChamp, uniteLisible } from "./libelles";
+import { accorder } from "./accords";
+import { appliquer, defauts, prereglagesDe } from "./prereglages";
+import { QUESTIONS } from "@/config/questions";
 
 /** Entrées initiales : valeurs par défaut, remplacées par les paramètres d'URL valides (`?hour=8&weather_main=Snow`). */
 function depuisUrl(m: FicheModele, query: URLSearchParams): Entrees {
@@ -66,7 +69,7 @@ export default function Atelier({ id }: { id: IdModele }) {
   if (!fiche)
     return erreur ? (
       <EtatErreur
-        titre="Fiche du modèle indisponible"
+        titre="Cette question est momentanément indisponible"
         action={
           <button className="h-10 rounded-(--r-1) border border-ia px-4 text-sm font-semibold text-ia hover:bg-ia/10" onClick={() => reessayer((n) => n + 1)}>
             Réessayer
@@ -77,8 +80,8 @@ export default function Atelier({ id }: { id: IdModele }) {
       </EtatErreur>
     ) : (
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]">
-        <Squelette className="h-[32rem]" libelle="Chargement des paramètres du modèle" />
-        <Squelette className="h-[32rem]" libelle="Chargement de l’instrument" />
+        <Squelette className="h-[32rem]" libelle="Chargement de la réponse" />
+        <Squelette className="h-[32rem]" libelle="Chargement des réglages" />
       </div>
     );
   return <Console key={id} fiche={fiche} />;
@@ -99,6 +102,9 @@ function Console({ fiche }: { fiche: ReponseFiche }) {
     [lent, ralentir] = useState(false);
   const instrument = useRef<HTMLElement>(null);
   const premier = useRef(true);
+  const [ajustes, annoncer] = useState<string[]>([]);
+  const [deplie, ouvrir] = useState(false);
+  const metric = fiche.metrique_principale;
   const enCours = calcule !== inputs;
 
   // Navigation externe vers la même page avec d'autres paramètres (lien du copilote) : on recharge le scénario.
@@ -182,107 +188,41 @@ function Console({ fiche }: { fiche: ReponseFiche }) {
     return () => obs.disconnect();
   }, []);
 
-  const changer = (k: string, v: Entrees[string]) => regler((s) => ({ ...s, [k]: v }));
-  const prereglages = PREREGLAGES[m.dataset];
+  const changer = (k: string, v: Entrees[string]) => {
+    const suite = accorder(m.id, k, v, inputs);
+    annoncer(Object.keys(suite));
+    regler((s) => ({ ...s, [k]: v, ...suite }));
+  };
+  const remplacer = (e: Entrees) => {
+    annoncer([]);
+    regler(e);
+  };
   const valeursDefaut = defauts(m);
-  const metric = fiche.metrique_principale;
+  const q = QUESTIONS[m.id];
+  const cles = q.cles.flatMap((n) => m.inputs.find((c) => c.name === n) ?? []);
+  const autres = m.inputs.filter((c) => !q.cles.includes(c.name));
+  const autresModifies = autres.filter((c) => inputs[c.name] !== c.default).length;
+  const heureUnique = m.task === "regression" && ["collision", "metro"].includes(m.dataset);
 
   const soumettre = (e: FormEvent) => {
     e.preventDefault();
     forcer((n) => n + 1);
   };
+  const champ = (c: EntreeModele, className?: string) => (
+    <Champ key={c.name} champ={c} valeur={inputs[c.name]} changer={(v) => changer(c.name, v)} className={className} />
+  );
 
   return (
     <>
       <BarreMobile resultat={resultat} fiche={m} visible={barre} enCours={enCours} />
 
-      {/* Bandeau du modèle */}
-      <div className="mb-10 grid gap-5 rounded-(--r-3) border border-bordure bg-fond-eleve/60 p-5 sm:p-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-10">
-        <div className="min-w-0">
-          <p className="signal text-[0.62rem] text-texte-doux">Modèle champion</p>
-          <p className="mt-1.5 font-titre text-[1.25rem] leading-tight text-texte">{m.champion}</p>
-          <p className="mt-1 text-[0.8rem] text-texte-doux">
-            Sélectionné sur {m.selection_metric} · {nombre(m.inputs.length)} variables d’entrée · test sur {nombre(m.sizes.test)} lignes
-          </p>
-        </div>
-        <div className="min-w-0">
-          <p className="flex items-baseline gap-2">
-            <span className="signal text-[0.62rem] text-texte-doux">{metric.nom} (test)</span>
-            <span className="chiffre text-[1.6rem] leading-none font-semibold text-texte">{fmtMetrique(metric.valeur)}</span>
-          </p>
-          <Reglette m={metric} className="mt-3" />
-        </div>
-        <a href="#fiche" className="signal text-[0.66rem] text-texte underline-offset-4 hover:text-ia hover:underline">
-          Fiche du modèle ↓
-        </a>
-      </div>
-
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:grid-rows-[auto_1fr] lg:gap-x-10 xl:gap-x-14">
-        {/* Modes de conduite */}
-        <section aria-labelledby="titre-modes" className="@container/modes min-w-0 lg:col-start-1 lg:row-start-1">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 id="titre-modes" className="signal text-[0.7rem] text-texte">
-                Modes de conduite
-              </h2>
-              <p className="mt-1 text-[0.82rem] text-texte-doux">
-                Des scénarios types, construits avec les modalités du modèle. Chaque variable reste réglable.
-              </p>
-            </div>
-            <button
-              type="button"
-              aria-pressed={memes(inputs, valeursDefaut)}
-              onClick={() => regler(valeursDefaut)}
-              className={cn(
-                "h-9 rounded-full border px-4 text-[0.78rem] transition-colors",
-                memes(inputs, valeursDefaut) ? "border-ia/60 text-ia" : "border-bordure-forte text-texte-doux hover:border-ia hover:text-texte",
-              )}
-            >
-              Situation la plus fréquente
-            </button>
-          </div>
-          <ul className="-mx-[var(--marge)] flex snap-x gap-3 overflow-x-auto px-[var(--marge)] pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:px-0 sm:pb-0 @3xl/modes:grid-cols-4">
-            {prereglages.map((p) => {
-              const valeurs = appliquer(m, p);
-              const actif = memes(inputs, valeurs);
-              return (
-                <li key={p.id} className="w-[13.5rem] shrink-0 snap-start sm:w-auto">
-                  <button
-                    type="button"
-                    aria-pressed={actif}
-                    data-prereglage={p.id}
-                    onClick={() => regler(valeurs)}
-                    className={cn(
-                      "group flex h-full w-full flex-col items-start gap-2 rounded-(--r-2) border p-4 text-left transition-[border-color,background-color,box-shadow] duration-300",
-                      actif ? "border-ia bg-ia/8 shadow-lueur-cyan" : "border-bordure bg-fond-eleve hover:border-bordure-forte hover:bg-surface",
-                    )}
-                  >
-                    <span className="flex w-full items-center justify-between">
-                      <span
-                        className={cn(
-                          "grid size-9 place-items-center rounded-(--r-1) border transition-colors",
-                          actif ? "border-ia/60 text-ia" : "border-bordure-forte text-texte-doux group-hover:text-texte",
-                        )}
-                      >
-                        <Picto nom={p.picto} className="size-[1.1rem]" />
-                      </span>
-                      {actif ? <Temoin etat="ia" /> : null}
-                    </span>
-                    <span className="text-[0.9rem] leading-snug font-semibold text-texte">{p.nom}</span>
-                    <span className="text-[0.76rem] leading-snug text-texte-doux">{p.description}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        {/* Instrument */}
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] lg:gap-x-12 xl:gap-x-16">
+        {/* La réponse d'abord, à l'écran comme pour les lecteurs d'écran */}
         <aside
           id="instrument"
           ref={instrument}
-          aria-label="Résultat de la prédiction"
-          className="@container/instrument min-w-0 scroll-mt-24 self-start lg:sticky lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          aria-label="Réponse"
+          className="@container/instrument min-w-0 scroll-mt-24 self-start lg:sticky"
           style={{ top: haut }}
         >
           <Resultat
@@ -293,75 +233,142 @@ function Console({ fiche }: { fiche: ReponseFiche }) {
             lent={lent}
             erreur={erreur}
             figer={() => figer(resultat)}
-            revenir={() => reference && regler({ ...reference.inputs })}
+            revenir={() => reference && remplacer({ ...reference.inputs })}
             effacer={() => figer(null)}
+            enfants={heureUnique ? <ProfilJournee id={m.id} inputs={inputs} unite={uniteLisible(m)} choisir={(h) => changer("hour", h)} /> : null}
           />
         </aside>
 
-        {/* Scénario */}
-        <form onSubmit={soumettre} className="@container/form min-w-0 lg:col-start-1 lg:row-start-2" aria-label="Scénario à simuler">
-          <div className="grid grid-flow-row-dense content-start gap-x-10 @xl/form:grid-cols-2">
-            {GROUPES_VARIABLES.map((g) => {
-              const champs = m.inputs.filter((c) => groupeChamp(c.name) === g);
-              if (!champs.length) return null;
-              const modifies = champs.filter((c) => inputs[c.name] !== c.default).length;
-              const carte = m.dataset === "chicago" && g === "Lieu";
-              const large = champs.length > 2 || carte;
+        <form onSubmit={soumettre} className="@container/form min-w-0" aria-label="Situation à simuler">
+          <h2 className="text-titre-3">Décrivez la situation</h2>
+          <p className="mt-2 text-[0.92rem] text-texte-doux">La réponse se met à jour à chaque changement.</p>
+
+          <div role="group" aria-label="Exemples" className="mt-5 flex flex-wrap gap-2">
+            {prereglagesDe(m).map((p) => {
+              const valeurs = appliquer(m, p);
+              const actif = memes(inputs, valeurs);
               return (
-                <fieldset key={g} className={cn("@container/groupe min-w-0 border-t border-bordure pt-6 pb-9", large && "@xl/form:col-span-2")}>
-                  <legend className="contents">
-                    <span className="mb-6 flex items-center gap-3">
-                      <span className="grid size-8 place-items-center rounded-(--r-1) border border-bordure-forte text-texte-doux">
-                        <Picto nom={pictoGroupe(g)} className="size-4" />
-                      </span>
-                      <span className="signal text-[0.72rem] text-texte">{g}</span>
-                      <span className="chiffre text-[0.72rem] text-texte-doux">
-                        {nombre(champs.length)} variable{champs.length > 1 ? "s" : ""}
-                        {modifies ? ` · ${nombre(modifies)} modifiée${modifies > 1 ? "s" : ""}` : ""}
-                      </span>
-                    </span>
-                  </legend>
-                  <div className="grid grid-flow-row-dense gap-x-8 gap-y-7 @lg/groupe:grid-cols-2">
-                    {carte ? (
-                      <div className="@lg/groupe:row-span-2">
-                        <CarteChicago
-                          latitude={Number(inputs.latitude ?? NaN)}
-                          longitude={Number(inputs.longitude ?? NaN)}
-                          changer={(latitude, longitude) => regler((s) => ({ ...s, latitude, longitude }))}
-                        />
-                      </div>
-                    ) : null}
-                    {champs.map((c) => (
-                      <Champ
-                        key={c.name}
-                        champ={c}
-                        valeur={inputs[c.name]}
-                        changer={(v) => changer(c.name, v)}
-                        className={["hour", "crash_hour"].includes(c.name) && champs.length > 2 ? "@lg/groupe:row-span-2" : undefined}
-                      />
-                    ))}
-                  </div>
-                </fieldset>
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={actif}
+                  data-prereglage={p.id}
+                  title={p.description}
+                  onClick={() => remplacer(valeurs)}
+                  className={cn(
+                    "flex min-h-11 items-center gap-2 rounded-full border px-4 py-1.5 text-left text-[0.85rem] leading-tight transition-colors",
+                    actif ? "border-ia bg-ia/10 text-texte" : "border-bordure-forte text-texte hover:border-ia",
+                  )}
+                >
+                  <Picto nom={p.picto} className="size-4 shrink-0 text-texte-doux" />
+                  {p.nom}
+                </button>
               );
             })}
+            {memes(inputs, valeursDefaut) ? null : (
+              <button
+                type="button"
+                onClick={() => remplacer(valeursDefaut)}
+                className="min-h-11 px-3 text-[0.85rem] font-semibold text-ia underline underline-offset-4"
+              >
+                Réinitialiser
+              </button>
+            )}
           </div>
-          <div className="flex flex-wrap items-center gap-4 border-t border-bordure pt-6">
-            <button type="submit" className="h-11 rounded-(--r-1) bg-ia px-5 text-[0.85rem] font-bold text-ia-encre transition-shadow hover:shadow-lueur-cyan">
-              Calculer la prédiction
+
+          <div className="mt-8 grid grid-flow-row-dense gap-x-8 gap-y-7 @lg/form:grid-cols-2">
+            {cles.map((c) => champ(c, ["hour", "crash_hour"].includes(c.name) ? "@lg/form:row-span-2" : undefined))}
+          </div>
+
+          <p role="status" className={cn("text-[0.88rem] text-texte-doux", ajustes.length && "mt-6 border-l-2 border-ia pl-3")}>
+            {ajustes.length
+              ? `Pour rester cohérent, nous avons aussi réglé : ${ajustes.map((k) => `${nomChamp(k).toLowerCase()} (${texteValeur(k, inputs[k]).toLowerCase()})`).join(", ")}.`
+              : ""}
+          </p>
+
+          {autres.length ? (
+            <details className="pli mt-8 border-t border-bordure pt-5" onToggle={(e) => ouvrir(e.currentTarget.open)}>
+              <summary>
+                <span>
+                  Plus de détails{" "}
+                  <span className="font-normal text-texte-doux">
+                    ({nombre(autres.length)} réglage{autres.length > 1 ? "s" : ""} facultatif{autres.length > 1 ? "s" : ""}
+                    {autresModifies ? `, ${nombre(autresModifies)} modifié${autresModifies > 1 ? "s" : ""}` : ""})
+                  </span>
+                </span>
+              </summary>
+              <p className="pt-3 text-[0.88rem] text-texte-doux">Sans changement, chaque réglage garde la valeur la plus fréquente dans les données.</p>
+              <div className="grid grid-flow-row-dense content-start gap-x-10 pt-6 @xl/form:grid-cols-2">
+                {GROUPES_VARIABLES.map((g) => {
+                  const champs = autres.filter((c) => groupeChamp(c.name) === g);
+                  if (!champs.length) return null;
+                  const carte = m.dataset === "chicago" && g === "Lieu";
+                  const large = champs.length > 2 || carte;
+                  return (
+                    <fieldset key={g} className={cn("@container/groupe min-w-0 border-t border-bordure pt-5 pb-8", large && "@xl/form:col-span-2")}>
+                      <legend className="contents">
+                        <span className="mb-5 block text-[0.95rem] font-semibold text-texte">{g}</span>
+                      </legend>
+                      <div className="grid grid-flow-row-dense gap-x-8 gap-y-7 @lg/groupe:grid-cols-2">
+                        {carte && deplie ? (
+                          <div className="@lg/groupe:row-span-2">
+                            <CarteChicago
+                              latitude={Number(inputs.latitude ?? NaN)}
+                              longitude={Number(inputs.longitude ?? NaN)}
+                              changer={(latitude, longitude) => regler((s) => ({ ...s, latitude, longitude }))}
+                            />
+                          </div>
+                        ) : null}
+                        {champs.map((c) =>
+                          champ(c, ["hour", "crash_hour", "heure"].includes(c.name) && champs.length > 2 ? "@lg/groupe:row-span-2" : undefined),
+                        )}
+                      </div>
+                    </fieldset>
+                  );
+                })}
+              </div>
+            </details>
+          ) : null}
+          {erreur ? (
+            <button type="submit" className="mt-6 h-11 rounded-(--r-1) bg-ia px-5 text-[0.88rem] font-bold text-ia-encre">
+              Relancer le calcul
             </button>
-            <p className="max-w-[48ch] text-[0.78rem] text-texte-doux">
-              La prédiction se recalcule seule à chaque réglage ; ce bouton relance le calcul si l’API a été indisponible.
-            </p>
-          </div>
+          ) : null}
         </form>
       </div>
 
-      <p className="mt-14 border-l-2 border-accent pl-4 text-[0.88rem] text-texte-doux">
-        Outil pédagogique, pas un outil opérationnel. Les modèles d’accidentologie sont entraînés sur des accidents déclarés : ils décrivent des situations
-        comparables à celles des données, pas le risque d’un trajet réel, et n’établissent aucun lien de cause à effet.
+      <p className="mt-14 max-w-[80ch] border-l-2 border-accent pl-4 text-[0.92rem] text-texte-doux">
+        Outil pédagogique, à ne pas utiliser pour une décision réelle.{" "}
+        {m.dataset === "metro"
+          ? "Le modèle a appris sur des relevés de trafic passés."
+          : m.dataset === "france"
+            ? "Le fichier français ne contient que des accidents ayant fait au moins un blessé : la réponse ne vaut que pour ces accidents."
+            : "Le modèle a appris sur des accidents déclarés : il ne mesure pas le risque d’un trajet."}{" "}
+        Il repère des ressemblances, pas des causes.
       </p>
-      <Fiche fiche={fiche} />
-      <Lot fiche={m} />
+
+      <section aria-labelledby="titre-technique" className="mt-14">
+        <h2 id="titre-technique" className="text-titre-3">
+          Pour les spécialistes
+        </h2>
+        <div className="mt-5 border-b border-bordure">
+          <details id="fiche" className="pli scroll-mt-24 border-t border-bordure py-4">
+            <summary>Fiche technique : scores, données et comparaison des modèles</summary>
+            <div className="mt-6 max-w-[34rem]">
+              <p className="mb-3 text-[0.92rem] text-texte-doux">
+                Modèle retenu : <span className="font-semibold text-texte">{m.champion}</span> · {metric.nom} de {fmtMetrique(metric.valeur)} sur{" "}
+                {nombre(m.sizes.test)} lignes de test.
+              </p>
+              <Reglette m={metric} />
+            </div>
+            <Fiche fiche={fiche} />
+          </details>
+          <details className="pli border-t border-bordure py-4">
+            <summary>Prédire en série à partir d’un fichier CSV</summary>
+            <Lot fiche={m} />
+          </details>
+        </div>
+      </section>
     </>
   );
 }

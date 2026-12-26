@@ -6,6 +6,8 @@ scikit-learn==1.9.1
 joblib==1.6.0
 threadpoolctl==3.7.0
 imbalanced-learn==0.14.2
+# Modèles des ateliers (collisions par heure, blessé / indemne)
+xgboost==3.5.0
 # Ajouts strictement nécessaires à l'API
 fastapi
 uvicorn[standard]

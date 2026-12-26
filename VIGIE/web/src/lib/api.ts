@@ -112,7 +112,11 @@ async function requete<T>(chemin: string, init?: RequestInit): Promise<T> {
   try {
     reponse = await fetch(`${API_URL}${chemin}`, {
       ...init,
-      headers: { Accept: "application/json", ...(init?.body && !(init.body instanceof FormData) ? { "Content-Type": "application/json" } : {}), ...init?.headers },
+      headers: {
+        Accept: "application/json",
+        ...(init?.body && !(init.body instanceof FormData) ? { "Content-Type": "application/json" } : {}),
+        ...init?.headers,
+      },
     });
   } catch {
     throw new ErreurApi("L'API ne répond pas. Vérifiez qu'elle est démarrée, puis réessayez.", 0);

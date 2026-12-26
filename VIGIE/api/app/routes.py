@@ -70,7 +70,7 @@ def sante(request: Request) -> dict[str, Any]:
     }
 
 
-@routeur.get("/models", tags=["Modèles"], summary="Liste des 12 modèles")
+@routeur.get("/models", tags=["Modèles"], summary="Liste des modèles")
 def lister_modeles() -> dict[str, Any]:
     return {"modeles": registre.resume()}
 
