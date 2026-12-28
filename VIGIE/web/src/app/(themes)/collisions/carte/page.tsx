@@ -4,6 +4,7 @@ import { Entete } from "@/components/explorer/Entete";
 import { CarteUk } from "@/components/explorer/Carte";
 import { Section } from "@/components/layout/EnTetePage";
 import { DataTable } from "@/components/ui/DataTable";
+import { themeParSlug } from "@/config/themes";
 import { lireUkMeta } from "@/lib/donnees";
 import { nombre, pourcent } from "@/lib/format";
 import type { UkTotalAnnee, UkZoneResume } from "@/types/trois-d";
@@ -13,6 +14,8 @@ export const metadata: Metadata = {
   description:
     "Les collisions du Royaume-Uni en colonnes lumineuses, année par année : hauteur = nombre de collisions, couleur = part de collisions graves ou mortelles.",
 };
+
+const COLLISIONS = themeParSlug("collisions")!;
 
 export default async function Page() {
   const m = await lireUkMeta();
@@ -24,6 +27,7 @@ export default async function Page() {
         entete={
           <Entete
             titre="Ville-lumière"
+            theme={COLLISIONS}
             description={`Chaque colonne est une cellule de ${nombre(m.pas_km)} km : sa hauteur suit le nombre de collisions, sa couleur la part des collisions graves ou mortelles.`}
           />
         }
@@ -84,8 +88,8 @@ export default async function Page() {
             Télécharger les cellules et leur provenance
           </a>{" "}
           ·{" "}
-          <Link href="/explorer/tableaux-de-bord/collision" className="underline underline-offset-4 hover:text-texte">
-            Tableau de bord des collisions →
+          <Link href={COLLISIONS.href} className="underline underline-offset-4 hover:text-texte">
+            Tableau de bord et prédictions sur les collisions →
           </Link>
         </p>
       </Section>

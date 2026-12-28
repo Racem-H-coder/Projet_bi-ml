@@ -417,6 +417,7 @@
   font-weight: 650;
 }
 .reponse code {
+  overflow-wrap: anywhere;
   font: 0.84em var(--font-mono);
   padding: 0.05em 0.35em;
   border-radius: var(--r-1);
@@ -740,6 +741,7 @@
 }
 
 .source summary {
+  overflow-wrap: anywhere;
   cursor: pointer;
   font-size: 0.7rem;
   color: var(--texte-doux);

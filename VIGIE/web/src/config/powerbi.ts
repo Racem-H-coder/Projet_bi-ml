@@ -7,6 +7,7 @@
  */
 
 import type { NomPicto } from "@/components/ui/WarningLight";
+import { CHEMIN_CARTE_UK, cheminClusters, cheminVueTrafic } from "./themes";
 
 export type ModePowerBi = "public" | "secure" | "images" | "attente";
 
@@ -39,8 +40,8 @@ export const pagesPowerBi: PagePowerBi[] = [
     description: "Collisions, accidents graves ou mortels (KSI), taux KSI, saisonnalité mensuelle, évolution annuelle et synthèse par année.",
     picto: "route",
     disponible: true,
-    vue3d: { href: "/explorer/carte-uk", label: "Carte 3D du Royaume-Uni" },
-    clusters: { href: "/explorer/clusters/collision", label: "Clusters des collisions" },
+    vue3d: { href: CHEMIN_CARTE_UK, label: "Carte 3D du Royaume-Uni" },
+    clusters: { href: cheminClusters("collision"), label: "Clusters des collisions" },
   },
   {
     slug: "collision",
@@ -50,8 +51,8 @@ export const pagesPowerBi: PagePowerBi[] = [
     description: "Collisions, KSI et taux de gravité ; répartition par gravité et par type de route.",
     picto: "jonction",
     disponible: true,
-    vue3d: { href: "/explorer/carte-uk", label: "Carte 3D du Royaume-Uni" },
-    clusters: { href: "/explorer/clusters/collision", label: "Clusters des collisions" },
+    vue3d: { href: CHEMIN_CARTE_UK, label: "Carte 3D du Royaume-Uni" },
+    clusters: { href: cheminClusters("collision"), label: "Clusters des collisions" },
   },
   {
     slug: "vehicule",
@@ -61,7 +62,7 @@ export const pagesPowerBi: PagePowerBi[] = [
     description: "Véhicules impliqués, moyenne et maximum par collision, répartition par type de véhicule et par nombre de véhicules.",
     picto: "vehicule",
     disponible: true,
-    clusters: { href: "/explorer/clusters/vehicle", label: "Clusters des véhicules" },
+    clusters: { href: cheminClusters("vehicle"), label: "Clusters des véhicules" },
   },
   {
     slug: "victimes",
@@ -71,7 +72,7 @@ export const pagesPowerBi: PagePowerBi[] = [
     description: "Victimes, moyenne et maximum par collision, répartition par nombre de victimes, évolution annuelle.",
     picto: "victime",
     disponible: true,
-    clusters: { href: "/explorer/clusters/casualty", label: "Clusters des victimes" },
+    clusters: { href: cheminClusters("casualty"), label: "Clusters des victimes" },
   },
   {
     slug: "conducteur",
@@ -81,7 +82,7 @@ export const pagesPowerBi: PagePowerBi[] = [
     description: "Taux KSI des 16-24 ans face à l'objectif, collisions et taux KSI par tranche d'âge, part des conductrices.",
     picto: "conducteur",
     disponible: true,
-    clusters: { href: "/explorer/clusters/driver", label: "Clusters des conducteurs" },
+    clusters: { href: cheminClusters("driver"), label: "Clusters des conducteurs" },
   },
   {
     slug: "chicago",
@@ -91,8 +92,8 @@ export const pagesPowerBi: PagePowerBi[] = [
     description: "Emplacement réservé : page à ajouter au rapport par l'équipe (accidents de Chicago 2024).",
     picto: "lieu",
     disponible: false,
-    vue3d: { href: "/explorer/chicago", label: "Carte 3D de Chicago" },
-    clusters: { href: "/explorer/clusters/chicago", label: "Clusters de Chicago" },
+    vue3d: { href: cheminVueTrafic("chicago"), label: "Carte 3D de Chicago" },
+    clusters: { href: cheminClusters("chicago"), label: "Clusters de Chicago" },
   },
   {
     slug: "metro",
@@ -102,8 +103,8 @@ export const pagesPowerBi: PagePowerBi[] = [
     description: "Emplacement réservé : page à ajouter au rapport par l'équipe (trafic horaire de l'autoroute I-94).",
     picto: "trafic",
     disponible: false,
-    vue3d: { href: "/explorer/metro", label: "Surface 3D du trafic" },
-    clusters: { href: "/explorer/clusters/metro", label: "Clusters du trafic" },
+    vue3d: { href: cheminVueTrafic("metro"), label: "Surface 3D du trafic" },
+    clusters: { href: cheminClusters("metro"), label: "Clusters du trafic" },
   },
 ];
 

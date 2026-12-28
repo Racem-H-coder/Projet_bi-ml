@@ -5,6 +5,7 @@ import { Liste } from "@/components/ui/primitives";
 import { api, type Entrees } from "@/lib/api";
 import { nombre } from "@/lib/format";
 import { MOYENNE_HORAIRE_2024 } from "@/config/questions";
+import { cheminQuestion } from "@/config/themes";
 import { traduction } from "./libelles";
 
 const suite = (debut: number, n: number) => Array.from({ length: n }, (_, i) => String(debut + i));
@@ -82,7 +83,7 @@ export function QuestionRapide() {
           </div>
         )}
         <Link
-          href={`/predire/collision/regression?${new URLSearchParams(choix)}`}
+          href={cheminQuestion("collision_regression", choix)}
           className="mt-4 inline-flex min-h-11 items-center font-semibold text-ia underline underline-offset-4"
         >
           Voir toute la journée

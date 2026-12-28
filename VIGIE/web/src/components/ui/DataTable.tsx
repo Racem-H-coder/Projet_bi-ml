@@ -33,7 +33,14 @@ export function DataTable<T>({
   dense?: boolean;
 }) {
   return (
-    <div className={cn("overflow-x-auto rounded-(--r-2) border border-bordure", className)} data-lenis-prevent-wheel>
+    // Focalisable : le tableau défile en largeur sur téléphone, le clavier doit pouvoir le faire aussi.
+    <div
+      role="group"
+      aria-label={legende}
+      tabIndex={0}
+      className={cn("overflow-x-auto rounded-(--r-2) border border-bordure", className)}
+      data-lenis-prevent-wheel
+    >
       <table className="w-full border-collapse text-left text-[0.9rem]">
         <caption className="sr-only">{legende}</caption>
         <thead>

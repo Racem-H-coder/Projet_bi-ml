@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { REDIRECTIONS } from "./src/config/themes";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -10,6 +11,10 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ["framer-motion", "@react-three/drei", "echarts"],
+  },
+  // Anciennes adresses (/explorer/…, /predire/…) → pages de thème : voir src/config/themes.ts
+  async redirects() {
+    return REDIRECTIONS;
   },
   async headers() {
     return [

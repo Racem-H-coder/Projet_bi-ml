@@ -22,7 +22,7 @@ export function StatutApi() {
   }, []);
   return horsLigne ? (
     <aside role="status" className="conteneur bg-surface py-2 text-sm">
-      L’API est hors ligne. Les cartes, les profils et les indicateurs restent consultables dans Explorer.
+      L’API est hors ligne. Les cartes, les profils et les indicateurs restent consultables.
     </aside>
   ) : null;
 }

@@ -1,21 +1,34 @@
+import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
+import { texteActuel } from "./liens";
 
-/** Mise en forme en ligne : **gras** et `code`. Aucun HTML interprété (texte React échappé). */
+/** `[texte](/page)` : liens internes seulement, une adresse externe reste du texte. */
+const LIEN_INTERNE = /^\[([^\]]+)\]\((\/(?![/\\])[^\s)]*)\)$/;
+
+/** Mise en forme en ligne : **gras**, `code` et liens internes. Aucun HTML interprété (texte React échappé). */
 function enLigne(texte: string, cle: string): ReactNode[] {
-  const morceaux = texte.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  const morceaux = texte.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(\/[^\s)]*\))/g);
   return morceaux.map((m, i) => {
     if (m.startsWith("**") && m.endsWith("**") && m.length > 4) return <strong key={`${cle}-${i}`}>{m.slice(2, -2)}</strong>;
     if (m.startsWith("`") && m.endsWith("`") && m.length > 2) return <code key={`${cle}-${i}`}>{m.slice(1, -1)}</code>;
+    const lien = LIEN_INTERNE.exec(m);
+    if (lien) {
+      return (
+        <Link key={`${cle}-${i}`} href={lien[2]} className="text-ia underline underline-offset-4">
+          {lien[1]}
+        </Link>
+      );
+    }
     return <Fragment key={`${cle}-${i}`}>{m}</Fragment>;
   });
 }
 
 /**
- * Markdown léger pour les réponses du copilote : paragraphes, listes « - », **gras**, `code`.
+ * Markdown léger pour les réponses du copilote : paragraphes, listes « - », **gras**, `code`, liens internes (anciennes adresses mises à jour).
  * Pendant le flux, un `**` encore ouvert est affiché tel quel (il se referme au fragment suivant).
  */
 export function Markdown({ texte, className }: { texte: string; className?: string }) {
-  const blocs = texte
+  const blocs = texteActuel(texte)
     .replace(/\r/g, "")
     .trim()
     .split(/\n{2,}/);

@@ -41,6 +41,20 @@ function versUrl(m: FicheModele, inputs: Entrees): string {
   return q.toString();
 }
 
+/** Partie de l'URL qui concerne le modèle : ses seules variables d'entrée. `question`, `vue`… appartiennent à la page. */
+function entreesDe(m: FicheModele, query: URLSearchParams): string {
+  return new URLSearchParams(m.inputs.flatMap((c) => (query.has(c.name) ? [[c.name, query.get(c.name) ?? ""]] : []))).toString();
+}
+
+/** Adresse de la page avec ces entrées ; ses autres paramètres et son ancre sont conservés. */
+function adresseAvec(m: FicheModele, entrees: string): string {
+  const { pathname, search, hash } = window.location;
+  const page = new URLSearchParams(search);
+  for (const c of m.inputs) page.delete(c.name);
+  const q = [page.toString(), entrees].filter(Boolean).join("&");
+  return `${pathname}${q ? `?${q}` : ""}${hash}`;
+}
+
 const memes = (a: Entrees, b: Entrees) => Object.keys(b).every((k) => a[k] === b[k]);
 
 function messageErreur(e: unknown): string {
@@ -48,6 +62,10 @@ function messageErreur(e: unknown): string {
   return e instanceof Error ? e.message : String(e);
 }
 
+/**
+ * Formulaire et réponse d'une question. Se place sous un titre h2 (ou h3) : ses propres titres commencent au niveau 3.
+ * L'URL suit les réglages ; les paramètres qui ne sont pas des entrées du modèle appartiennent à la page et sont conservés.
+ */
 export default function Atelier({ id }: { id: IdModele }) {
   const [fiche, charger] = useState<ReponseFiche | null>(null),
     [erreur, echouer] = useState(""),
@@ -90,7 +108,7 @@ export default function Atelier({ id }: { id: IdModele }) {
 function Console({ fiche }: { fiche: ReponseFiche }) {
   const m = fiche.card;
   const recherche = useSearchParams().toString();
-  const ecrite = useRef(recherche);
+  const ecrite = useRef(entreesDe(m, new URLSearchParams(recherche)));
   const [inputs, regler] = useState<Entrees>(() => depuisUrl(m, new URLSearchParams(recherche)));
   const [resultat, afficher] = useState<ReponsePrediction | null>(null),
     [erreur, echouer] = useState(""),
@@ -101,17 +119,21 @@ function Console({ fiche }: { fiche: ReponseFiche }) {
     [haut, ajusterHaut] = useState(80),
     [lent, ralentir] = useState(false);
   const instrument = useRef<HTMLElement>(null);
+  const formulaire = useRef<HTMLFormElement>(null);
   const premier = useRef(true);
   const [ajustes, annoncer] = useState<string[]>([]);
   const [deplie, ouvrir] = useState(false);
   const metric = fiche.metrique_principale;
   const enCours = calcule !== inputs;
 
-  // Navigation externe vers la même page avec d'autres paramètres (lien du copilote) : on recharge le scénario.
+  // Navigation externe vers la même question avec d'autres réglages (lien du copilote) : on recharge le scénario.
+  // Un changement qui ne touche pas les entrées du modèle (`vue`, `question`…) ne relance rien.
   useEffect(() => {
-    if (recherche === ecrite.current) return;
-    ecrite.current = recherche;
-    regler(depuisUrl(m, new URLSearchParams(recherche)));
+    const query = new URLSearchParams(recherche);
+    const entrees = entreesDe(m, query);
+    if (entrees === ecrite.current) return;
+    ecrite.current = entrees;
+    regler(depuisUrl(m, query));
   }, [recherche, m]);
 
   // L'URL suit le scénario (partageable), sans nouvelle entrée d'historique.
@@ -119,7 +141,8 @@ function Console({ fiche }: { fiche: ReponseFiche }) {
     const q = versUrl(m, inputs);
     if (q === ecrite.current) return;
     ecrite.current = q;
-    window.history.replaceState(window.history.state, "", q ? `?${q}` : window.location.pathname);
+    // État `null` : Next complète l'état et met `useSearchParams` à jour, l'adresse affichée et celle du routeur restent les mêmes.
+    window.history.replaceState(null, "", adresseAvec(m, q));
   }, [inputs, m]);
 
   // Prédiction automatique : immédiate à l'ouverture, puis anti-rebond de 250 ms ; la requête précédente est annulée.
@@ -179,13 +202,35 @@ function Console({ fiche }: { fiche: ReponseFiche }) {
     };
   }, []);
 
-  // Barre mobile : visible quand l'instrument est passé au-dessus de l'écran.
+  // Barre mobile : visible quand l'instrument est passé au-dessus de l'écran et que les réglages occupent encore le bas
+  // de l'écran. Elle disparaît donc avant la suite de la page (fiche technique, clusters, pied de page).
   useEffect(() => {
-    const el = instrument.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => montrerBarre(!e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: "-64px 0px 0px 0px" });
-    obs.observe(el);
-    return () => obs.disconnect();
+    const el = instrument.current,
+      form = formulaire.current;
+    if (!el || !form) return;
+    let passe = false,
+      reglages = false;
+    const maj = () => montrerBarre(passe && reglages);
+    const obsReponse = new IntersectionObserver(
+      ([e]) => {
+        passe = !e.isIntersecting && e.boundingClientRect.top < 0;
+        maj();
+      },
+      { rootMargin: "-64px 0px 0px 0px" },
+    );
+    const obsReglages = new IntersectionObserver(
+      ([e]) => {
+        reglages = e.isIntersecting;
+        maj();
+      },
+      { rootMargin: "-50% 0px 0px 0px" },
+    );
+    obsReponse.observe(el);
+    obsReglages.observe(form);
+    return () => {
+      obsReponse.disconnect();
+      obsReglages.disconnect();
+    };
   }, []);
 
   const changer = (k: string, v: Entrees[string]) => {
@@ -239,8 +284,8 @@ function Console({ fiche }: { fiche: ReponseFiche }) {
           />
         </aside>
 
-        <form onSubmit={soumettre} className="@container/form min-w-0" aria-label="Situation à simuler">
-          <h2 className="text-titre-3">Décrivez la situation</h2>
+        <form ref={formulaire} onSubmit={soumettre} className="@container/form min-w-0" aria-label="Situation à simuler">
+          <h3 className="text-titre-3">Décrivez la situation</h3>
           <p className="mt-2 text-[0.92rem] text-texte-doux">La réponse se met à jour à chaque changement.</p>
 
           <div role="group" aria-label="Exemples" className="mt-5 flex flex-wrap gap-2">
@@ -348,9 +393,9 @@ function Console({ fiche }: { fiche: ReponseFiche }) {
       </p>
 
       <section aria-labelledby="titre-technique" className="mt-14">
-        <h2 id="titre-technique" className="text-titre-3">
+        <h3 id="titre-technique" className="text-titre-3">
           Pour les spécialistes
-        </h2>
+        </h3>
         <div className="mt-5 border-b border-bordure">
           <details id="fiche" className="pli scroll-mt-24 border-t border-bordure py-4">
             <summary>Fiche technique : scores, données et comparaison des modèles</summary>

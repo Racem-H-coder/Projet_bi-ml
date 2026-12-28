@@ -130,7 +130,7 @@
   border: 1px solid #71818c;
 }
 
-/* ---------------------------------------------------------------- PK 01 */
+/* ---------------------------------------------------------------- le constat */
 .kpi-bande {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -202,23 +202,20 @@
   color: var(--texte-doux);
 }
 
-/* ---------------------------------------------------------------- PK 02 / PK 03 */
-.atlas-apercu {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: center;
-  gap: clamp(2rem, 6vw, 6rem);
-}
+/* ---------------------------------------------------------------- thèmes : sixième case, la carte 3D */
 .atlas-image {
   position: relative;
   display: block;
-  min-height: 24rem;
+  min-height: 11.5rem;
   background: #07101a;
+  border: 1px solid var(--bordure);
   border-radius: var(--r-3);
   overflow: hidden;
 }
+/* Cadrage sur le sud de la Grande-Bretagne, là où les points sont les plus denses. */
 .atlas-image img {
-  object-fit: contain;
+  object-fit: cover;
+  object-position: 50% 78%;
   transition: transform var(--d-3) var(--sortie-douce);
 }
 .atlas-image:hover img {
@@ -228,11 +225,10 @@
   position: absolute;
   bottom: 1rem;
   left: 1rem;
-  background: #0a101bcc;
+  background: #0a101be6;
   color: white;
   padding: 0.5rem 1rem;
 }
-.atlas-apercu h3,
 .registre h3 {
   font-family: var(--police-titre);
   font-size: 1.5rem;
@@ -256,7 +252,7 @@
   color: var(--texte-doux);
 }
 
-/* ---------------------------------------------------------------- PK 05 : échange enregistré */
+/* ---------------------------------------------------------------- copilote : échange enregistré */
 .conversation-apercu {
   border-inline-start: 3px solid var(--ia);
   padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.5rem);
@@ -400,7 +396,7 @@ li[data-etat="courant"] .echange-noeud::after {
   color: var(--texte);
 }
 
-/* ---------------------------------------------------------------- PK 06 et pages éditoriales */
+/* ---------------------------------------------------------------- pages éditoriales */
 .registre li {
   display: grid;
   grid-template-columns: auto 1fr 1fr;
@@ -497,9 +493,6 @@ li[data-etat="courant"] .echange-noeud::after {
   }
 }
 @media (max-width: 720px) {
-  .atlas-apercu {
-    grid-template-columns: 1fr;
-  }
   .kpi-bande {
     grid-template-columns: 1fr 1fr;
   }
@@ -520,9 +513,6 @@ li[data-etat="courant"] .echange-noeud::after {
   }
   .registre li > p {
     grid-column: 2;
-  }
-  .atlas-image {
-    min-height: 20rem;
   }
   .route-voile {
     background: linear-gradient(180deg, #090f19b0, #090f1980 65%, #090f1933);

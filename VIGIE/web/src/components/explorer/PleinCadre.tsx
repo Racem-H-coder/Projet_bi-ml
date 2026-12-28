@@ -33,6 +33,7 @@ export function useWebGL() {
 /**
  * Cadre plein écran des cartes : la scène occupe toute la largeur et la hauteur de la fenêtre,
  * l'en-tête et les instruments flottent par-dessus (sur mobile, ils passent sous la scène).
+ * Sans `entete`, la carte est insérée dans une page qui a déjà le sien : elle prend la largeur de son conteneur.
  */
 export function PleinCadre({
   entete,
@@ -44,7 +45,7 @@ export function PleinCadre({
   bulle,
   onEchec,
 }: {
-  entete: ReactNode;
+  entete?: ReactNode;
   scene: ReactNode;
   repli: ReactNode;
   instruments: ReactNode;
@@ -54,7 +55,7 @@ export function PleinCadre({
   onEchec: () => void;
 }) {
   return (
-    <section className="plein-cadre" aria-label="Carte">
+    <section className={"plein-cadre" + (entete ? "" : " pc-insere")} aria-label="Carte">
       <div className="pc-scene" data-lenis-prevent>
         <Protection repli={repli} onEchec={onEchec}>
           {scene}
@@ -62,7 +63,7 @@ export function PleinCadre({
         <span aria-hidden className="pc-voile" />
         {bulle}
       </div>
-      <div className="pc-entete">{entete}</div>
+      {entete ? <div className="pc-entete">{entete}</div> : null}
       <div className="pc-instruments">{instruments}</div>
       <div className="pc-lateral">{lateral}</div>
       <div className="pc-pied">{pied}</div>

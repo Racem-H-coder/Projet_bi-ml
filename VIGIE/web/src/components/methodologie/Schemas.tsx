@@ -55,14 +55,14 @@ export interface DonneesTrajet {
   metro: string;
 }
 
-/** Le trajet des données, des trois sources aux trois espaces du site. */
+/** Le trajet des données, des trois sources aux pages de thème : ce qui décrit, ce qui prédit. */
 export function Trajet(d: DonneesTrajet) {
   const hautY = 86;
   const basY = 318;
   const etiquette =
-    `De trois sources à trois espaces. Royaume-Uni : ${nf.format(d.collisionsDft)} collisions ${d.periodeDft}, ` +
-    `chargées dans l'entrepôt en étoile puis le rapport Power BI (espace Explorer). ` +
-    `Les trois sources passent par la préparation ML : clustering (Explorer) et ${d.nbModeles} modèles supervisés servis par l'API (Prédire et Copilote).`;
+    `De trois sources aux pages de thème. Royaume-Uni : ${nf.format(d.collisionsDft)} collisions ${d.periodeDft}, ` +
+    `chargées dans l'entrepôt en étoile puis le rapport Power BI (partie description). ` +
+    `Les trois sources passent par la préparation ML : clustering (description) et ${d.nbModeles} modèles supervisés servis par l'API (prédiction et copilote).`;
   return (
     <div className={s.schema}>
       <svg className={`${s.svg} ${s.bureau}`} viewBox="0 0 1200 410" role="img" aria-label={etiquette}>
@@ -75,7 +75,7 @@ export function Trajet(d: DonneesTrajet) {
         <Route d={`M264 366 C 320 366, 320 ${basY}, 385 ${basY}`} flux={s.fluxBleu} />
         {/* Branche apprentissage */}
         <Route d={`M385 ${basY} L1016 ${basY}`} flux={s.fluxCyan} />
-        {/* Clustering : remonte vers Explorer */}
+        {/* Clustering : remonte vers la description */}
         <Route d={`M555 ${basY} C 600 ${basY}, 560 200, 600 200 L 800 200 C 900 200, 920 ${hautY}, 1016 ${hautY}`} flux={s.fluxAmbre} />
 
         <Source y={hautY} titre="DfT · Royaume-Uni" detail={`${nf.format(d.collisionsDft)} collisions · ${d.periodeDft}`} />
@@ -100,7 +100,7 @@ export function Trajet(d: DonneesTrajet) {
 
         <rect className={s.destination} x={1022} y={hautY - 24} width={170} height={48} rx={24} />
         <text className={s.encre} x={1107} y={hautY + 5} textAnchor="middle" fontSize={14}>
-          EXPLORER
+          DÉCRIRE
         </text>
         <rect className={s.destinationIa} x={1022} y={basY - 24} width={170} height={48} rx={24} />
         <text className={s.encreIa} x={1107} y={basY + 5} textAnchor="middle" fontSize={12.5}>
@@ -122,7 +122,7 @@ export function Trajet(d: DonneesTrajet) {
           </li>
           <li>
             <strong>Mesures DAX et rapport Power BI</strong>
-            <span>→ EXPLORER</span>
+            <span>→ DÉCRIRE</span>
           </li>
           <li className={s.cyan}>
             <strong>Préparation ML</strong>
@@ -130,7 +130,7 @@ export function Trajet(d: DonneesTrajet) {
           </li>
           <li>
             <strong>Clustering</strong>
-            <span>{d.nbDatasetsClusters} jeux · K-Means, DBSCAN, GMM → EXPLORER</span>
+            <span>{d.nbDatasetsClusters} jeux · K-Means, DBSCAN, GMM → DÉCRIRE</span>
           </li>
           <li className={s.cyan}>
             <strong>Modèles supervisés et API</strong>

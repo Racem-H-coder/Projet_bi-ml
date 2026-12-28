@@ -157,7 +157,13 @@ export function PowerBIScreen({
                   <span className="signal">Connexion au rapport…</span>
                 </div>
               )}
-              <iframe title={"Rapport Power BI · " + page.titre + (mire ? " (mire d’aperçu)" : "")} src={lien} allowFullScreen onLoad={() => setCharge(true)} />
+              <iframe
+                loading="lazy"
+                title={"Rapport Power BI · " + page.titre + (mire ? " (mire d’aperçu)" : "")}
+                src={lien}
+                allowFullScreen
+                onLoad={() => setCharge(true)}
+              />
             </>
           ) : (
             <div className="ecran-veille">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Entete } from "@/components/explorer/Entete";
 import { nomsAlgo } from "@/components/explorer/Metriques";
+import { cheminClusters } from "@/config/themes";
 import { lireIndexClusters } from "@/lib/donnees";
 import { nombre, pourcent } from "@/lib/format";
 
@@ -32,6 +33,7 @@ export default async function Page() {
     <>
       <Entete
         titre="Profils de circulation"
+        miette="Clusters"
         description="Six jeux de données, découpés en groupes qui se ressemblent. Les algorithmes ne voient jamais la cible : les taux affichés sont calculés après coup."
       />
       <div className="conteneur grid gap-8">
@@ -44,7 +46,7 @@ export default async function Page() {
             const k = d.n_clusters ?? d.metriques.n_clusters ?? 0;
             return (
               <li key={d.dataset}>
-                <Link className="couloir" href={"/explorer/clusters/" + d.dataset}>
+                <Link className="couloir" href={cheminClusters(d.dataset)}>
                   <span className="couloir-rang chiffre">{String(i + 1).padStart(2, "0")}</span>
                   <span className="grid content-start gap-2">
                     <span className="repere">Cible · {d.cible.libelle}</span>

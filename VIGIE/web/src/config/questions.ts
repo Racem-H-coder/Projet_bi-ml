@@ -3,6 +3,7 @@
  * Les textes sont écrits ici ; tous les chiffres viennent des fiches (`modeles/index.json`) ou de l'API.
  */
 import type { IdModele, MetriquePrincipale, ResumeModele } from "../types/modeles";
+import { cheminQuestion } from "./themes";
 
 export interface QuestionModele {
   /** Question affichée sur les cartes et en titre de la page. */
@@ -116,8 +117,8 @@ export const MOYENNE_HORAIRE_2024 = 100_927 / 8_784;
 
 export const IDS_MODELES = Object.keys(QUESTIONS) as IdModele[];
 
-/** `collision_regression` → `/predire/collision/regression`. */
-export const cheminModele = (id: IdModele) => `/predire/${id.replace("_", "/")}`;
+/** `collision_regression` → `/collisions?question=collision_regression#predire` (page du thème, ouverte sur la question). */
+export const cheminModele = (id: IdModele) => cheminQuestion(id);
 
 /* ------------------------------------------------------------------ fiabilité */
 

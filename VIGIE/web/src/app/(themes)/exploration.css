@@ -50,6 +50,8 @@
 .exploration .fiche {
   display: grid;
   gap: 1.25rem;
+  /* Les justifications citent des chemins de fichiers sans espace : sans coupure, la page déborde sur téléphone */
+  overflow-wrap: anywhere;
 }
 .exploration select,
 .exploration .choix,
@@ -488,7 +490,7 @@
   display: grid;
   gap: 1.4rem;
 }
-.retenir h2 {
+.retenir :is(h2, h3, h4) {
   margin-top: 0.6rem;
   font-family: var(--font-titre);
   font-size: clamp(1.5rem, 1.6vw + 0.6rem, 2rem);
@@ -655,6 +657,10 @@
   isolation: isolate;
   background: #05070a;
   color: var(--texte);
+}
+/* Mode jour, téléphone : l'en-tête est posé sur ce fond, pas sur la carte */
+[data-theme="jour"] .plein-cadre {
+  background: var(--fond);
 }
 .pc-scene {
   position: relative;

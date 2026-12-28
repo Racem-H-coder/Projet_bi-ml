@@ -2,6 +2,7 @@ import Link from "next/link";
 import { EnTetePage, Section } from "@/components/layout/EnTetePage";
 import { Bornes, Etoile, Trajet } from "@/components/methodologie/Schemas";
 import { sources } from "@/config/site";
+import { CHEMIN_ACCUEIL_THEMES, CHEMIN_CLUSTERS } from "@/config/themes";
 import { lireIndexClusters, lireKpis, lireModeles } from "@/lib/donnees";
 
 export const metadata = {
@@ -32,7 +33,7 @@ export default async function Page() {
         chapo="Le trajet d’une observation, depuis le fichier public jusqu’au tableau de bord, au groupe de clustering ou à la prédiction."
       />
 
-      <Section pk={1} libelle="Le trajet" titre="Trois sources, trois espaces">
+      <Section pk={1} libelle="Le trajet" titre="Trois sources, cinq thèmes">
         <Trajet
           collisionsDft={k.meta.controles.collisions}
           periodeDft={`${k.meta.periode.debut}–${k.meta.periode.fin}`}
@@ -44,9 +45,9 @@ export default async function Page() {
           metro={titre("metro")}
         />
         <p className="mt-6 max-w-[70ch] text-texte-doux">
-          Les espaces restent séparés : <strong className="text-texte">Explorer</strong> décrit (Power BI, cartes, clustering sans cible),{" "}
-          <strong className="text-texte">Prédire</strong> interroge les modèles supervisés, le <strong className="text-texte">Copilote</strong> appelle les
-          outils des deux autres et ne cite que leurs résultats.
+          Chaque page de thème garde deux parties distinctes : la <strong className="text-texte">description</strong> (Power BI, cartes, clustering sans cible)
+          et la <strong className="text-texte">prédiction</strong> (modèles supervisés). Le <strong className="text-texte">Copilote</strong> appelle les outils
+          des deux et ne cite que leurs résultats.
         </p>
       </Section>
 
@@ -92,7 +93,7 @@ export default async function Page() {
             <p className="mt-3 text-texte-doux">
               K-Means, DBSCAN et GMM regroupent les observations sans connaître la cible. Les taux affichés par groupe sont calculés après coup, pour décrire
               les profils.{" "}
-              <Link className="underline" href="/explorer/clusters">
+              <Link className="underline" href={CHEMIN_CLUSTERS}>
                 Voir les groupes
               </Link>
             </p>
@@ -102,8 +103,8 @@ export default async function Page() {
             <p className="mt-3 text-texte-doux">
               Les {m.modeles.length} modèles sont chargés depuis leurs fichiers d’origine, sans réentraînement. Leurs prédictions sont comparées, ligne à ligne,
               à celles des notebooks lors des tests de l’API.{" "}
-              <Link className="underline" href="/predire">
-                Ouvrir le tableau de bord
+              <Link className="underline" href={CHEMIN_ACCUEIL_THEMES}>
+                Choisir un thème
               </Link>
             </p>
           </article>
@@ -122,7 +123,7 @@ export default async function Page() {
           <article className="border-t border-bordure pt-6">
             <h3 className="text-titre-3">Corrélation, pas causalité</h3>
             <p className="mt-3 text-texte-doux">
-              Les pages Prédire montrent la sensibilité locale d’un modèle à une variable. Ils ne prouvent pas qu’agir sur cette variable changerait le risque
+              Les prédictions montrent la sensibilité locale d’un modèle à une variable. Ils ne prouvent pas qu’agir sur cette variable changerait le risque
               réel.
             </p>
           </article>

@@ -24,18 +24,16 @@ export function Providers({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener("change", maj);
   }, []);
 
-  const contenu = (
+  // Lenis est monté À CÔTÉ du contenu, pas autour : l'activer ne recrée pas l'arbre de la page
+  // (sinon chaque composant est remonté juste après le chargement : clic perdu, requêtes envoyées deux fois).
+  return (
     <QueryClientProvider client={client}>
       <MotionConfig reducedMotion="user">
-        <FournisseurInfobulles>{children}</FournisseurInfobulles>
+        <FournisseurInfobulles>
+          {fluide ? <ReactLenis root options={{ lerp: 0.11, wheelMultiplier: 1, smoothWheel: true, anchors: true }} /> : null}
+          {children}
+        </FournisseurInfobulles>
       </MotionConfig>
     </QueryClientProvider>
-  );
-
-  if (!fluide) return contenu;
-  return (
-    <ReactLenis root options={{ lerp: 0.11, wheelMultiplier: 1, smoothWheel: true, anchors: true }}>
-      {contenu}
-    </ReactLenis>
   );
 }

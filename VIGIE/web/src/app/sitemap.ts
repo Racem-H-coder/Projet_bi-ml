@@ -1,22 +1,17 @@
 import type { MetadataRoute } from "next";
-import { site, JEUX_DE_DONNEES } from "@/config/site";
-import { IDS_MODELES, cheminModele } from "@/config/questions";
-import { pagesPowerBi } from "@/config/powerbi";
+import { JEUX_DE_DONNEES, site } from "@/config/site";
+import { CHEMIN_CARTE_UK, CHEMIN_CLUSTERS, THEMES, cheminClusters } from "@/config/themes";
+
+/** Plan du site : pages actuelles seulement, sans paramètre d'URL (les questions sont des états des pages de thème). */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "",
-    "/equipe",
-    "/methodologie",
+    ...THEMES.map((t) => t.href),
+    CHEMIN_CARTE_UK,
+    CHEMIN_CLUSTERS,
+    ...JEUX_DE_DONNEES.map(cheminClusters),
     "/copilote",
-    "/explorer",
-    "/predire",
-    "/explorer/tableaux-de-bord",
-    "/explorer/clusters",
-    "/explorer/carte-uk",
-    "/explorer/chicago",
-    "/explorer/metro",
-    ...pagesPowerBi.filter((p) => p.disponible).map((p) => "/explorer/tableaux-de-bord/" + p.slug),
-    ...JEUX_DE_DONNEES.map((d) => "/explorer/clusters/" + d),
-    ...IDS_MODELES.map(cheminModele),
-  ].map((path) => ({ url: site.url + path }));
+    "/methodologie",
+    "/equipe",
+  ].map((chemin) => ({ url: site.url + chemin }));
 }

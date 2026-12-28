@@ -74,7 +74,7 @@ export default async function KitchenSink() {
           </div>
           <div>
             <p className="signal text-texte-discret">Overpass — signalétique</p>
-            <p className="mt-3 font-signal text-2xl font-bold tracking-[0.1em] uppercase">Explorer · Prédire · Copilote</p>
+            <p className="mt-3 font-signal text-2xl font-bold tracking-[0.1em] uppercase">Collisions · Véhicules · Copilote</p>
             <p className="mt-8 signal text-texte-discret">JetBrains Mono — chiffres</p>
             <p className="mt-3 chiffre text-4xl font-semibold">
               {nombre(d.collisions)} <span className="text-xl text-texte-doux">collisions en {d.annee}</span>
@@ -87,11 +87,11 @@ export default async function KitchenSink() {
 
       <Section pk={2} libelle="Signalétique" titre="Panneaux, bornes, marquages, boutons">
         <Portique className="mb-12">
-          <RoadSign href="/explorer" taille="lg" direction="haut-droite" detail="Tableaux de bord · 3D · clusters">
-            Explorer
+          <RoadSign href="/collisions" taille="lg" direction="haut-droite" detail="Tableau de bord · carte · clusters">
+            Collisions
           </RoadSign>
-          <RoadSign href="/predire" taille="lg" couleur="vert" direction="droite" detail="13 modèles">
-            Prédire
+          <RoadSign href="/victimes" taille="lg" couleur="vert" direction="droite" detail="Questions de prédiction">
+            Victimes
           </RoadSign>
           <RoadSign href="/copilote" taille="lg" direction="droite" cartouche="IA" detail="Agent">
             Copilote
@@ -113,11 +113,11 @@ export default async function KitchenSink() {
           <KmMarker numero={12} teinte="bleu" libelle="Méthode" />
         </div>
         <div className="mt-10 flex flex-wrap items-center gap-5">
-          <ChevronButton href="/explorer" taille="lg">
-            Explorer
+          <ChevronButton href="/collisions" taille="lg">
+            Collisions
           </ChevronButton>
-          <ChevronButton href="/predire" variante="contour" taille="lg">
-            Prédire
+          <ChevronButton href="/victimes" variante="contour" taille="lg">
+            Victimes
           </ChevronButton>
           <ChevronButton href="/copilote" variante="ia">
             Demander au copilote
@@ -214,7 +214,7 @@ export default async function KitchenSink() {
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
           <Squelette className="h-48" />
           <EtatVide titre="Aucun scénario comparé">Modifiez une variable pour comparer deux prédictions.</EtatVide>
-          <EtatErreur>L&apos;API ne répond pas. Les pages Explorer restent disponibles.</EtatErreur>
+          <EtatErreur>L&apos;API ne répond pas. Les tableaux de bord restent disponibles.</EtatErreur>
         </div>
       </Section>
     </>

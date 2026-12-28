@@ -9,6 +9,7 @@ import { HudPanel } from "@/components/ui/HudPanel";
 import { avecUnite, nombre, proportion, variation } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { MOYENNE_HORAIRE_2024, QUESTIONS } from "@/config/questions";
+import { ANCRE_PREDIRE } from "@/config/themes";
 import { decimalesCible, nomChamp, pictoChamp, traduction, uniteCible, uniteLisible, variables } from "./libelles";
 import { phrasePrecision, scoreCalibre } from "./precision";
 
@@ -415,9 +416,9 @@ export default function Resultat({ fiche: m, resultat: r, reference, enCours, le
 
           {facteurs.length ? (
             <section aria-labelledby="titre-facteurs">
-              <h3 id="titre-facteurs" className="text-[0.95rem] font-semibold text-texte">
+              <h4 id="titre-facteurs" className="text-[0.95rem] font-semibold text-texte">
                 Ce qui pèse le plus ici
-              </h3>
+              </h4>
               <ul className="mt-4 grid min-w-0 grid-cols-1 gap-4">{facteurs.slice(0, 3).map(voyant)}</ul>
               <details className="pli mt-4">
                 <summary>Comprendre ce calcul</summary>
@@ -461,7 +462,7 @@ export function BarreMobile({
   const p = md === "regression" ? null : r.score.valeur;
   return (
     <a
-      href="#instrument"
+      href={`#${ANCRE_PREDIRE}`}
       inert={!visible}
       aria-label={`Prédiction : ${lectureCourte(r, m)}. Revenir à la réponse.`}
       className={cn(

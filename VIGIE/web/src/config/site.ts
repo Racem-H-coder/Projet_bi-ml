@@ -1,17 +1,19 @@
 /** Identité et navigation du site. Le nom « VIGIE » se change ici. */
+import { CHEMIN_CLUSTERS, THEMES } from "./themes";
 
 export const site = {
   nom: "VIGIE",
   baseline: "Intelligence routière",
   titre: "VIGIE · Intelligence routière",
   description:
-    "Prévoir le nombre de collisions, estimer la gravité d’un accident et explorer les données routières : la plateforme du projet ESPRIT « Road Safety — Data Warehouse + Machine Learning ».",
+    "Collisions, véhicules, conducteurs, victimes, trafic : pour chaque thème, le tableau de bord, les chiffres à retenir et les questions de prédiction. La plateforme du projet ESPRIT « Road Safety — Data Warehouse + Machine Learning ».",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   apiUrl: (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, ""),
   ecole: "ESPRIT — École Supérieure Privée d'Ingénierie et de Technologies",
   projet: "Road Safety — Data Warehouse + Machine Learning",
 } as const;
 
+/** Teinte du cartouche des en-têtes : bleu (description), vert (prédiction), cyan (copilote). */
 export type Espace = "explorer" | "predire" | "copilote";
 
 export interface EntreeNav {
@@ -21,10 +23,10 @@ export interface EntreeNav {
   description: string;
 }
 
-/** Les trois espaces, strictement séparés. */
+/** Menu principal : une entrée par thème, puis le copilote. */
+export const navigationThemes: EntreeNav[] = THEMES.map((t) => ({ href: t.href, label: t.titre, description: t.description }));
 export const navigationPrincipale: EntreeNav[] = [
-  { href: "/explorer", label: "Explorer", espace: "explorer", description: "Tableaux de bord, cartes et profils types" },
-  { href: "/predire", label: "Prédire", espace: "predire", description: "Poser une question, obtenir une estimation" },
+  ...navigationThemes,
   { href: "/copilote", label: "Copilote", espace: "copilote", description: "Poser une question en langage courant" },
 ];
 
@@ -33,6 +35,7 @@ export const navigationSecondaire: EntreeNav[] = [{ href: "/methodologie", label
 
 /** Pied de page : liens complets. */
 export const navigationPied: EntreeNav[] = [
+  { href: CHEMIN_CLUSTERS, label: "Profils types (clusters)", description: "Les groupes d’observations qui se ressemblent" },
   { href: "/methodologie", label: "Méthodologie", description: "Entrepôt de données, pipeline ML, limites" },
   { href: "/equipe", label: "Équipe", description: "Les membres du projet" },
 ];

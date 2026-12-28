@@ -50,6 +50,11 @@ export function CopiloteFab() {
         <Dialog.Content
           className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[34rem] flex-col overflow-y-auto overscroll-contain border-l border-bordure-forte bg-fond shadow-[-30px_0_60px_-30px_rgb(0_0_0/0.8)] focus:outline-none"
           data-lenis-prevent
+          // Un lien du copilote peut mener à la page déjà affichée (autre question du même thème) : le chemin ne change
+          // pas, le panneau doit quand même se fermer pour laisser voir la réponse.
+          onClick={(e) => {
+            if ((e.target as HTMLElement).closest('a[href^="/"]')) setOuvert(false);
+          }}
         >
           <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-bordure bg-fond-eleve px-4 py-3">
             <div className="flex items-center gap-2.5 text-ia">

@@ -5,9 +5,11 @@ import { RoadSign } from "@/components/signaletique/RoadSign";
 import { Gauge } from "@/components/ui/Gauge";
 import { Temoin } from "@/components/ui/WarningLight";
 import { nomChamp, traduction } from "@/components/predire/libelles";
+import { adresseActuelle } from "@/config/themes";
 import { avecUnite, metrique, nombre, pourcent, proportion, variation } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import styles from "./conversation.module.css";
+import { lienCopilote } from "./liens";
 import type {
   ResultatCatalogue,
   ResultatClusters,
@@ -31,9 +33,10 @@ function Source({ r }: { r: ResultatOutil }) {
 }
 
 function Lien({ r }: { r: ResultatLien }) {
+  const { href, libelle } = lienCopilote(r);
   return (
-    <RoadSign href={r.lien} couleur={r.espace === "predire" ? "vert" : "bleu"} taille="sm" direction="haut-droite" className={styles.panneau}>
-      {r.titre}
+    <RoadSign href={href} couleur={r.espace === "predire" ? "vert" : "bleu"} taille="sm" direction="haut-droite" className={styles.panneau}>
+      {libelle}
     </RoadSign>
   );
 }
@@ -254,7 +257,7 @@ function Catalogue({ r }: { r: ResultatCatalogue }) {
         return (
           <li key={m.id}>
             <Temoin etat={mieux ? "ok" : "attention"} />
-            <Link href={m.lien}>{m.titre}</Link>
+            <Link href={adresseActuelle(m.lien)}>{m.titre}</Link>
             <span className="chiffre">
               {m.metrique.nom} {metrique(m.metrique.valeur)}
             </span>

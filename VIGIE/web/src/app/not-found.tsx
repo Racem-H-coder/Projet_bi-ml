@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { RoadSign } from "@/components/signaletique/RoadSign";
 import { Barriere } from "@/components/ui/etats";
+import { navigationPrincipale } from "@/config/site";
 
 export const metadata: Metadata = { title: "Route barrée" };
 
-/** Page 404 : la route est barrée, des panneaux de déviation ramènent vers les trois espaces. */
+/** Page 404 : la route est barrée, des panneaux de déviation ramènent vers l'accueil, les thèmes et le copilote. */
 export default function RouteBarree() {
   return (
     <div className="relative conteneur flex min-h-[100dvh] flex-col justify-center pt-(--hauteur-nav) pb-16">
@@ -27,22 +28,18 @@ export default function RouteBarree() {
       </div>
 
       <p className="mt-10 max-w-[48ch] text-chapo text-texte-doux">
-        Cette page n&apos;existe pas, ou plus. Suivez la déviation : les trois espaces du site restent ouverts.
+        Cette page n&apos;existe pas, ou plus. Suivez la déviation : l&apos;accueil, les cinq thèmes et le copilote restent ouverts.
       </p>
 
       <nav aria-label="Déviation" className="mt-8 flex flex-wrap gap-3">
         <RoadSign href="/" couleur="deviation" direction="gauche" cartouche="DÉV.">
           Accueil
         </RoadSign>
-        <RoadSign href="/explorer" couleur="deviation" direction="haut-droite">
-          Explorer
-        </RoadSign>
-        <RoadSign href="/predire" couleur="deviation" direction="droite">
-          Prédire
-        </RoadSign>
-        <RoadSign href="/copilote" couleur="deviation" direction="droite">
-          Copilote
-        </RoadSign>
+        {navigationPrincipale.map((e) => (
+          <RoadSign key={e.href} href={e.href} couleur="deviation" direction="droite">
+            {e.label}
+          </RoadSign>
+        ))}
       </nav>
     </div>
   );

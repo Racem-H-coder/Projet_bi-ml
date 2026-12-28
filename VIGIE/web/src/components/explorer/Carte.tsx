@@ -9,7 +9,7 @@ import { couleurGravite, DEGRADE_CSS } from "./couleurs";
 import { HudPanel } from "@/components/ui/HudPanel";
 import { Squelette } from "@/components/ui/etats";
 import { nombre, pourcent, proportion } from "@/lib/format";
-import type { ChicagoPoints, UkCells } from "@/types/trois-d";
+import type { ChicagoPoints, ChicagoPointsMeta, UkCells } from "@/types/trois-d";
 
 const CarteGL = dynamic(() => import("./CarteGL"), {
   ssr: false,
@@ -35,17 +35,21 @@ function useJson<T>(url: string) {
   return { donnees, erreur };
 }
 
+function SceneAttente({ erreur }: { erreur: boolean }) {
+  return erreur ? (
+    <p role="alert" className="absolute inset-0 grid place-items-center text-beton">
+      Données cartographiques indisponibles.
+    </p>
+  ) : (
+    <Squelette className="absolute inset-0" libelle="Chargement des observations" />
+  );
+}
+
 function Attente({ entete, erreur }: { entete: ReactNode; erreur: boolean }) {
   return (
     <section className="plein-cadre" aria-label="Carte">
       <div className="pc-scene">
-        {erreur ? (
-          <p role="alert" className="absolute inset-0 grid place-items-center text-texte-doux">
-            Données cartographiques indisponibles.
-          </p>
-        ) : (
-          <Squelette className="absolute inset-0" libelle="Chargement des observations" />
-        )}
+        <SceneAttente erreur={erreur} />
         <span aria-hidden className="pc-voile" />
       </div>
       <div className="pc-entete">{entete}</div>
@@ -222,7 +226,8 @@ const CYAN: [number, number, number] = [53, 224, 210];
 const ROUGE: [number, number, number] = [255, 59, 48];
 const BLEU: [number, number, number] = [76, 125, 255];
 
-export function CarteChicago({ entete }: { entete: ReactNode }) {
+/** `meta` (lue par la page) : chiffres et légende affichés dès le rendu du serveur, sans attendre les points. */
+export function CarteChicago({ meta }: { meta: ChicagoPointsMeta }) {
   const { donnees, erreur } = useJson<ChicagoPoints>("/data/3d/chicago_points.json");
   const gl = useWebGL();
   const [mode, setMode] = useState<ModeChicago>("Réalité");
@@ -263,13 +268,14 @@ export function CarteChicago({ entete }: { entete: ReactNode }) {
     return { pts, projetes };
   }, [donnees, colonnes, mode]);
 
-  if (!donnees || !calcul || !colonnes) return <Attente entete={entete} erreur={erreur} />;
-  const m = donnees.meta;
+  const m = donnees?.meta ?? meta;
   const mc = m.matrice_confusion;
   const mp = m.matrice_confusion_points;
   const e = m.emprise_points;
-  const point = survol ? donnees.points[survol.index] : null;
-  const repli = (
+  const point = survol && donnees ? donnees.points[survol.index] : null;
+  const repli = !calcul ? (
+    <SceneAttente erreur={erreur} />
+  ) : (
     <Projection
       points={calcul.projetes}
       emprise={[e.lon_min, e.lat_min, e.lon_max, e.lat_max]}
@@ -300,11 +306,10 @@ export function CarteChicago({ entete }: { entete: ReactNode }) {
 
   return (
     <PleinCadre
-      entete={entete}
       onEchec={() => gl.setActif(false)}
       repli={repli}
       scene={
-        gl.actif ? (
+        gl.actif && calcul ? (
           <CarteGL
             points={calcul.pts}
             vue={VUE_CHICAGO}
@@ -319,7 +324,7 @@ export function CarteChicago({ entete }: { entete: ReactNode }) {
         )
       }
       bulle={
-        gl.actif && point ? (
+        gl.actif && point && colonnes ? (
           <Bulle survol={survol}>
             <span className="signal text-[0.62rem] text-ia">Observation de test</span>
             Réalité · <strong className="font-medium">{libelleClasse(point[colonnes.vrai])}</strong>
@@ -331,7 +336,12 @@ export function CarteChicago({ entete }: { entete: ReactNode }) {
         ) : null
       }
       instruments={
-        <HudPanel titre="Lecture du modèle" repere={`${nombre(calcul.pts.length)} points`} teinte="cyan" corpsClassName="!p-4 sm:!p-5 grid gap-4">
+        <HudPanel
+          titre="Lecture du modèle"
+          repere={`${nombre(legende[mode].reduce((s, [, , v]) => s + v, 0))} points`}
+          teinte="cyan"
+          corpsClassName="!p-4 sm:!p-5 grid gap-4"
+        >
           <div className="pc-segments" role="group" aria-label="Couche affichée">
             {MODES.map((x) => (
               <button type="button" key={x} className="choix" aria-pressed={mode === x} onClick={() => setMode(x)}>

@@ -1,23 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CartesThemes } from "@/components/accueil/CartesThemes";
 import { Conversation, type EchangeEnregistre } from "@/components/accueil/Conversation";
 import { CourbeCollisions } from "@/components/accueil/CourbeCollisions";
 import { Trafic } from "@/components/accueil/Trafic";
 import { Section } from "@/components/layout/EnTetePage";
 import { ChevronButton } from "@/components/signaletique/ChevronButton";
 import { QuestionRapide } from "@/components/predire/QuestionRapide";
+import { EcartRapport, Retenir } from "@/components/themes/Retenir";
+import { TableauDeBord } from "@/components/themes/TableauDeBord";
 import { KpiOdometer } from "@/components/ui/KpiOdometer";
+import { pageParSlug } from "@/config/powerbi";
 import { QUESTIONS, cheminModele } from "@/config/questions";
+import { ANCRE_THEMES, ANCRE_VUE_ENSEMBLE, CHEMIN_ACCUEIL_THEMES, CHEMIN_CLUSTERS } from "@/config/themes";
+import { comparaisonRapport, constatsPage } from "@/lib/constats";
 import { lireKpis, lireModeles } from "@/lib/donnees";
 import { nombre, variation } from "@/lib/format";
 import echangeBrut from "../../public/data/copilote/echange_enregistre.json";
 
+/** Ancre de l’essai rapide, visée par le bouton principal du héros. */
+const ANCRE_ESSAI = "essai";
 /** Trois autres questions fiables, sous l’essai rapide. */
 const vitrine = ["france_classification", "metro_regression", "chicago_classification"] as const;
 
 export default async function Accueil() {
   const [k, m] = await Promise.all([lireKpis(), lireModeles()]);
   const an = k.derniere_annee;
+  const ensemble = pageParSlug("home");
   const precedente = k.annees[k.annees.findIndex((a) => a.annee === an.annee) - 1]?.annee;
   const mesures = [
     ["collisions", "Collisions déclarées"],
@@ -58,15 +67,29 @@ export default async function Accueil() {
             données publiques.
           </p>
           <div className="route-actions">
-            <ChevronButton href="/predire">Poser une question</ChevronButton>
-            <ChevronButton className="route-secondaire" href="/explorer" variante="contour">
+            <ChevronButton href={`#${ANCRE_ESSAI}`}>Poser une question</ChevronButton>
+            <ChevronButton className="route-secondaire" href={`#${ANCRE_THEMES}`} variante="contour">
               Voir les données
             </ChevronButton>
           </div>
         </div>
       </section>
 
-      <Section pk={1} teinte="cyan" libelle="Essayez" titre="Une question, une réponse">
+      <Section
+        id={ANCRE_THEMES}
+        pk={1}
+        teinte="bleu"
+        libelle="Cinq thèmes"
+        titre="Choisissez un thème"
+        chapo="Sur chaque page : les données en images, les chiffres à retenir et des questions de prédiction."
+      >
+        <CartesThemes />
+        <Link className="mt-6 inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={CHEMIN_CLUSTERS}>
+          Voir tous les profils types d’accidents
+        </Link>
+      </Section>
+
+      <Section id={ANCRE_ESSAI} pk={2} teinte="cyan" libelle="Essayez" titre="Une question, une réponse">
         <QuestionRapide />
         <ul className="mt-6 grid gap-x-10 md:grid-cols-3">
           {vitrine.map((id) => (
@@ -78,12 +101,12 @@ export default async function Accueil() {
             </li>
           ))}
         </ul>
-        <Link className="mt-6 inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href="/predire">
+        <Link className="mt-6 inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={CHEMIN_ACCUEIL_THEMES}>
           Voir les {nombre(m.modeles.length)} questions
         </Link>
       </Section>
 
-      <Section pk={2} libelle="Le constat" titre={`La route britannique en ${an.annee}`}>
+      <Section pk={3} className="pb-0" libelle="Le constat" titre={`La route britannique en ${an.annee}`}>
         <div className="revele">
           <div className="kpi-bande">
             {mesures.map(([cle, libelle]) => {
@@ -103,29 +126,28 @@ export default async function Accueil() {
         </div>
       </Section>
 
-      <Section pk={3} libelle="Explorer" titre="Voir où et quand" teinte="bleu">
-        <div className="atlas-apercu revele">
-          <Link className="atlas-image" href="/explorer/carte-uk">
-            <Image src="/atlas-uk.webp" alt="Collisions géolocalisées en Grande-Bretagne, agrégées par cellule" fill sizes="(max-width: 700px) 100vw, 50vw" />
-            <strong>Carte du Royaume-Uni</strong>
-          </Link>
-          <div>
-            {(
-              [
-                ["/explorer/tableaux-de-bord", "Tableaux de bord Power BI"],
-                ["/explorer/chicago", "Carte de Chicago"],
-                ["/explorer/metro", "Trafic de l’autoroute I-94"],
-                ["/explorer/clusters", "Profils types d’accidents"],
-              ] as const
-            ).map(([href, libelle]) => (
-              <Link className="sortie" key={href} href={href}>
-                {libelle}
-                <span aria-hidden>↗</span>
-              </Link>
-            ))}
-          </div>
+      {/* Suite du constat : le tableau de bord porte son propre `.conteneur`, il reste donc hors de `Section`. */}
+      <section id={ANCRE_VUE_ENSEMBLE} aria-labelledby="titre-vue-ensemble" className="pt-[clamp(2.5rem,5vw,4rem)] pb-[clamp(2.25rem,5vw,4.75rem)]">
+        <div className="conteneur mb-6">
+          <h3 id="titre-vue-ensemble" className="text-titre-3">
+            {ensemble?.titre}
+          </h3>
+          <p className="mt-2 max-w-[62ch] text-texte-doux">{ensemble?.description}</p>
         </div>
-      </Section>
+        <TableauDeBord slug="home" />
+        <Retenir
+          niveau={4}
+          repere={
+            <>
+              DfT · <span className="chiffre">{an.annee}</span>
+            </>
+          }
+          constats={constatsPage("home", k)}
+          sources={[{ href: "/data/kpis_uk.json", label: "Données sources" }]}
+        >
+          <EcartRapport ecart={comparaisonRapport("home", k)} />
+        </Retenir>
+      </section>
 
       <Section pk={4} teinte="cyan" libelle="Copilote" titre="Ou posez votre question">
         <div className="conversation-apercu revele">

@@ -112,6 +112,7 @@ function Pointes({ d, s, echelle }: { d: MetroSurfaceFichier; s: MetroSurface; e
   );
 }
 
+/** Se place sous un titre h2 : ses propres titres sont de niveau 3. */
 export function Metro({ d, libelles }: { d: MetroSurfaceFichier; libelles: Record<string, { fr: string }> }) {
   const [meteo, choisir] = useState("");
   const s = meteo ? d.par_meteo[meteo] : d.global;
@@ -193,9 +194,9 @@ export function Metro({ d, libelles }: { d: MetroSurfaceFichier; libelles: Recor
       <section aria-labelledby="titre-pointes" className="grid gap-6">
         <div className="grid gap-3">
           <span className="repere">Plages · matin et soir</span>
-          <h2 id="titre-pointes" className="text-titre-2">
+          <h3 id="titre-pointes" className="text-titre-3">
             Heures de pointe
-          </h2>
+          </h3>
           <p className="note max-w-[64ch]">Pointe : {d.meta.plages_pointe.regle}.</p>
         </div>
         <div className="overflow-x-auto text-texte" tabIndex={0} role="region" aria-label="Profils horaires (défilement horizontal sur petit écran)">
@@ -206,9 +207,9 @@ export function Metro({ d, libelles }: { d: MetroSurfaceFichier; libelles: Recor
       </section>
 
       <section aria-labelledby="titre-tableau" className="grid gap-4">
-        <h2 id="titre-tableau" className="font-titre text-titre-3">
+        <h3 id="titre-tableau" className="text-titre-3">
           Le relief en chiffres
-        </h2>
+        </h3>
         <div className="tableau-chaleur" tabIndex={0} role="region" aria-label="Tableau du volume moyen par jour et par heure (défilement horizontal)">
           <table>
             <caption className="sr-only">Volume horaire moyen, en véhicules par heure, par jour (lignes) et par heure (colonnes)</caption>

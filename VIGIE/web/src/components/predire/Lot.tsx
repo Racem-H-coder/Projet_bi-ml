@@ -82,9 +82,9 @@ export default function Lot({ fiche: m }: { fiche: FicheModele }) {
   return (
     <section aria-labelledby="titre-lot" className="pt-6 pb-8">
       <p className="signal text-[0.66rem] text-texte-doux">Plusieurs scénarios d’un coup</p>
-      <h2 id="titre-lot" className="mt-2 text-titre-2">
+      <h4 id="titre-lot" className="mt-2 text-titre-3">
         Prédire sur un lot CSV
-      </h2>
+      </h4>
       <ol className="mt-10 grid items-start gap-6 lg:grid-cols-3">
         <li className="rounded-(--r-3) border border-bordure bg-fond-eleve p-5">
           <p className="flex items-center gap-3 font-semibold text-texte">

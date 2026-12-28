@@ -19,6 +19,7 @@ type Valeur = string | number;
 export interface ResultatLien {
   type: "lien";
   source: string;
+  /** Libellé et adresse à l'ancien contrat d'URL de l'API : à afficher avec `lienCopilote` (liens.ts). */
   titre: string;
   lien: string;
   espace: "explorer" | "predire";

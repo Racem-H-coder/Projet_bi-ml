@@ -20,7 +20,7 @@ const plusBasMeilleur = (nom: string) => /MAE|RMSE|Déviance|Temps/i.test(nom);
 function Bloc({ titre, children, className }: { titre: string; children: ReactNode; className?: string }) {
   return (
     <section className={cn("min-w-0", className)}>
-      <h3 className="mb-4 signal text-[0.7rem] text-texte">{titre}</h3>
+      <h5 className="mb-4 signal text-[0.7rem] text-texte">{titre}</h5>
       {children}
     </section>
   );
@@ -168,9 +168,9 @@ export default function Fiche({ fiche }: { fiche: ReponseFiche }) {
   const metriques = Object.entries(m.metrics_test);
   return (
     <section aria-labelledby="titre-fiche" className="pt-10 pb-8">
-      <h2 id="titre-fiche" className="text-titre-3">
+      <h4 id="titre-fiche" className="text-titre-3">
         Fiche du modèle
-      </h2>
+      </h4>
       <p className="mt-4 max-w-[68ch] text-chapo text-texte-doux">{m.target.definition}</p>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
