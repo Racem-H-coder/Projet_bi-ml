@@ -22,6 +22,17 @@ const PAGES = [
   "/equipe",
 ];
 
+// Le vrai rapport dépend de Microsoft (connexion, réseau) : les tests utilisent une page de remplacement.
+test.beforeEach(async ({ page }) => {
+  await page.route("https://app.powerbi.com/**", (r) =>
+    r.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: '<!doctype html><html lang="fr"><title>Rapport de test</title><main><h1>Rapport de test</h1></main></html>',
+    }),
+  );
+});
+
 for (const theme of ["nuit", "jour"] as const) {
   for (const chemin of PAGES) {
     test(`axe AA · ${theme} · ${chemin}`, async ({ page }) => {

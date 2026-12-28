@@ -7,6 +7,17 @@ import type { UkCells, ChicagoPoints } from "@/types/trois-d";
 
 const pages = pagesPowerBi.filter((p) => p.disponible);
 
+// Le vrai rapport dépend de Microsoft (connexion, réseau) : les tests utilisent une page de remplacement.
+test.beforeEach(async ({ page }) => {
+  await page.route("https://app.powerbi.com/**", (r) =>
+    r.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: '<!doctype html><html lang="fr"><title>Rapport de test</title><main><h1>Rapport de test</h1></main></html>',
+    }),
+  );
+});
+
 test("Power BI : hub, constats calculés et sourcés @mobile", async ({ page, request }) => {
   test.setTimeout(150_000);
   const kpis = (await (await request.get("/data/kpis_uk.json")).json()) as KpisUk;

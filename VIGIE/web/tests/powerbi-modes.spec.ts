@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PowerBIScreen } from "@/components/explorer/PowerBIScreen";
-import { pagesPowerBi, type ModePowerBi } from "@/config/powerbi";
+import { adresseIntegrable, pagesPowerBi, type ModePowerBi } from "@/config/powerbi";
 
 const rapport = pagesPowerBi[0];
 
@@ -48,4 +48,15 @@ test("Écran Power BI : sans URL valide, la mire locale remplace le rapport", as
 test("Écran Power BI : mode images sans capture = écran de veille", async ({ page }) => {
   await page.setContent(renderToStaticMarkup(createElement(PowerBIScreen, { mode: "images", rapport: "", page: rapport, image: false })));
   await expect(page.getByRole("heading", { name: "Capture en attente" })).toBeVisible();
+});
+
+test("Écran Power BI : un lien de partage devient une adresse intégrable", () => {
+  const id = "00000000-1111-2222-3333-444444444444",
+    locataire = "55555555-6666-7777-8888-999999999999";
+  const integre = new URL(adresseIntegrable(`https://app.powerbi.com/groups/me/reports/${id}/abc123?ctid=${locataire}&pbi_source=linkShare&bookmarkGuid=x`));
+  expect(integre.origin + integre.pathname).toBe("https://app.powerbi.com/reportEmbed");
+  expect(Object.fromEntries(integre.searchParams)).toEqual({ reportId: id, autoAuth: "true", ctid: locataire });
+  // Lien public, lien déjà intégrable, autre site, texte vide : inchangés.
+  for (const lien of ["https://app.powerbi.com/view?r=x", integre.href, `https://exemple.fr/groups/me/reports/${id}`, ""])
+    expect(adresseIntegrable(lien)).toBe(lien);
 });

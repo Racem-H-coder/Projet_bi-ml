@@ -113,6 +113,26 @@ export function modePowerBi(): ModePowerBi {
   return "attente";
 }
 
+/**
+ * Lien collé depuis Power BI → adresse intégrable. Un lien de partage (`/groups/me/reports/<id>?ctid=…`) refuse
+ * l'affichage dans un autre site : on le convertit en `reportEmbed`. Les autres liens sont renvoyés tels quels.
+ */
+export function adresseIntegrable(lien: string): string {
+  try {
+    const u = new URL(lien);
+    const id = u.hostname === "app.powerbi.com" ? /^\/groups\/[^/]+\/reports\/([0-9a-f-]{36})(?:\/|$)/i.exec(u.pathname)?.[1] : undefined;
+    if (!id) return lien;
+    const e = new URL("https://app.powerbi.com/reportEmbed");
+    e.searchParams.set("reportId", id);
+    e.searchParams.set("autoAuth", "true");
+    const locataire = u.searchParams.get("ctid");
+    if (locataire) e.searchParams.set("ctid", locataire);
+    return e.href;
+  } catch {
+    return lien;
+  }
+}
+
 export function urlRapport(): string {
-  return (process.env.NEXT_PUBLIC_PBI_REPORT_URL ?? "").trim();
+  return adresseIntegrable((process.env.NEXT_PUBLIC_PBI_REPORT_URL ?? "").trim());
 }

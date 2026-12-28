@@ -134,13 +134,6 @@
   outline-offset: 3px;
 }
 
-/* Laisse passer le bouton flottant du copilote (fixe en bas à droite) sur grand écran */
-@media (min-width: 1024px) {
-  .marge-copilote {
-    padding-right: max(0px, calc(9.5rem - var(--marge) - max(0px, (100vw - var(--largeur-max)) / 2)));
-  }
-}
-
 /* --- Écran Power BI ------------------------------------------------------ */
 
 .ecran-bloc {
@@ -217,8 +210,9 @@
 .ecran-scene:hover .ecran {
   transform: rotateX(3deg) rotateY(-4deg) translateZ(0);
 }
+/* Rapport réel : jamais incliné, le texte et les graphiques doivent rester nets et cliquables. */
 .ecran-scene:hover .ecran.ecran-direct {
-  transform: rotateX(1.2deg) rotateY(-1.5deg);
+  transform: none;
 }
 .ecran:fullscreen {
   border-radius: 0;
