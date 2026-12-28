@@ -19,9 +19,11 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
+from ..config import Parametres
 from .agent import DelaiDepasse, Evenement, Limites, converser, demo
 from .demo import GUIDES, guide_pour
 from .fournisseur import ErreurFournisseur, Fournisseur, FournisseurClaude
+from .groq import FournisseurGroq
 from .outils import executer
 
 routeur = APIRouter(prefix="/copilote", tags=["Copilote"])
@@ -33,7 +35,7 @@ MAX_PAR_IP = 12  # questions par minute et par adresse
 MAX_GLOBAL = 120  # questions par minute, toutes adresses
 recentes: deque[tuple[float, str]] = deque()
 
-# Point d'injection pour les tests : fabrique de fournisseur (sinon Claude si une clé est configurée).
+# Point d'injection pour les tests : fabrique de fournisseur (sinon Groq ou Claude selon la clé configurée).
 fabrique_fournisseur: Any = None
 
 
@@ -49,7 +51,15 @@ class Question(BaseModel):
 
 
 def _mode(request: Request) -> str:
-    return "claude" if (fabrique_fournisseur or request.app.state.parametres.anthropic_api_key) else "demo"
+    return "claude" if fabrique_fournisseur else request.app.state.parametres.copilote
+
+
+def _fournisseur(p: Parametres) -> Fournisseur:
+    if fabrique_fournisseur:
+        return fabrique_fournisseur()
+    if p.copilote == "groq":
+        return FournisseurGroq(p.groq_api_key, p.groq_model)
+    return FournisseurClaude(p.anthropic_api_key, p.anthropic_model, delai_s=30)
 
 
 @routeur.get("/suggestions", summary="Mode du copilote et questions guidées")
@@ -57,7 +67,7 @@ def suggestions(request: Request) -> dict[str, Any]:
     p = request.app.state.parametres
     return {
         "mode": _mode(request),
-        "modele": p.anthropic_model if _mode(request) == "claude" else None,
+        "modele": p.modele_copilote,
         "questions": [{"id": g.id, "texte": g.question} for g in GUIDES.values()],
         "limites": {"appels_par_question": LIMITES.max_appels, "delai_s": LIMITES.delai_s, "questions_par_minute": MAX_PAR_IP},
     }
@@ -87,7 +97,7 @@ async def chat(corps: Question, request: Request) -> StreamingResponse:
     if guide is None and mode == "demo":
         guide = guide_pour(corps.question)
         if guide is None:
-            raise HTTPException(422, "Mode démo : sans clé ANTHROPIC_API_KEY, seules les questions guidées sont disponibles.")
+            raise HTTPException(422, "Mode démo : sans clé d'API, seules les questions guidées sont disponibles.")
     question = guide.question if guide else corps.question.strip()
     if not question:
         raise HTTPException(422, "La question est vide.")
@@ -118,13 +128,9 @@ async def chat(corps: Question, request: Request) -> StreamingResponse:
                 evenements = demo(guide, executeur, LIMITES, req, deconnecte)
             else:
                 p = request.app.state.parametres
-                fournisseur = (
-                    fabrique_fournisseur()
-                    if fabrique_fournisseur
-                    else FournisseurClaude(p.anthropic_api_key, p.anthropic_model, delai_s=30)
-                )
+                fournisseur = _fournisseur(p)
                 historique = [(e.question, e.reponse) for e in corps.historique]
-                evenements = converser(fournisseur, question, historique, executeur, LIMITES, req, deconnecte, p.anthropic_model)
+                evenements = converser(fournisseur, question, historique, executeur, LIMITES, req, deconnecte, p.modele_copilote, mode)
             async for type_evenement, donnees in evenements:
                 yield sse(type_evenement, donnees)
         except DelaiDepasse:

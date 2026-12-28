@@ -82,8 +82,8 @@ export interface Sante {
   statut: "ok";
   modeles_charges: number;
   scikit_learn: string;
-  /** "claude" si une clé API est configurée, sinon "demo". */
-  copilote: "claude" | "demo";
+  /** Service du copilote selon la clé configurée, sinon "demo". */
+  copilote: "groq" | "claude" | "demo";
   modele_copilote: string | null;
 }
 

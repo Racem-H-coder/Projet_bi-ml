@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { CarteResultat } from "./Cartes";
 import { appliquer, converser, ErreurCopilote, lireSuggestions } from "./flux";
 import { Markdown } from "./Markdown";
-import type { Suggestions, Tour } from "./types";
+import { NOMS_SERVICE, type Suggestions, type Tour } from "./types";
 import styles from "./conversation.module.css";
 
 const CLE = "vigie.copilote.session.v2";
@@ -105,8 +105,10 @@ function TourVue({ tour, rejouer, occupe }: { tour: Tour; rejouer: (q: string) =
           )}
           {tour.etat === "termine" && tour.duree_ms !== undefined && (
             <p className={cn(styles.pied, "chiffre")}>
-              {tour.mode === "demo" ? "Mode démo · mise en forme des résultats, sans modèle de langage" : "Claude · outils du projet"} · {nombre(tour.duree_ms)}{" "}
-              ms
+              {!tour.mode || tour.mode === "demo"
+                ? "Mode démo · mise en forme des résultats, sans modèle de langage"
+                : `${NOMS_SERVICE[tour.mode]} · outils du projet`}{" "}
+              · {nombre(tour.duree_ms)} ms
             </p>
           )}
         </div>
@@ -176,7 +178,7 @@ export default function Conversation({ compact = false }: { compact?: boolean })
       if (controle.current || !texte) return;
       setIndice("");
       let idGuide = guide;
-      if (!idGuide && infos?.mode !== "claude") {
+      if (!idGuide && (!infos || infos.mode === "demo")) {
         idGuide = infos?.questions.find((q) => cle(q.texte) === cle(texte))?.id;
         if (!idGuide) {
           setIndice(
@@ -255,9 +257,9 @@ export default function Conversation({ compact = false }: { compact?: boolean })
         ? "API injoignable"
         : !infos
           ? "Connexion à l’API…"
-          : demo
+          : infos.mode === "demo"
             ? `Mode démo · ${nombre(questions.length)} questions guidées · outils réels`
-            : `Claude · ${infos.modele ?? "modèle configuré"} · outils réels`}
+            : `${NOMS_SERVICE[infos.mode]} · ${infos.modele ?? "modèle configuré"} · outils réels`}
     </p>
   );
 

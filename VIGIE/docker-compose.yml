@@ -8,6 +8,8 @@ services:
     ports:
       - "${API_PORT:-8000}:8000"
     environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
       API_CORS_ORIGINS: ${API_CORS_ORIGINS:-http://localhost:3000}

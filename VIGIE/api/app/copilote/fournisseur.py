@@ -1,6 +1,7 @@
 """Fournisseurs de modèle de langage, isolés derrière une interface.
 
 - `FournisseurClaude` : SDK officiel `anthropic` (AsyncAnthropic, API Messages en flux, outils clients).
+- `FournisseurGroq` (groq.py) : API de Groq, compatible OpenAI.
 - `FournisseurScripte` : faux fournisseur déterministe pour les tests (aucun réseau).
 
 Un fournisseur diffuse des `Delta` (texte) puis termine par une `ReponseModele` (contenu complet à renvoyer

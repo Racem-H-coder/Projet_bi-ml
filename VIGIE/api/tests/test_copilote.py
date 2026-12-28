@@ -27,7 +27,7 @@ from app.registry import registre
 @pytest.fixture(scope="module")
 def client():
     with TestClient(app) as c:
-        app.state.parametres = replace(app.state.parametres, anthropic_api_key="")
+        app.state.parametres = replace(app.state.parametres, anthropic_api_key="", groq_api_key="")
         yield c
 
 

@@ -38,7 +38,7 @@ async def cycle_de_vie(app: FastAPI) -> AsyncIterator[None]:
     if not registre.modeles:
         registre.charger(p)
     app.state.parametres = p
-    journal.info("Copilote : %s", f"modèle {p.anthropic_model}" if p.anthropic_api_key else "mode démo (aucune clé ANTHROPIC_API_KEY)")
+    journal.info("Copilote : %s", f"{p.copilote}, modèle {p.modele_copilote}" if p.modele_copilote else "mode démo (aucune clé GROQ_API_KEY)")
     yield
 
 

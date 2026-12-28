@@ -117,11 +117,12 @@ async def converser(
     req: str,
     deconnecte: Deconnecte,
     modele: str | None = None,
+    mode: str = "claude",
 ) -> AsyncIterator[Evenement]:
-    """Mode Claude : boucle d'outils en flux, avec budget d'appels, nombre de tours et échéance."""
+    """Avec un modèle de langage : boucle d'outils en flux, avec budget d'appels, nombre de tours et échéance."""
     debut = time.monotonic()
     echeance = asyncio.get_running_loop().time() + limites.delai_s
-    yield ("debut", {"mode": "claude", "fournisseur": fournisseur.nom, "modele": modele, "question": question})
+    yield ("debut", {"mode": mode, "fournisseur": fournisseur.nom, "modele": modele, "question": question})
     messages: list[dict[str, Any]] = []
     for q, r in historique:
         messages += [{"role": "user", "content": q}, {"role": "assistant", "content": r}]

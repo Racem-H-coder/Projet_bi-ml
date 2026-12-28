@@ -83,6 +83,30 @@ test("flux en erreur : message et bouton Relancer", async ({ page }) => {
   await expect(alerte.getByRole("button", { name: "Relancer" })).toBeVisible();
 });
 
+test("avec une clé Groq : question libre envoyée, service nommé", async ({ page }) => {
+  await page.route("**/copilote/suggestions", async (r) => {
+    const reponse = await r.fetch();
+    await r.fulfill({ response: reponse, json: { ...(await reponse.json()), mode: "groq", modele: "openai/gpt-oss-120b" } });
+  });
+  let recu: { question?: string; guide?: string } = {};
+  await page.route("**/copilote/chat", (r) => {
+    recu = r.request().postDataJSON();
+    return r.fulfill({
+      status: 200,
+      headers: { "Content-Type": "text/event-stream" },
+      body: 'event: debut\ndata: {"mode": "groq", "modele": "openai/gpt-oss-120b", "question": "x"}\n\nevent: texte\ndata: {"texte": "Réponse libre."}\n\nevent: fin\ndata: {"duree_ms": 900, "appels": 0}\n\n',
+    });
+  });
+  await page.goto("/copilote");
+  await expect(page.getByRole("status").filter({ hasText: "Groq · openai/gpt-oss-120b" })).toBeVisible();
+  await page.getByLabel("Votre question").fill("Les motos sont-elles plus exposées ?");
+  await page.getByLabel("Votre question").press("Enter");
+  await expect(page.getByText("Réponse libre.")).toBeVisible();
+  await expect(page.getByText(/^Groq · outils du projet/)).toBeVisible();
+  expect(recu.question).toBe("Les motos sont-elles plus exposées ?");
+  expect(recu.guide).toBeUndefined();
+});
+
 test("annulation d'une consultation en cours", async ({ page }) => {
   await page.route("**/copilote/chat", async (r) => {
     await new Promise((fin) => setTimeout(fin, 8000));

@@ -46,7 +46,18 @@ class Parametres:
     )
     anthropic_api_key: str = field(default_factory=lambda: os.environ.get("ANTHROPIC_API_KEY", "").strip())
     anthropic_model: str = field(default_factory=lambda: os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5").strip())
+    groq_api_key: str = field(default_factory=lambda: os.environ.get("GROQ_API_KEY", "").strip())
+    groq_model: str = field(default_factory=lambda: os.environ.get("GROQ_MODEL", "").strip() or "openai/gpt-oss-120b")
     lot_max_lignes: int = 5000
+
+    @property
+    def copilote(self) -> str:
+        """Service du copilote : Groq si sa clé est fournie, sinon Claude, sinon le mode démo."""
+        return "groq" if self.groq_api_key else "claude" if self.anthropic_api_key else "demo"
+
+    @property
+    def modele_copilote(self) -> str | None:
+        return {"groq": self.groq_model, "claude": self.anthropic_model}.get(self.copilote)
 
 
 def parametres() -> Parametres:

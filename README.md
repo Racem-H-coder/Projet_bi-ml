@@ -279,7 +279,7 @@ Fonctionnalités constatées :
 - comparaison de scénarios ;
 - visualisations cartographiques/3D et vues de clusters à partir des fichiers statiques ;
 - copilote avec questions guidées en mode démonstration ;
-- réponses libres optionnelles via l'API Anthropic lorsqu'une clé est fournie ;
+- réponses libres optionnelles via Groq (ou l'API Anthropic) lorsqu'une clé est fournie : la question, l'historique et les résultats d'outils sont alors envoyés à ce service ;
 - flux de réponse en Server-Sent Events ;
 - intégration Power BI configurable.
 
@@ -416,7 +416,9 @@ Variables principales :
 
 | Variable | Usage |
 |---|---|
-| `ANTHROPIC_API_KEY` | Facultative ; vide = copilote en mode démonstration guidée |
+| `GROQ_API_KEY` | Facultative ; clé Groq du copilote (`VIGIE/.env`). Sans aucune clé : mode démonstration guidée |
+| `GROQ_MODEL` | Modèle Groq, `openai/gpt-oss-120b` par défaut |
+| `ANTHROPIC_API_KEY` | Facultative ; Claude au lieu de Groq, utilisée seulement sans clé Groq |
 | `NEXT_PUBLIC_API_URL` | URL publique de l'API |
 | `NEXT_PUBLIC_PBI_MODE` | `public`, `secure`, `images` ou vide |
 | `NEXT_PUBLIC_PBI_REPORT_URL` | URL du rapport Power BI publié |

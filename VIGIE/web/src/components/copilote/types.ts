@@ -3,7 +3,9 @@
  * Événements : debut → (outil → resultat)* → texte* → [remplacement] → fin, ou erreur à tout moment.
  */
 
-export type ModeCopilote = "claude" | "demo";
+export type ModeCopilote = "groq" | "claude" | "demo";
+
+export const NOMS_SERVICE: Record<Exclude<ModeCopilote, "demo">, string> = { groq: "Groq", claude: "Claude" };
 
 export interface Suggestions {
   mode: ModeCopilote;

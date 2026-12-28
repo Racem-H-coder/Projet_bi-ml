@@ -65,8 +65,8 @@ def sante(request: Request) -> dict[str, Any]:
         "statut": "ok",
         "modeles_charges": len(registre.modeles),
         "scikit_learn": sklearn.__version__,
-        "copilote": "claude" if p.anthropic_api_key else "demo",
-        "modele_copilote": p.anthropic_model if p.anthropic_api_key else None,
+        "copilote": p.copilote,
+        "modele_copilote": p.modele_copilote,
     }
 
 
