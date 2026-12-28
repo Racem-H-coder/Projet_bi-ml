@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import math
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -81,8 +82,8 @@ def test_codebook_est_une_transcription_fidele(codebook: dict[str, Any]) -> None
 
 
 @sources_requises
-def test_les_dix_fiches_sont_lues(fiches: dict[str, dict[str, Any]]) -> None:
-    assert len(fiches) == 10
+def test_les_onze_fiches_sont_lues(fiches: dict[str, dict[str, Any]]) -> None:
+    assert len(fiches) == 11
     assert "chicago_classification" not in fiches and "metro_regression" not in fiches
 
 
@@ -198,6 +199,28 @@ def test_chaque_variable_d_entree_des_fiches_a_un_label(
         for entree in fiche["inputs"]:
             _verifier_variable(entree["name"], variables)
         assert fiche["target"]["name"] in variables["cibles"]
+
+
+def test_fiches_des_ateliers_lues_dans_le_projet(
+    variables: dict[str, Any], libelles: dict[str, Any], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Une ancienne fiche `collision_regression` restée dans ML_NEW est ignorée. Tourne sans les sources."""
+    for dataset, tache in (("collision", "regression"), ("collision", "classification")):
+        dossier = tmp_path / dataset / "notebook output" / tache
+        dossier.mkdir(parents=True)
+        (dossier / "model_card.json").write_text('{"target": {"name": "number_of_casualties"}, "inputs": []}', encoding="utf-8")
+    monkeypatch.setattr(bc, "source", lambda _nom: tmp_path)
+    lues = bc.lire_fiches()
+    assert set(lues) == {"collision_classification", *bc.MODELES_ATELIERS}
+    assert lues["collision_regression"]["target"]["name"] == "collisions_par_heure"
+    for identifiant in bc.MODELES_ATELIERS:
+        fiche = lues[identifiant]
+        assert fiche["target"]["name"] in variables["cibles"]
+        assert variables["meta"]["entrees_par_modele"][identifiant] == [e["name"] for e in fiche["inputs"]]
+        for entree in fiche["inputs"]:
+            _verifier_variable(entree["name"], variables)
+            if entree["type"] == "category":
+                assert {v["value"] for v in entree["values"]} <= set(libelles["variables"][entree["name"]])
 
 
 def test_variables_des_modeles_d_equipe_cibles_et_datasets(variables: dict[str, Any], libelles: dict[str, Any]) -> None:

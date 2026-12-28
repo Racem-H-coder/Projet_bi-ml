@@ -4,7 +4,7 @@
     "source": [
       "pipelines/traductions/variables.json",
       "ML_NEW/collision/notebook output/classification/model_card.json",
-      "ML_NEW/collision/notebook output/regression/model_card.json",
+      "api/artifacts/collision_regression/model_card.json",
       "ML_NEW/casualty/notebook output/classification/model_card.json",
       "ML_NEW/casualty/notebook output/regression/model_card.json",
       "ML_NEW/driver/notebook output/classification/model_card.json",
@@ -12,10 +12,11 @@
       "ML_NEW/vehicle/notebook output/classification/model_card.json",
       "ML_NEW/vehicle/notebook output/regression/model_card.json",
       "ML_NEW/chicago/notebook output/regression/model_card.json",
-      "ML_NEW/metro/notebook output/classification/model_card.json"
+      "ML_NEW/metro/notebook output/classification/model_card.json",
+      "api/artifacts/france_classification/model_card.json"
     ],
     "script": "pipelines/build_codebook.py",
-    "description": "variables : libellé, aide, unité (ou null) et groupe de chaque variable d'entrée ; cibles : libellés des 12 cibles ; datasets : noms français des 6 jeux de données.",
+    "description": "variables : libellé, aide, unité (ou null) et groupe de chaque variable d'entrée ; cibles : libellés des cibles ; datasets : noms français des jeux de données.",
     "groupes": [
       "Contexte",
       "Route",

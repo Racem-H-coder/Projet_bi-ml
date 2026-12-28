@@ -4,7 +4,7 @@
     "source": [
       "DATA_DW/CODES_DFT.csv",
       "ML_NEW/collision/notebook output/classification/model_card.json",
-      "ML_NEW/collision/notebook output/regression/model_card.json",
+      "api/artifacts/collision_regression/model_card.json",
       "ML_NEW/casualty/notebook output/classification/model_card.json",
       "ML_NEW/casualty/notebook output/regression/model_card.json",
       "ML_NEW/driver/notebook output/classification/model_card.json",
@@ -13,6 +13,7 @@
       "ML_NEW/vehicle/notebook output/regression/model_card.json",
       "ML_NEW/chicago/notebook output/regression/model_card.json",
       "ML_NEW/metro/notebook output/classification/model_card.json",
+      "api/artifacts/france_classification/model_card.json",
       "ML_NEW/chicago/notebook output/preparation/cleaned_data.csv",
       "ML_NEW/chicago/notebook output/classification/classification_predictions_test.csv",
       "ML_NEW/metro/notebook output/preparation/cleaned_data.csv"

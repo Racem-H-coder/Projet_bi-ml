@@ -2,7 +2,9 @@
 
 Entrées (lecture seule) :
   - ``DATA_DW/CODES_DFT.csv`` (colonnes ``champ;code;libelle;cle``, séparateur ``;``, UTF-8 avec BOM) ;
-  - les 10 fiches ``ML_NEW/<dataset>/notebook output/<tâche>/model_card.json`` (``inputs[].values``) ;
+  - les fiches ``ML_NEW/<dataset>/notebook output/<tâche>/model_card.json`` (``inputs[].values``) ;
+  - pour les deux modèles des ateliers (``MODELES_ATELIERS``), la fiche versionnée ``api/artifacts/<id>/model_card.json``
+    écrite par ``export_ateliers.py`` : ``ML_NEW`` ne les contient pas, ou garde l'ancien ``collision_regression`` ;
   - les valeurs distinctes des colonnes catégorielles des deux modèles d'origine de l'équipe
     (Chicago classification, Metro régression), lues dans les fichiers de préparation et de prédictions ;
   - les tables de traduction versionnées de ``pipelines/traductions/`` (c'est là que vit la traduction).
@@ -36,6 +38,9 @@ DOSSIER_I18N = RACINE / "web" / "src" / "i18n"
 
 DATASETS = ("collision", "casualty", "driver", "vehicle", "chicago", "metro", "france")
 TACHES = ("classification", "regression")
+
+# Modèles produits par export_ateliers.py : leur fiche fait foi dans le projet, pas dans ML_NEW.
+MODELES_ATELIERS = ("collision_regression", "france_classification")
 
 GROUPES = ("Contexte", "Route", "Conditions", "Véhicule", "Conducteur", "Victime", "Temps", "Lieu", "Météo")
 UNITES = ("mph", "km/h", "ans", "cm³", "°C", "K", "mm", "%", "véh/h", "h", "°")
@@ -137,6 +142,8 @@ def typographier(texte: str) -> str:
 
 def reference_source(nom: str, chemin: Path) -> str:
     """Référence portable d'un fichier source (``ML_NEW/chicago/...``), sans chemin propre à la machine."""
+    if chemin.is_relative_to(RACINE / "api"):
+        return chemin.relative_to(RACINE).as_posix()
     return f"{nom.upper()}/{chemin.relative_to(source(nom)).as_posix()}"
 
 
@@ -179,15 +186,26 @@ def construire_codebook(lignes: list[dict[str, str]]) -> tuple[dict[str, dict[st
     return champs, doublons
 
 
+def chemin_fiche_atelier(identifiant: str) -> Path:
+    return RACINE / "api" / "artifacts" / identifiant / "model_card.json"
+
+
 def chemins_fiches() -> dict[str, Path]:
-    """Fiches « nouvelle génération » présentes dans les sources : id du modèle -> chemin."""
+    """Fiches des modèles, id -> chemin : dans ``ML_NEW``, sauf celles des ateliers, lues dans le projet.
+
+    Vide si ``ML_NEW`` est absent : les fiches des ateliers ne suffisent pas à régénérer les libellés.
+    """
     trouvees: dict[str, Path] = {}
     for dataset in DATASETS:
         for tache in TACHES:
-            chemin = source("ml_new") / dataset / "notebook output" / tache / "model_card.json"
+            identifiant = f"{dataset}_{tache}"
+            if identifiant in MODELES_ATELIERS:
+                chemin = chemin_fiche_atelier(identifiant)
+            else:
+                chemin = source("ml_new") / dataset / "notebook output" / tache / "model_card.json"
             if chemin.exists():
-                trouvees[f"{dataset}_{tache}"] = chemin
-    return trouvees
+                trouvees[identifiant] = chemin
+    return trouvees if set(trouvees) - set(MODELES_ATELIERS) else {}
 
 
 def lire_fiches() -> dict[str, dict[str, Any]]:
