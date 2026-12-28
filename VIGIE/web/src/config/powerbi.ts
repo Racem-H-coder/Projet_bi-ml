@@ -10,6 +10,12 @@ import type { NomPicto } from "@/components/ui/WarningLight";
 
 export type ModePowerBi = "public" | "secure" | "images" | "attente";
 
+/**
+ * Rapport de l'équipe, affiché par défaut. Lien de partage privé : chaque visiteur se connecte avec un compte
+ * Microsoft autorisé. NEXT_PUBLIC_PBI_REPORT_URL le remplace ; NEXT_PUBLIC_PBI_MODE=attente le masque.
+ */
+export const RAPPORT_EQUIPE = "https://app.powerbi.com/groups/me/reports/2bb2491f-ffa5-46e5-b32e-ec5c8d689598?ctid=604f1a96-cbe8-43f8-abbf-f8eaf5d85730";
+
 export interface PagePowerBi {
   slug: string;
   titre: string;
@@ -105,11 +111,14 @@ export function pageParSlug(slug: string): PagePowerBi | undefined {
   return pagesPowerBi.find((p) => p.slug === slug);
 }
 
-/** Mode d'intégration, lu dans l'environnement. Vide ou inconnu = « en attente ». */
+const lienFourni = () => (process.env.NEXT_PUBLIC_PBI_REPORT_URL ?? "").trim();
+
+/** Mode d'intégration, lu dans l'environnement. Vide = « secure » ; inconnu = « en attente ». */
 export function modePowerBi(): ModePowerBi {
-  const mode = (process.env.NEXT_PUBLIC_PBI_MODE ?? "").trim().toLowerCase();
+  const mode = (process.env.NEXT_PUBLIC_PBI_MODE ?? "").trim().toLowerCase() || "secure";
   if (mode === "images") return "images";
-  if ((mode === "public" || mode === "secure") && urlRapport()) return mode;
+  // Le rapport de l'équipe demande toujours une connexion, même si « public » est demandé sans autre lien.
+  if (mode === "public" || mode === "secure") return lienFourni() ? mode : "secure";
   return "attente";
 }
 
@@ -134,5 +143,5 @@ export function adresseIntegrable(lien: string): string {
 }
 
 export function urlRapport(): string {
-  return adresseIntegrable((process.env.NEXT_PUBLIC_PBI_REPORT_URL ?? "").trim());
+  return adresseIntegrable(lienFourni() || RAPPORT_EQUIPE);
 }

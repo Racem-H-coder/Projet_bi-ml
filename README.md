@@ -181,7 +181,7 @@ Le rapport métier se trouve dans `PowerBI_RoadSafety/TP_RappRoadSafety.pbix`. L
 
 L'inspection du package PBIX révèle aussi une page visible nommée `Page 1`, qui reste à qualifier. La configuration VIGIE prévoit en outre une entrée Conducteur dont la correspondance avec le rapport actuel doit être vérifiée. Les pages Power BI Chicago et Metro sont déclarées indisponibles dans l'application.
 
-L'intégration web accepte les modes `public`, `secure`, `images` ou attente. Une URL publiée doit être fournie via `NEXT_PUBLIC_PBI_REPORT_URL`. Aucun déploiement Power BI distant n'est démontré par le dépôt.
+L'intégration web accepte les modes `public`, `secure`, `images` ou attente. Par défaut, le site affiche le rapport Power BI de l'équipe : chaque visiteur se connecte avec un compte Microsoft autorisé à le consulter. `NEXT_PUBLIC_PBI_REPORT_URL` permet d'afficher un autre rapport.
 
 ## 10. Machine Learning
 
@@ -420,8 +420,8 @@ Variables principales :
 | `GROQ_MODEL` | Modèle Groq, `openai/gpt-oss-120b` par défaut |
 | `ANTHROPIC_API_KEY` | Facultative ; Claude au lieu de Groq, utilisée seulement sans clé Groq |
 | `NEXT_PUBLIC_API_URL` | URL publique de l'API |
-| `NEXT_PUBLIC_PBI_MODE` | `public`, `secure`, `images` ou vide |
-| `NEXT_PUBLIC_PBI_REPORT_URL` | URL du rapport Power BI publié |
+| `NEXT_PUBLIC_PBI_MODE` | `public`, `secure`, `images` ou `attente` ; vide = `secure` |
+| `NEXT_PUBLIC_PBI_REPORT_URL` | Autre rapport Power BI ; vide = rapport de l'équipe |
 | `DATA_DW`, `ML_ALL`, `ML_NEW`, `PBIX` | Surcharge des chemins sources des pipelines |
 
 Les variables `NEXT_PUBLIC_*` sont intégrées lors du build : reconstruire le front-end après modification.

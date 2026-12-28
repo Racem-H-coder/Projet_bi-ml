@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PowerBIScreen } from "@/components/explorer/PowerBIScreen";
-import { adresseIntegrable, pagesPowerBi, type ModePowerBi } from "@/config/powerbi";
+import { adresseIntegrable, modePowerBi, pagesPowerBi, urlRapport, type ModePowerBi } from "@/config/powerbi";
 
 const rapport = pagesPowerBi[0];
 
@@ -48,6 +48,27 @@ test("Écran Power BI : sans URL valide, la mire locale remplace le rapport", as
 test("Écran Power BI : mode images sans capture = écran de veille", async ({ page }) => {
   await page.setContent(renderToStaticMarkup(createElement(PowerBIScreen, { mode: "images", rapport: "", page: rapport, image: false })));
   await expect(page.getByRole("heading", { name: "Capture en attente" })).toBeVisible();
+});
+
+test("Écran Power BI : sans réglage, le rapport de l’équipe est affiché", () => {
+  const avant = { mode: process.env.NEXT_PUBLIC_PBI_MODE, url: process.env.NEXT_PUBLIC_PBI_REPORT_URL };
+  const regler = (mode: string, url: string) => {
+    process.env.NEXT_PUBLIC_PBI_MODE = mode;
+    process.env.NEXT_PUBLIC_PBI_REPORT_URL = url;
+    return [modePowerBi(), urlRapport()];
+  };
+  try {
+    const [mode, url] = regler("", "");
+    expect(mode).toBe("secure");
+    expect(url).toMatch(/^https:\/\/app\.powerbi\.com\/reportEmbed\?reportId=[0-9a-f-]{36}&autoAuth=true&ctid=[0-9a-f-]{36}$/);
+    expect(regler("public", "")[0]).toBe("secure");
+    expect(regler("attente", "")[0]).toBe("attente");
+    expect(regler("images", "")[0]).toBe("images");
+    expect(regler("public", "https://app.powerbi.com/view?r=x")).toEqual(["public", "https://app.powerbi.com/view?r=x"]);
+  } finally {
+    process.env.NEXT_PUBLIC_PBI_MODE = avant.mode ?? "";
+    process.env.NEXT_PUBLIC_PBI_REPORT_URL = avant.url ?? "";
+  }
 });
 
 test("Écran Power BI : un lien de partage devient une adresse intégrable", () => {
